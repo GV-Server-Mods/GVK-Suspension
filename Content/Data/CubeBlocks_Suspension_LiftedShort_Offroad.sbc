@@ -10,6 +10,7 @@
 			<DisplayName>5x5 Offroad Lifted Short Suspension Left</DisplayName>
 			<Icon>Textures\Icons\5x5_Lifted_Short_Offroad_Suspension_Left.dds</Icon>
 			<Icon>Textures\Icons\Lifted_Icon.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Description_Suspension</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -96,6 +97,7 @@
 			<DisplayName>5x5 Offroad Lifted Short Suspension Right</DisplayName>
 			<Icon>Textures\Icons\5x5_Lifted_Short_Offroad_Suspension_Right.dds</Icon>
 			<Icon>Textures\Icons\Lifted_Icon.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Description_Suspension</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -182,6 +184,7 @@
 			<DisplayName>3x3 Offroad Lifted Short Suspension Left</DisplayName>
 			<Icon>Textures\Icons\3x3_Lifted_Short_Offroad_Suspension_Left.dds</Icon>
 			<Icon>Textures\Icons\Lifted_Icon.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Description_Suspension</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -269,6 +272,7 @@
 			<DisplayName>3x3 Offroad Lifted Short Suspension Right</DisplayName>
 			<Icon>Textures\Icons\3x3_Lifted_Short_Offroad_Suspension_Right.dds</Icon>
 			<Icon>Textures\Icons\Lifted_Icon.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Description_Suspension</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -358,6 +362,7 @@
 			<DisplayName>2x2 Offroad Lifted Short Suspension Left</DisplayName>
 			<Icon>Textures\Icons\2x2_Lifted_Short_Offroad_Suspension_Left.dds</Icon>
 			<Icon>Textures\Icons\Lifted_Icon.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Description_Suspension</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -445,6 +450,7 @@
 			<DisplayName>2x2 Offroad Lifted Short Suspension Right</DisplayName>
 			<Icon>Textures\Icons\2x2_Lifted_Short_Offroad_Suspension_Right.dds</Icon>
 			<Icon>Textures\Icons\Lifted_Icon.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Description_Suspension</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -532,6 +538,7 @@
 			<DisplayName>1x1 Offroad Lifted Short Suspension Left</DisplayName>
 			<Icon>Textures\Icons\1x1_Lifted_Short_Offroad_Suspension_Left.dds</Icon>
 			<Icon>Textures\Icons\Lifted_Icon.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Description_Suspension</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -618,6 +625,7 @@
 			<DisplayName>1x1 Offroad Lifted Short Suspension Right</DisplayName>
 			<Icon>Textures\Icons\1x1_Lifted_Short_Offroad_Suspension_Right.dds</Icon>
 			<Icon>Textures\Icons\Lifted_Icon.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Description_Suspension</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>

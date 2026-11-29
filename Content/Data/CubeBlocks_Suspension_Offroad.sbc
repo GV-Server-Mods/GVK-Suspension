@@ -13,6 +13,7 @@
 			</Id>
 			<DisplayName>DisplayName_Block_OffroadSuspension5x5mirrored</DisplayName>
 			<Icon>Textures\Icons\Vanilla\WheelSuspension5x5_RacingLeft.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Description_Suspension</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -100,6 +101,7 @@
 			</Id>
 			<DisplayName>DisplayName_Block_OffroadSuspension5x5</DisplayName>
 			<Icon>Textures\GUI\Icons\Cubes\WheelSuspension5x5_RacingRight.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Description_Suspension</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -187,6 +189,7 @@
 			</Id>
 			<DisplayName>DisplayName_Block_OffroadSuspension3x3mirrored</DisplayName>
 			<Icon>Textures\Icons\Vanilla\WheelSuspension3x3_RacingLeft.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Description_Suspension</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -277,6 +280,7 @@
 			</Id>
 			<DisplayName>DisplayName_Block_OffroadSuspension3x3</DisplayName>
 			<Icon>Textures\GUI\Icons\Cubes\WheelSuspension3x3_RacingRight.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Description_Suspension</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -367,6 +371,7 @@
 			</Id>
 			<DisplayName>DisplayName_Block_OffroadSuspension2x2Mirrored</DisplayName>
 			<Icon>Textures\Icons\Vanilla\WheelSuspension2x2_RacingLeft.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Description_Suspension</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -457,6 +462,7 @@
 			</Id>
 			<DisplayName>DisplayName_Block_OffroadSuspension2x2</DisplayName>
 			<Icon>Textures\GUI\Icons\Cubes\WheelSuspension2x2_RacingRight.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Description_Suspension</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -545,6 +551,7 @@
 			</Id>
 			<DisplayName>DisplayName_Block_OffroadSuspension1x1mirrored</DisplayName>
 			<Icon>Textures\Icons\Vanilla\WheelSuspension1x1_RacingLeft.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Description_Suspension</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -632,6 +639,7 @@
 			</Id>
 			<DisplayName>DisplayName_Block_OffroadSuspension1x1</DisplayName>
 			<Icon>Textures\GUI\Icons\Cubes\WheelSuspension1x1_RacingRight.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Description_Suspension</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -1414,6 +1422,7 @@
 			</Id>
 			<DisplayName>DisplayName_Block_OffroadShortSuspension5x5mirrored</DisplayName>
 			<Icon>Textures\Icons\Vanilla\LargeShortOffroadWheelsSuspension_5x5_Left.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Description_Suspension</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -1499,6 +1508,7 @@
 			</Id>
 			<DisplayName>DisplayName_Block_OffroadShortSuspension5x5</DisplayName>
 			<Icon>Textures\GUI\Icons\Cubes\LargeShortOffroadWheelsSuspension_5x5_Right.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Description_Suspension</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -1584,6 +1594,7 @@
 			</Id>
 			<DisplayName>DisplayName_Block_OffroadShortSuspension3x3mirrored</DisplayName>
 			<Icon>Textures\Icons\Vanilla\LargeShortOffroadWheelsSuspension_3x3_Left.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Description_Suspension</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -1672,6 +1683,7 @@
 			</Id>
 			<DisplayName>DisplayName_Block_OffroadShortSuspension3x3</DisplayName>
 			<Icon>Textures\GUI\Icons\Cubes\LargeShortOffroadWheelsSuspension_3x3_Right.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Description_Suspension</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -1760,6 +1772,7 @@
 			</Id>
 			<DisplayName>DisplayName_Block_OffroadShortSuspension2x2Mirrored</DisplayName>
 			<Icon>Textures\Icons\Vanilla\LargeShortOffroadWheelsSuspension_2x2_Left.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Description_Suspension</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -1848,6 +1861,7 @@
 			</Id>
 			<DisplayName>DisplayName_Block_OffroadShortSuspension2x2</DisplayName>
 			<Icon>Textures\GUI\Icons\Cubes\LargeShortOffroadWheelsSuspension_2x2_Right.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Description_Suspension</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -1934,6 +1948,7 @@
 			</Id>
 			<DisplayName>DisplayName_Block_OffroadShortSuspension1x1Mirrored</DisplayName>
 			<Icon>Textures\Icons\Vanilla\LargeShortOffroadWheelsSuspension_1x1_Left.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Description_Suspension</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -2019,6 +2034,7 @@
 			</Id>
 			<DisplayName>DisplayName_Block_OffroadShortSuspension1x1</DisplayName>
 			<Icon>Textures\GUI\Icons\Cubes\LargeShortOffroadWheelsSuspension_1x1_Right.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Description_Suspension</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>

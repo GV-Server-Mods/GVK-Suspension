@@ -13,6 +13,7 @@
 			</Id>
 			<DisplayName>5x5 Offroad Lifted Wheel Suspension Left</DisplayName>
 			<Icon>Textures\Icons\5x5_Lifted_Offroad_Suspension_Left.dds</Icon> <Icon>Textures\Icons\Lifted_Icon.dds</Icon>
+ <Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Lifted suspension allows your ground vehicles to have a significant increase in ground clearance while also increasing vertical height limit.</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -94,6 +95,7 @@
 			</Id>
 			<DisplayName>5x5 Offroad Lifted Wheel Suspension Right</DisplayName>
 			<Icon>Textures\Icons\5x5_Lifted_Offroad_Suspension_Right.dds</Icon> <Icon>Textures\Icons\Lifted_Icon.dds</Icon>
+ <Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Lifted suspension allows your ground vehicles to have a significant increase in ground clearance while also increasing vertical height limit.</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -176,6 +178,7 @@
 			</Id>
 			<DisplayName>3x3 Offroad Lifted Wheel Suspension Left</DisplayName>
 			<Icon>Textures\Icons\3x3_Lifted_Offroad_Suspension_Left.dds</Icon> <Icon>Textures\Icons\Lifted_Icon.dds</Icon>
+ <Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Lifted suspension allows your ground vehicles to have a significant increase in ground clearance while also increasing vertical height limit.</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -258,6 +261,7 @@
 			</Id>
 			<DisplayName>3x3 Offroad Lifted Wheel Suspension Right</DisplayName>
 			<Icon>Textures\Icons\3x3_Lifted_Offroad_Suspension_Right.dds</Icon> <Icon>Textures\Icons\Lifted_Icon.dds</Icon>
+ <Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Lifted suspension allows your ground vehicles to have a significant increase in ground clearance while also increasing vertical height limit.</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -340,6 +344,7 @@
 			</Id>
 			<DisplayName>2x2 Offroad Lifted Wheel Suspension Left</DisplayName>
 			<Icon>Textures\Icons\2x2_Lifted_Offroad_Suspension_Left.dds</Icon> <Icon>Textures\Icons\Lifted_Icon.dds</Icon>
+ <Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Lifted suspension allows your ground vehicles to have a significant increase in ground clearance while also increasing vertical height limit.</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -422,6 +427,7 @@
 			</Id>
 			<DisplayName>2x2 Offroad Lifted Wheel Suspension Right</DisplayName>
 			<Icon>Textures\Icons\2x2_Lifted_Offroad_Suspension_Right.dds</Icon> <Icon>Textures\Icons\Lifted_Icon.dds</Icon>
+ <Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Lifted suspension allows your ground vehicles to have a significant increase in ground clearance while also increasing vertical height limit.</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -504,6 +510,7 @@
 			</Id>
 			<DisplayName>1x1 Offroad Lifted Wheel Suspension Left</DisplayName>
 			<Icon>Textures\Icons\LG_1x1_Lifted_Offroad_Suspension_Left.dds</Icon> <Icon>Textures\Icons\Lifted_Icon.dds</Icon>
+ <Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Lifted suspension allows your ground vehicles to have a significant increase in ground clearance while also increasing vertical height limit.</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -585,6 +592,7 @@
 			</Id>
 			<DisplayName>1x1 Offroad Lifted Wheel Suspension Right</DisplayName>
 			<Icon>Textures\Icons\LG_1x1_Lifted_Offroad_Suspension_Right.dds</Icon> <Icon>Textures\Icons\Lifted_Icon.dds</Icon>
+ <Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Lifted suspension allows your ground vehicles to have a significant increase in ground clearance while also increasing vertical height limit.</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>

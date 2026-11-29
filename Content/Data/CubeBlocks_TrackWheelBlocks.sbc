@@ -8,6 +8,7 @@
             </Id>
             <DisplayName>Track Wheel 3x3</DisplayName>
             <Icon>Textures\Icons\TankTrackWheelBlock3x3.dds</Icon>
+            <Icon>Textures\Icons\Track_Icon.dds</Icon>
             <Description>Description_Wheel</Description>
             <CubeSize>Large</CubeSize>
             <GuiVisible>false</GuiVisible>
@@ -75,6 +76,7 @@
             </Id>
             <DisplayName>Track Wheel 1x1</DisplayName>
             <Icon>Textures\Icons\TankTrackWheelBlock1x1.dds</Icon>
+            <Icon>Textures\Icons\Track_Icon.dds</Icon>
             <Description>Description_Wheel</Description>
             <CubeSize>Large</CubeSize>
             <GuiVisible>false</GuiVisible>
@@ -144,6 +146,7 @@
             </Id>
             <DisplayName>Short Track Wheel 3x3</DisplayName>
             <Icon>Textures\Icons\TankTrackWheelBlock3x3.dds</Icon>
+            <Icon>Textures\Icons\Track_Icon.dds</Icon>
             <Description>Description_Wheel</Description>
             <CubeSize>Large</CubeSize>
             <GuiVisible>false</GuiVisible>
@@ -211,6 +214,7 @@
             </Id>
             <DisplayName>Short Track Wheel 1x1</DisplayName>
             <Icon>Textures\Icons\TankTrackWheelBlock1x1.dds</Icon>
+            <Icon>Textures\Icons\Track_Icon.dds</Icon>
             <Description>Description_Wheel</Description>
             <CubeSize>Large</CubeSize>
             <GuiVisible>false</GuiVisible>

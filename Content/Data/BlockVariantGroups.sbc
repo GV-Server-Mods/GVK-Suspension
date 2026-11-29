@@ -6,6 +6,7 @@
 			<Id Type="MyObjectBuilder_BlockVariantGroup" Subtype="LiftedWheelSuspensionRightGroup"/>
 			<Icon>Textures\Icons\3x3_Lifted_Suspension_Right.dds</Icon>
 			<Icon>Textures\Icons\Lifted_Icon.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<DisplayName>Lifted Right Suspension</DisplayName>
 			<Description>Harder better faster stronger suspension and wheels.</Description>
 			<Blocks>
@@ -22,6 +23,7 @@
 			<Id Type="MyObjectBuilder_BlockVariantGroup" Subtype="LiftedWheelSuspensionLeftGroup"/>
 			<Icon>Textures\Icons\3x3_Lifted_Suspension_Left.dds</Icon>
 			<Icon>Textures\Icons\Lifted_Icon.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<DisplayName>Lifted Left Suspension</DisplayName>
 			<Description>Harder better faster stronger suspension and wheels.</Description>
 			<Blocks>
@@ -38,6 +40,7 @@
 			<Id Type="MyObjectBuilder_BlockVariantGroup" Subtype="OffroadLiftedWheelSuspensionRightGroup"/>
 			<Icon>Textures\Icons\3x3_Lifted_Offroad_Suspension_Right.dds</Icon>
 			<Icon>Textures\Icons\Lifted_Icon.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<DisplayName>Offroad Lifted Right Suspension</DisplayName>
 			<Description>Harder better faster stronger suspension and wheels.</Description>
 			<Blocks>
@@ -54,6 +57,7 @@
 			<Id Type="MyObjectBuilder_BlockVariantGroup" Subtype="OffroadLiftedWheelSuspensionLeftGroup"/>
 			<Icon>Textures\Icons\3x3_Lifted_Offroad_Suspension_Left.dds</Icon>
 			<Icon>Textures\Icons\Lifted_Icon.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<DisplayName>Offroad Lifted Left Suspension</DisplayName>
 			<Description>Harder better faster stronger suspension and wheels.</Description>
 			<Blocks>
@@ -97,6 +101,7 @@
 			<Id Type="MyObjectBuilder_BlockVariantGroup" Subtype="LiftedShortSuspensionRightGroup"/>
 			<Icon>Textures\Icons\3x3_Lifted_Short_Suspension_Right.dds</Icon>
 			<Icon>Textures\Icons\Lifted_Icon.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<DisplayName>Lifted Short Right Suspension</DisplayName>
 			<Description>Harder better faster stronger suspension and wheels.</Description>
 			<Blocks>
@@ -110,6 +115,7 @@
 			<Id Type="MyObjectBuilder_BlockVariantGroup" Subtype="LiftedShortSuspensionLeftGroup"/>
 			<Icon>Textures\Icons\3x3_Lifted_Short_Suspension_Left.dds</Icon>
 			<Icon>Textures\Icons\Lifted_Icon.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<DisplayName>Lifted Short Left Suspension</DisplayName>
 			<Description>Harder better faster stronger suspension and wheels.</Description>
 			<Blocks>
@@ -124,6 +130,7 @@
 			<Id Type="MyObjectBuilder_BlockVariantGroup" Subtype="LiftedShortOffroadSuspensionRightGroup"/>
 			<Icon>Textures\Icons\3x3_Lifted_Short_Offroad_Suspension_Right.dds</Icon>
 			<Icon>Textures\Icons\Lifted_Icon.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<DisplayName>Offroad Lifted Short Right Suspension</DisplayName>
 			<Description>Harder better faster stronger suspension and wheels.</Description>
 			<Blocks>
@@ -137,6 +144,7 @@
 			<Id Type="MyObjectBuilder_BlockVariantGroup" Subtype="LiftedShortOffroadSuspensionLeftGroup"/>
 			<Icon>Textures\Icons\3x3_Lifted_Short_Offroad_Suspension_Left.dds</Icon>
 			<Icon>Textures\Icons\Lifted_Icon.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<DisplayName>Offroad Lifted Short Left Suspension</DisplayName>
 			<Description>Harder better faster stronger suspension and wheels.</Description>
 			<Blocks>
@@ -151,6 +159,7 @@
 		<BlockVariantGroup>
 			<Id Type="MyObjectBuilder_BlockVariantGroup" Subtype="WheelSuspensionRightGroup"/>
 			<Icon>Textures\GUI\Icons\Cubes\WheelSuspension3x3Right.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<DisplayName>DisplayName_Block_Suspension3x3</DisplayName>
 			<Description>Description_Suspension</Description>
 			<Blocks>
@@ -177,6 +186,7 @@
 		<BlockVariantGroup>
 			<Id Type="MyObjectBuilder_BlockVariantGroup" Subtype="WheelSuspensionLeftGroup"/>
 			<Icon>Textures\Icons\Vanilla\WheelSuspension3x3Left.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<DisplayName>DisplayName_Block_Suspension3x3mirrored</DisplayName>
 			<Description>Description_Suspension</Description>
 			<Blocks>
@@ -198,6 +208,58 @@
 				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="SmallShortSuspension2x2Mirrored"/>
 				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="Suspension7x7mirrored"/>
 				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="SmallSuspension7x7mirrored"/>
+			</Blocks>
+		</BlockVariantGroup>
+		<!-- Keen's offroad suspension groups, copied from Keen's BlockVariantGroups.sbc (1.211, Warfare III) with Keen's member list
+		     and order, only to add the track badge (GVK-Settings#822). Recheck against Keen's file after a game update. -->
+		<BlockVariantGroup>
+			<Id Type="MyObjectBuilder_BlockVariantGroup" Subtype="OffroadWheelSuspensionRightGroup" />
+			<Icon>Textures\GUI\Icons\Cubes\WheelSuspension3x3_RacingRight.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
+			<DisplayName>DisplayName_Block_OffroadSuspension3x3</DisplayName>
+			<Description>Description_Suspension</Description>
+			<Blocks>
+				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSuspension3x3" />
+				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSuspension5x5" />
+				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSuspension1x1" />
+				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSuspension2x2" />
+				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSmallSuspension3x3" />
+				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSmallSuspension5x5" />
+				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSmallSuspension1x1" />
+				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSmallSuspension2x2" />
+				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadShortSuspension3x3" />
+				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadShortSuspension5x5" />
+				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadShortSuspension1x1" />
+				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadShortSuspension2x2" />
+				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSmallShortSuspension3x3" />
+				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSmallShortSuspension5x5" />
+				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSmallShortSuspension1x1" />
+				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSmallShortSuspension2x2" />
+			</Blocks>
+		</BlockVariantGroup>
+		<BlockVariantGroup>
+			<Id Type="MyObjectBuilder_BlockVariantGroup" Subtype="OffroadWheelSuspensionLeftGroup" />
+			<Icon>Textures\GUI\Icons\Cubes\WheelSuspension3x3_RacingRight.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
+			<DisplayName>DisplayName_Block_OffroadSuspension3x3mirrored</DisplayName>
+			<Description>Description_Suspension</Description>
+			<Blocks>
+				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSuspension3x3mirrored" />
+				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSuspension5x5mirrored" />
+				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSuspension1x1mirrored" />
+				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSuspension2x2Mirrored" />
+				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSmallSuspension3x3mirrored" />
+				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSmallSuspension5x5mirrored" />
+				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSmallSuspension1x1mirrored" />
+				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSmallSuspension2x2Mirrored" />
+				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadShortSuspension3x3mirrored" />
+				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadShortSuspension5x5mirrored" />
+				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadShortSuspension1x1mirrored" />
+				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadShortSuspension2x2Mirrored" />
+				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSmallShortSuspension3x3mirrored" />
+				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSmallShortSuspension5x5mirrored" />
+				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSmallShortSuspension1x1mirrored" />
+				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSmallShortSuspension2x2Mirrored" />
 			</Blocks>
 		</BlockVariantGroup>
 	</BlockVariantGroups>

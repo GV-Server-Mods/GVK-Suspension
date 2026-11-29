@@ -14,6 +14,7 @@
 			<DisplayName>5x5 Lifted Wheel Suspension Left</DisplayName>
 			<Icon>Textures\Icons\5x5_Lifted_Suspension_Left.dds</Icon>
 			<Icon>Textures\Icons\Lifted_Icon.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Lifted suspension allows your ground vehicles to have a significant increase in ground clearance while also increasing vertical height limit.</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -95,6 +96,7 @@
 			<DisplayName>5x5 Lifted Wheel Suspension Right</DisplayName>
 			<Icon>Textures\Icons\5x5_Lifted_Suspension_Right.dds</Icon>
 			<Icon>Textures\Icons\Lifted_Icon.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Lifted suspension allows your ground vehicles to have a significant increase in ground clearance while also increasing vertical height limit.</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -177,6 +179,7 @@
 			<DisplayName>3x3 Lifted Wheel Suspension Left</DisplayName>
 			<Icon>Textures\Icons\3x3_Lifted_Suspension_Left.dds</Icon>
 			<Icon>Textures\Icons\Lifted_Icon.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Lifted suspension allows your ground vehicles to have a significant increase in ground clearance while also increasing vertical height limit.</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -259,6 +262,7 @@
 			<DisplayName>3x3 Lifted Wheel Suspension Right</DisplayName>
 			<Icon>Textures\Icons\3x3_Lifted_Suspension_Right.dds</Icon>
 			<Icon>Textures\Icons\Lifted_Icon.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Lifted suspension allows your ground vehicles to have a significant increase in ground clearance while also increasing vertical height limit.</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -341,6 +345,7 @@
 			<DisplayName>2x2 Lifted Wheel Suspension Left</DisplayName>
 			<Icon>Textures\Icons\2x2_Lifted_Suspension_Left.dds</Icon>
 			<Icon>Textures\Icons\Lifted_Icon.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Lifted suspension allows your ground vehicles to have a significant increase in ground clearance while also increasing vertical height limit.</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -423,6 +428,7 @@
 			<DisplayName>2x2 Lifted Wheel Suspension Right</DisplayName>
 			<Icon>Textures\Icons\2x2_Lifted_Suspension_Right.dds</Icon>
 			<Icon>Textures\Icons\Lifted_Icon.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Lifted suspension allows your ground vehicles to have a significant increase in ground clearance while also increasing vertical height limit.</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -505,6 +511,7 @@
 			<DisplayName>1x1 Lifted Wheel Suspension Left</DisplayName>
 			<Icon>Textures\Icons\LG_1x1_Lifted_Suspension_Left.dds</Icon>
 			<Icon>Textures\Icons\Lifted_Icon.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Lifted suspension allows your ground vehicles to have a significant increase in ground clearance while also increasing vertical height limit.</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -586,6 +593,7 @@
 			<DisplayName>1x1 Lifted Wheel Suspension Right</DisplayName>
 			<Icon>Textures\Icons\LG_1x1_Lifted_Suspension_Right.dds</Icon>
 			<Icon>Textures\Icons\Lifted_Icon.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Lifted suspension allows your ground vehicles to have a significant increase in ground clearance while also increasing vertical height limit.</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>

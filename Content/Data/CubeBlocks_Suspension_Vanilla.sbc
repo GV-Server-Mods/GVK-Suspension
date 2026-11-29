@@ -13,6 +13,7 @@
 			</Id>
 			<DisplayName>DisplayName_Block_Suspension5x5mirrored</DisplayName>
 			<Icon>Textures\Icons\Vanilla\WheelSuspension5x5Left.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Description_Suspension</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -98,6 +99,7 @@
 			</Id>
 			<DisplayName>DisplayName_Block_Suspension5x5</DisplayName>
 			<Icon>Textures\GUI\Icons\Cubes\WheelSuspension5x5Right.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Description_Suspension</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -183,6 +185,7 @@
 			</Id>
 			<DisplayName>DisplayName_Block_Suspension3x3mirrored</DisplayName>
 			<Icon>Textures\Icons\Vanilla\WheelSuspension3x3Left.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Description_Suspension</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -271,6 +274,7 @@
 			</Id>
 			<DisplayName>DisplayName_Block_Suspension3x3</DisplayName>
 			<Icon>Textures\GUI\Icons\Cubes\WheelSuspension3x3Right.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Description_Suspension</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -359,6 +363,7 @@
 			</Id>
 			<DisplayName>DisplayName_Block_Suspension2x2Mirrored</DisplayName>
 			<Icon>Textures\Icons\Vanilla\WheelSuspension2x2Left.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Description_Suspension</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -447,6 +452,7 @@
 			</Id>
 			<DisplayName>DisplayName_Block_Suspension2x2</DisplayName>
 			<Icon>Textures\GUI\Icons\Cubes\WheelSuspension2x2Right.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Description_Suspension</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -533,6 +539,7 @@
 			</Id>
 			<DisplayName>DisplayName_Block_Suspension1x1mirrored</DisplayName>
 			<Icon>Textures\Icons\Vanilla\WheelSuspension1x1Left.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Description_Suspension</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -618,6 +625,7 @@
 			</Id>
 			<DisplayName>DisplayName_Block_Suspension1x1</DisplayName>
 			<Icon>Textures\GUI\Icons\Cubes\WheelSuspension1x1Right.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Description_Suspension</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -1378,6 +1386,7 @@
 			</Id>
 			<DisplayName>DisplayName_Block_ShortSuspension5x5mirrored</DisplayName>
 			<Icon>Textures\Icons\5x5_Short_Suspension_Left.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Description_Suspension</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -1462,6 +1471,7 @@
 			</Id>
 			<DisplayName>DisplayName_Block_ShortSuspension5x5</DisplayName>
 			<Icon>Textures\Icons\5x5_Short_Suspension_Right.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Description_Suspension</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -1546,6 +1556,7 @@
 			</Id>
 			<DisplayName>DisplayName_Block_ShortSuspension3x3mirrored</DisplayName>
 			<Icon>Textures\Icons\3x3_Short_Suspension_Left.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Description_Suspension</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -1631,6 +1642,7 @@
 			</Id>
 			<DisplayName>DisplayName_Block_ShortSuspension3x3</DisplayName>
 			<Icon>Textures\Icons\3x3_Short_Suspension_Right.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Description_Suspension</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -1718,6 +1730,7 @@
 			</Id>
 			<DisplayName>DisplayName_Block_ShortSuspension2x2Mirrored</DisplayName>
 			<Icon>Textures\Icons\2x2_Short_Suspension_Left.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Description_Suspension</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -1803,6 +1816,7 @@
 			</Id>
 			<DisplayName>DisplayName_Block_ShortSuspension2x2</DisplayName>
 			<Icon>Textures\Icons\2x2_Short_Suspension_Right.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Description_Suspension</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -1888,6 +1902,7 @@
 			</Id>
 			<DisplayName>DisplayName_Block_ShortSuspension1x1Mirrored</DisplayName>
 			<Icon>Textures\Icons\Vanilla\ShortWheelSuspension1x1Left.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Description_Suspension</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>
@@ -1972,6 +1987,7 @@
 			</Id>
 			<DisplayName>DisplayName_Block_ShortSuspension1x1</DisplayName>
 			<Icon>Textures\GUI\Icons\Cubes\ShortWheelSuspension1x1Right.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
 			<Description>Description_Suspension</Description>
 			<CubeSize>Large</CubeSize>
 			<BlockTopology>TriangleMesh</BlockTopology>

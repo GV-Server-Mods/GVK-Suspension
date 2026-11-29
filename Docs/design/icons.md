@@ -3,6 +3,8 @@ title: Block icons (full color)
 covers:
   - Content/Textures/Icons/*.dds
   - Content/Textures/Icons/Vanilla/*.dds
+  - Content/Data/CubeBlocks_Vanilla_Wheel1x1.sbc
+  - Source/Icons/*.py
 ---
 
 # Block icons: full-color redo
@@ -46,6 +48,16 @@ GVK renders, each with `_Right` and `_Left` unless marked:
 | `RealTrackWheel<size>`, `Wheel7x7` (no Left) | The GVK track wheels and the 7x7 tire | The wheel alone |
 
 Also: `Lifted_Icon` (the small "lifted" badge drawn over the group icons; flipped to the bottom left on 2026-11-22, since the game draws the DLC icon in the bottom right and the owner saw them collide), and `KharakTread`, `KharakDoubleTread` and `RubberTrack` (the Tank Tracks builder icons; `RubberTrack` added 2026-11-23 and re-rendered the same day from the current link, [gvk-treads.md](gvk-treads.md), "Rubber Track"). `KharakTreadMk2` was added and `KharakTread` and `KharakDoubleTread` re-rendered on 2026-11-24 with `Source/KharakTreadMk2/scripts/kt2_icon.py` (five links on the 3x3 curve; gvk-treads.md, "Kharak Tread detail pass"). The same day all four tread icons got one look: `RubberTrack` re-rendered with `kt2_icon.py` in place of `rt_icon.py`'s back-lit variant (owner: "reshoot the rubber tread icon to match the style of the other 3"), and a short name on top in white Arial Narrow Bold with a black outline, as Digi's "Over the tire" icon has it (`icon_label.py`, one size for all four, set by the longest): "Kharak Tread", "Kharak Double", "Kharak Mk II", "Rubber Tread" (owner, 2026-11-24, "in larger font"). The designs' `DisplayName`s, shown in the "Track created with" message, keep their full names. Then each tread was set on its 3x3 wheel (owner, 2026-11-24: "the treads front and center as they are now, just part of the wheel underneath them"; picked the second mockup, "a little more visible"): `kt2_icon_wheel.py` renders the five links on `TankWheel3x3` (`TankWheelDouble3x3` for the Double) from `Source/TrackWheels/TrackWheelStudy.blend`, the links resting on the tire, same camera and light; `icon_compose.py` lays the links over the wheel and fades it out below them (`0.38 0.05 0.05`: 38% of the links' height below them, the fade starting 5% above their bottom, 5% side fades); then `icon_label.py`. All three scripts are in `Source/KharakTreadMk2/scripts/`. The Rubber Track's flat crown read as "a big black textured blob" under the shared light (owner, 2026-11-24), so its icon keeps that light and adds a rim sun from behind, energy 8, plus 0.3 m ambient occlusion (`kt2_icon_wheel.py` args `0 40 35 7 0.9 0.3 8`; owner picked "Stronger rim light" over energy 4; "I don't want the light to look way different than the other icons"). The picker draws only the icon, so the name has to be in the picture.
+
+## Track badge (GVK-Settings#822)
+
+Built 2026-11-28, not yet seen in game. `Track_Icon` is a small badge, one Kharak Tread link, drawn in the top-left corner of every block and group icon that takes a GVK tread, so a player can tell from the G menu which suspensions do (owner, 2026-11-28: a link silhouette, no text, top left, knowing the toolbar draws its slot number there). The lifted badge stays bottom left and the game's DLC icon bottom right.
+
+- **Rule:** a block gets the badge when its `[Blocks]` line in `Content/Data/TankTracks.ini` names a GVK tread design (Kharak Tread, Kharak Double Tread, Kharak Tread Mk II or Rubber Track); a block variant group gets it when any member does, mixed groups included (the variant picker shows which sizes take one). The badge is always the last `<Icon>`, after the lifted badge where there is one. 85 blocks and 12 groups on 2026-11-28. Small-grid blocks get it as soon as their line names a GVK tread.
+- **Where it shows:** the G menu, the variant picker and the toolbar draw a definition's whole `Icons` list, each entry on top of the one before (`MyGuiControlGrid.DrawItems`). The build planner draws only the first icon, so the badge doesn't show there.
+- **Keen copies:** Keen's `OffroadWheelSuspensionRightGroup`/`LeftGroup` (in `BlockVariantGroups.sbc`, Keen's member list and order) and Keen's `Wheel/Wheel1x1`, the static roller that shows the Track Wheel 1x1 under a GVK track (`CubeBlocks_Vanilla_Wheel1x1.sbc`), are copied in only to add the badge. Each is identical to Keen's 1.211 definition apart from that `<Icon>`; recheck them after a game update.
+- **How it's made:** `Source/Icons/link_silhouette.py` (background Blender, on `Source/KharakTread/KharakTread.blend`) renders the link white with a black outline from a three-quarter view; `Source/Icons/track_badge.py` fits it in a 50 x 42 px box at (5, 5) on the 128 px canvas and adds a 2 px black outline, so it reads on light and dark icons; texconv writes BC7 sRGB DDS (SEUT's preset).
+- **Check:** `Source/Icons/check_icons.py` derives the badged blocks and groups from `TankTracks.ini` and fails on a missing badge, a badge on a block or group that takes no GVK tread, a badge that isn't the last `<Icon>`, or a tread block the mod doesn't define. `--fix` adds missing badges.
 
 ## How
 
