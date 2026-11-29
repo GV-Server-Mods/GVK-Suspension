@@ -26,6 +26,9 @@ __pycache__/
 *.blend1
 *_before_*.blend
 
+# Reference pictures from other games (public repo: keep them local)
+Source/*/reference/
+
 # OS
 desktop.ini
 Thumbs.db
