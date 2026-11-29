@@ -30,6 +30,10 @@ Source/Icons/SuspensionIcons.blend
 
 # Reference pictures from other games (public repo: keep them local)
 Source/*/reference/
+Source/*/art/
+
+# Review renders stay local; the ones committed before 2026-11-29 stay tracked (owner, 2026-11-29)
+Source/*/review/
 
 # OS
 desktop.ini

@@ -139,7 +139,7 @@ The owner asked to bring the first tread up to the Mk II's finish (owner, 2026-1
 4. **Kharak Double Tread too** (owner, 2026-11-24: "Yes, both treads"): the same rubber, rod and slot on both of its bands, the rod running through all six knuckles. Main 3,378 vertices; LOD1 1,243, LOD2 504, LOD3 360; construction 1,534 / 437 / 360.
 5. **Icons** re-rendered from the new links with `kt2_icon.py` (its arguments take the root object, pitch and SegmentScale X).
 
-Script: `Source/KharakTread/scripts/kt1_finish.py`, run in `KharakTread.blend`; the slot is a boolean modifier on each plate, its cutters in the collection "Rod slot cutters (not exported)". Checkpoint: `KharakTread_before_rubber.blend` beside the file (the folder is not in git). In-game test: runbook E35.
+Script: `Source/KharakTread/scripts/kt1_finish.py`, run in `KharakTread.blend`; the slot is a boolean modifier on each plate, its cutters in the collection "Rod slot cutters (not exported)". In-game test: runbook E35.
 
 ## Kharak Double Tread
 
@@ -206,8 +206,8 @@ The 5x5 distances are Keen's `Wheel5x5`. The small link's are set by eye from Ke
 - The same style set as the Kharak Tread, with its X, so the horn sits in the groove. `_Static` uses X 0.
 - The design is on every large-grid `[Blocks]` line that lists a Kharak Tread style, with the same kind of style.
 - Icon: `Content/Textures/Icons/RubberTrack.dds` (256 px BC7 sRGB), five current links on the 3x3 curve with the name on top, rendered like the Kharak icons since 2026-11-24, on its 3x3 wheel, with a rim light from behind so the link ridges read ([icons.md](icons.md); owner: "match the style of the other 3"; the old back-lit `rt_icon.py` variant v7 is retired), material `RubberTrack_Icon`.
-- Source: `Source/RubberTread/scripts/rt_build.py` and `rt5_build.py` rebuild every level of `RubberTrack.blend` and `RubberTrack5x5.blend`, with SEUT scenes `RubberTrack`, `RubberTrack_Construction`, `RubberTrack5x5` and `RubberTrack5x5_Construction`. The `*_before_*.blend` checkpoints sit beside them.
-- **Rejected:** a band joining the lugs, which buried the side steps ("its like they are all stuck on fat slabs, all of the side detail is gone"; kept as `*_band_rejected.blend`); the 3x3 link scaled 2.13x for the 5x5, which read cartoonish and made the rover look small; mirrored UVs across the link; seamless copies of Keen's rubber maps shipped in the mod; `RubberScratched` on the whole link.
+- Source: `Source/RubberTread/scripts/rt_build.py` and `rt5_build.py` rebuild every level of `RubberTrack.blend` and `RubberTrack5x5.blend`, with SEUT scenes `RubberTrack`, `RubberTrack_Construction`, `RubberTrack5x5` and `RubberTrack5x5_Construction`.
+- **Rejected:** a band joining the lugs, which buried the side steps ("its like they are all stuck on fat slabs, all of the side detail is gone"); the 3x3 link scaled 2.13x for the 5x5, which read cartoonish and made the rover look small; mirrored UVs across the link; seamless copies of Keen's rubber maps shipped in the mod; `RubberScratched` on the whole link.
 
 ## Next design: Kharak Tread Mk II (plan, 2026-11-23)
 
