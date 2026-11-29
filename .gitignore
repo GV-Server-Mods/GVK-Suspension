@@ -25,6 +25,8 @@ __pycache__/
 # Blender autosaves and local checkpoints (the working .blend is tracked)
 *.blend1
 *_before_*.blend
+# Icon scenes: Source/Icons/build_icon_scenes.py rebuilds them (Docs/design/icons.md)
+Source/Icons/SuspensionIcons.blend
 
 # Reference pictures from other games (public repo: keep them local)
 Source/*/reference/
