@@ -6,7 +6,13 @@ The suspensions, wheels and tank tracks of the GV: Deserts of Kharak (GVK) serve
 
 ### Required skills
 
-Load each skill below with the Skill tool before you read or edit the files it covers. This holds for every task, follow-ups included.
+Load skills with the Skill tool before you read or edit what they cover, in every task, follow-ups included.
 
-- `se-dev-kharak`: every file here: GVK server context, zones, factions, naming and the owner's workflow.
-- `se-dev-seut`: the Blender models (`.blend`) and their export.
+Baseline, loaded first for any task here (skip it for typos, README, CI or git housekeeping):
+- `se-dev-kharak`: GVK server context, zones, factions, naming and the owner's workflow.
+
+Triggers, loaded only when your task hits them:
+- When you work on models (`.blend`, `.mwm`, `.fbx`, `.hkt`, the Blender build scripts in `Source/*/scripts/`), SEUT export or the Blender MCP, load `se-dev-seut`.
+- When you read or edit the Python tools (`Source/`), load `python-guidelines`.
+- When you write player-facing text (Workshop description, block descriptions, in-game text, release notes), load `elements-of-style`.
+- When you edit AGENTS.md or CLAUDE.md, load `writing-for-agents`.
