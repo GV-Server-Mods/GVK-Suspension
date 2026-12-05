@@ -73,12 +73,13 @@ def joined(col, root_name, level):
 
 def empties(root, col, suffix):
     g = geom("main")
-    hy, hz = g["HINGE_Y"], g["KNUCKLE_H"]
+    hy = g["HINGE_Y"]
     thick = g["PLATE_T"] + g["PAD_T"]
     out = []
     for n, y in (("track_pivot1", hy), ("track_pivot2", -hy)):
         e = bpy.data.objects.new(n + suffix, None)
-        e.empty_display_type, e.empty_display_size, e.location = "SPHERE", 0.05, (0, y, hz)
+        # height 0: Tank Tracks ignores it and logs a notice when it isn't 0 (DefinitionsInternal.cs)
+        e.empty_display_type, e.empty_display_size, e.location = "SPHERE", 0.05, (0, y, 0)
         out.append(e)
     c = bpy.data.objects.new("track_collider" + suffix, None)
     c.empty_display_type, c.empty_display_size = "CUBE", 1.0

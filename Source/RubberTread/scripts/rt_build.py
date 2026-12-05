@@ -360,7 +360,7 @@ def empties(root, suffix):
     out = []
     for nm, y in (('track_pivot1', P / 2), ('track_pivot2', -P / 2)):
         e = bpy.data.objects.new(nm + suffix, None); e.empty_display_type = 'SPHERE'; e.empty_display_size = 0.05
-        e.location = (0, y, 0.15); out.append(e)
+        e.location = (0, y, 0); out.append(e)   # height 0: Tank Tracks ignores it and logs a notice otherwise
     c = bpy.data.objects.new('track_collider' + suffix, None); c.empty_display_type = 'CUBE'; c.empty_display_size = 1.0
     c.location = (0, 0, 0.15); c.scale = (W, P / 2, 0.15); out.append(c)
     for e in out:
