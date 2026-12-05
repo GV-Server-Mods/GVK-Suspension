@@ -1,6 +1,6 @@
 ---
 title: Track wheel swap (few suspension blocks, track wheels shown on demand)
-checked: 2026-12-04
+checked: 2026-12-05
 covers:
   - Content/Models/TankWheel*.mwm
   - Content/Models/SmallTankWheel*.mwm
@@ -189,7 +189,7 @@ Hub #353 (owner, 2026-12-04: "maximize the use of the track wheel model swap to 
 - **Radii:** Keen's small tires report 0.2 x the large values (0.179 / 0.424 / 0.651 / 1.096), small Wheel 1x1 0.179 and width 0.2. Digi's `VanillaOTT_Small_*` styles get a `Merge` and GVK's `LiftedOTT_Small_*` their Y moved out to match, by the large formula (Y + sqrt(old R² + (p/2)²) − sqrt(new R² + (p/2)²), his link's half pitch 0.2449 x scale).
 - **Blocks:** Keen's 32 small suspensions, the 16 small Zantulo blocks and `SmallWheel1x1`.
 - **Small Zantulo on Keen's line:** the same fix as large (Part B). `SG_3x3_Lifted_Suspension_ZANTULO.mwm` `electric_motor` y 0.479 → 0.527 (Keen's small `MotorSuspension`); the four small 1x1 blocks use the 3x3 model and build stages; the small 5x5 already mounts at 0.2 x Keen's large. Every small Right block listed `Right` twice and no `Left` mount point; fixed. New: small 2x2 Lifted and Offroad Lifted, Left and Right, on the 3x3 model with Keen's small 2x2 force and power, and Digi's small 2x2 over-the-tire values.
-- **Small Lifted Short and Offroad Lifted Short:** 16 blocks on two lifted copies of Keen's small short arms (1x1 to 3x3 on one, 5x5 on the other, as Keen), plate stretched 0.54 / 0.812 m toward DOWN: `Source/LiftedShortSmall/design.md`. Styles: Digi's `LiftedOTT_Small_<size>_Offroad` first, as on the large Lifted Short, then the four `_Small_<size>_Swap`.
+- **Small Lifted Short and Offroad Lifted Short:** 16 blocks on two lifted copies of Keen's small short arms (1x1 to 3x3 on one, 5x5 on the other, as Keen), plate stretched 0.54 / 0.812 m toward DOWN: `Source/LiftedShortSmall/design.md`. Step 6 below passed with the damper joint fix (owner, 2026-12-04: "these look great"). The large 1x1 to 3x3 Lifted Short was rebuilt the same way that day, wheel point unchanged (`Source/LiftedShortCompact/design.md`). Styles: Digi's `LiftedOTT_Small_<size>_Offroad` first, as on the large Lifted Short, then the four `_Small_<size>_Swap`.
 - **Small Zantulo 2x2 model path:** the 2x2 blocks from 29a3dfa named a `SG_2x2_Lifted_Suspension_ZANTULO` model that never existed; they use the 3x3 model, like the 1x1.
 
 Limits:
