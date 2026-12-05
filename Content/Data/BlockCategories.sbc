@@ -43,7 +43,7 @@
 				<string>MotorSuspension/LiftedShortOffroadSuspension3x3</string>
 			</ItemIds>
 		</Category>
-		<!-- Added to Keen's Small Blocks tab (the small Lifted Short has no small grid version) -->
+		<!-- Added to Keen's Small Blocks tab -->
 		<Category xsi:type="MyObjectBuilder_GuiBlockCategoryDefinition">
 			<Id>
 				<TypeId>GuiBlockCategoryDefinition</TypeId>
@@ -57,6 +57,10 @@
 				<string>MotorSuspension/SG_3x3_Lifted_Suspension_Right</string>
 				<string>MotorSuspension/SG_3x3_Offroad_Lifted_Suspension_Left</string>
 				<string>MotorSuspension/SG_3x3_Offroad_Lifted_Suspension_Right</string>
+				<string>MotorSuspension/SmallLiftedShortSuspension3x3mirrored</string>
+				<string>MotorSuspension/SmallLiftedShortSuspension3x3</string>
+				<string>MotorSuspension/SmallLiftedShortOffroadSuspension3x3mirrored</string>
+				<string>MotorSuspension/SmallLiftedShortOffroadSuspension3x3</string>
 			</ItemIds>
 		</Category>
 		<!-- GV Kharak Items, Propulsion; the 7x7 shows as two single icons (it is a size inside Keen's suspension groups, so it has no + here) -->

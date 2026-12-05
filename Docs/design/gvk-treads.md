@@ -25,7 +25,7 @@ Still to do:
 - The Rubber Track's in-game round 2 (runbook E23), and the gaps on Digi's track after the radius fix (E24 c).
 - The player change note: tracks built on Morue designs disappear and have to be rebuilt. The owner takes Morue out of the Workshop collection.
 - The second new style (T6).
-- Small grid's in-game test ([track-wheel-swap.md](track-wheel-swap.md), "Small grid"), and the small Lifted Short blocks.
+- Small grid's in-game test ([track-wheel-swap.md](track-wheel-swap.md), "Small grid", including the small Lifted Short blocks).
 
 ## How Tank Tracks draws a design
 

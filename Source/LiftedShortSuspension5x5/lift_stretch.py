@@ -158,9 +158,10 @@ def band_split(o, isl, b, w):
 
 
 def stretch(o, cut, lift, mode='arm', arm_tree=None, stay_tree=None, band_w=0.03, zone=(0.15, 0.85),
-            sgn=-1, pick=None):
+            sgn=-1, pick=None, band_min=0.5, vpick=None):
     """sgn=-1 moves world y < cut by -lift (the first build); sgn=+1 moves y > cut by +lift.
-    pick(island) -> bool limits the move to the islands it accepts."""
+    pick(island) -> bool limits the move to the islands it accepts; vpick(world co) -> bool to the vertices.
+    band_min: shortest non-tiling single quad (m along y) that gets a stretch band."""
     me = o.data; mw = o.matrix_world; imw = mw.inverted()
     rep = dict(obj=o.name, band=[], whole=[], uvisl=0, spread=[])
     side = (lambda y: y < cut) if sgn < 0 else (lambda y: y > cut)
@@ -182,7 +183,7 @@ def stretch(o, cut, lift, mode='arm', arm_tree=None, stay_tree=None, band_w=0.03
     bands = []
     for isl in info:
         if isl['arm'] and isl['y0'] < cut < isl['y1'] and not isl['tile'] \
-                and len(isl['verts']) == 4 and isl['y1'] - isl['y0'] > 0.5:
+                and len(isl['verts']) == 4 and isl['y1'] - isl['y0'] > band_min:
             b = min(max((isl['y0'] + isl['y1']) / 2, zone[0] + band_w), zone[1])
             bands.append((round(isl['y0'], 4), round(isl['y1'], 4), b, isl['yc']))
     for y0, y1, b, yc in bands:
@@ -207,7 +208,7 @@ def stretch(o, cut, lift, mode='arm', arm_tree=None, stay_tree=None, band_w=0.03
                 if mv:
                     M.update(isl['verts'])
         else:
-            M.update(i for i in isl['verts'] if side(W[i].y))
+            M.update(i for i in isl['verts'] if side(W[i].y) and (vpick is None or vpick(W[i])))
     # 4. UV refit on tiling faces. Pure faces (all loops moved or none) form
     #    components joined by UV-matching edges; crossing faces join a moved and an
     #    unmoved component and fix their offset difference to -g*lift, where g is

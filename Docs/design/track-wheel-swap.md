@@ -15,6 +15,9 @@ covers:
   - Content/Data/BlockVariantGroups.sbc
   - Content/Data/BlockCategories.sbc
   - Source/TrackWheels/scripts/shift_mwm.py
+  - Content/Models/SmallLiftedMotorSuspension*.mwm
+  - Content/Data/CubeBlocks_Suspension_LiftedShort_Regular.sbc
+  - Content/Data/CubeBlocks_Suspension_LiftedShort_Offroad.sbc
 ---
 
 # Track wheel swap: plan
@@ -186,7 +189,8 @@ Hub #353 (owner, 2026-12-04: "maximize the use of the track wheel model swap to 
 - **Radii:** Keen's small tires report 0.2 x the large values (0.179 / 0.424 / 0.651 / 1.096), small Wheel 1x1 0.179 and width 0.2. Digi's `VanillaOTT_Small_*` styles get a `Merge` and GVK's `LiftedOTT_Small_*` their Y moved out to match, by the large formula (Y + sqrt(old R² + (p/2)²) − sqrt(new R² + (p/2)²), his link's half pitch 0.2449 x scale).
 - **Blocks:** Keen's 32 small suspensions, the 16 small Zantulo blocks and `SmallWheel1x1`.
 - **Small Zantulo on Keen's line:** the same fix as large (Part B). `SG_3x3_Lifted_Suspension_ZANTULO.mwm` `electric_motor` y 0.479 → 0.527 (Keen's small `MotorSuspension`); the four small 1x1 blocks use the 3x3 model and build stages; the small 5x5 already mounts at 0.2 x Keen's large. Every small Right block listed `Right` twice and no `Left` mount point; fixed. New: small 2x2 Lifted and Offroad Lifted, Left and Right, on the 3x3 model with Keen's small 2x2 force and power, and Digi's small 2x2 over-the-tire values.
-- **Small Lifted Short and Offroad Lifted Short:** next, in Blender (two lifted small arms, as the large 5x5 in `Source/LiftedShortSuspension5x5/design.md`).
+- **Small Lifted Short and Offroad Lifted Short:** 16 blocks on two lifted copies of Keen's small short arms (1x1 to 3x3 on one, 5x5 on the other, as Keen), plate stretched 0.54 / 0.812 m toward DOWN: `Source/LiftedShortSmall/design.md`. Styles: Digi's `LiftedOTT_Small_<size>_Offroad` first, as on the large Lifted Short, then the four `_Small_<size>_Swap`.
+- **Small Zantulo 2x2 model path:** the 2x2 blocks from 29a3dfa named a `SG_2x2_Lifted_Suspension_ZANTULO` model that never existed; they use the 3x3 model, like the 1x1.
 
 Limits:
 - Keen's small tires collide on a relatively bigger sphere than the large ones (2x2: 0.484 m against 0.456 m for a 0.2 copy; the 1x1, 3x3 and 5x5 shapes couldn't be read), so a small tread may float a few centimetres. The fix is Y per size in the small `_Swap` styles, not a model change.
@@ -198,6 +202,7 @@ In-game test (restart the game fully first: new models and dummies):
 3. Small Zantulo 1x1, 2x2, 3x3 (Lifted and Offroad Lifted, Left and Right). Pass: the 1x1 shows the 3x3 arm, tires line up with Keen's, Right blocks attach by every side face; Digi's over-the-tire track still sits on the tires.
 4. Small Wheel 1x1 at each end of a small track. Pass: the end rollers show the Track Wheel 1x1 look on the line.
 5. LODs: back away. Pass: wheels and links simplify without popping out.
+6. Small Lifted Short and Offroad Lifted Short, 1x1 to 5x5, Left and Right (mirror-place one side). Pass: the plate runs out toward DOWN and the wheel sits at its end; the 1x1 to 3x3 share one arm; the vehicle rides about 0.54 m higher than on Keen's Short (0.81 m on the 5x5); the build stages and LODs show the long plate; under a track the wheels swap and sit on the tread line; the G menu shows them in the Lifted Short groups, and the size toggle switches between the large and small block.
 
 ## Existing grids and the player change note
 
