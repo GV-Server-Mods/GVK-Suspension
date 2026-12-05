@@ -12,7 +12,7 @@ Baseline, loaded first for any task here (skip it for typos, README, CI or git h
 - `se-dev-kharak`: GVK server context, zones, factions, naming and the owner's workflow.
 
 Triggers, loaded only when your task hits them:
-- When you work on models (`.blend`, `.mwm`, `.fbx`, `.hkt`, the Blender build scripts in `Source/*/scripts/`), block icons (`Content/Textures/Icons`, the render scripts in `Source/Icons/`), SEUT export or the Blender MCP, load `se-dev-seut`.
+- When you work on models (`.blend`, `.mwm`, `.fbx`, `.hkt`, the Blender build scripts in `Source/*/scripts/`), block icons (`Content/Textures/Icons`, the render scripts in `Source/Icons/`) in Icon Studio or Blender, SEUT export or the Blender MCP, load `se-dev-seut`.
 - When you read or edit the Python tools (`Source/`), load `python-guidelines`.
 - When you write player-facing text (Workshop description, block descriptions, in-game text, release notes), load `elements-of-style`.
 - When you edit AGENTS.md or CLAUDE.md, load `writing-for-agents`.
