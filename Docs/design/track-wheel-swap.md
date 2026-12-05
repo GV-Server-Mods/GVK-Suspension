@@ -1,8 +1,11 @@
 ---
 title: Track wheel swap (few suspension blocks, track wheels shown on demand)
-checked: 2026-11-28
+checked: 2026-12-04
 covers:
   - Content/Models/TankWheel*.mwm
+  - Content/Models/SmallTankWheel*.mwm
+  - Content/Models/SG_3x3_Lifted_Suspension_ZANTULO.mwm
+  - Source/TrackWheels/scripts/make_small_wheels.py
   - Content/Data/TankTracks.ini
   - Content/Models/LG_3x3_Lifted_Suspension_ZANTULO.mwm
   - Content/Data/CubeBlocks_Suspension_LiftedVanilla_Regular.sbc
@@ -104,7 +107,7 @@ Keen's own suspension blocks keep their SBC. Since the Morue pack was replaced (
 | Offroad Lifted Short (added 2026-11-22, owner: "just reuse the same suspension base model and pop the offroad wheels on") | 1x1, 2x2, 3x3, 5x5, both sides, large grid | Over-the-tire plus the Kharak `_Swap_Offroad` styles |
 | Keen's large suspensions | 1x1, 2x2, 3x3, 5x5 | Kharak `_Swap` (offroad tires: `_Swap_Offroad`) |
 | Zantulo Lifted / Offroad Lifted, large | 1x1, 2x2, 3x3, 5x5 | Over-the-tire plus Keen's Kharak styles (`_Swap` / `_Swap_Offroad`) |
-| Small grid | all | No change: there are no small track wheels |
+| Small grid | all | The four GVK designs' `_Small_*_Swap` styles (Small grid, below) |
 
 - 21 new `*_Swap` styles (1x1, 2x2, 5x5, for 7 tank designs; the 3x3 ones exist).
 - Offroad tires are a little bigger than vanilla ones, so offroad swap styles need Y = tank Y + (vanilla radius - offroad radius): 2x2 -0.022, 3x3 -0.033, 5x5 -0.042. The OTT pack overrides the offroad 1x1 radius to 1.23, so the offroad 1x1 needs +0.048.
@@ -173,6 +176,29 @@ Built 2026-11-25. Spot-checked in game the same day on the store Battlecruiser a
 
 In-game test (restart the game fully first): a Lifted Short 3x3 track with a Wheel 1x1 at each end, against the hull and facing out, once per design. Pass: the end rollers show the Track Wheel 1x1 (double under Double Tread) on the line, at the same track height as the suspension wheels; removing the track brings the tires back; welding one from a projection shows the bare wheel, then the full one.
 
+## Small grid (built 2026-12-04)
+
+Hub #353 (owner, 2026-12-04: "maximize the use of the track wheel model swap to minimize the number of required suspension blocks"). Small grid gets the swap on tire suspensions only: no Short Track, Lifted Short Track or Track Wheel blocks. All four designs are offered (owner: "All four").
+
+- **Swap models:** `Content/Models/SmallTankWheel*.mwm` (single, double, the Wheel 1x1 rollers; main, LODs and the construction look), made from the large ones by `Source/TrackWheels/scripts/make_small_wheels.py` with `shift_mwm.py --scale 0.2`. Keen's small suspensions and Wheel 1x1 are 0.2 copies of the large ones, but his small tires attach at their own point (`wheel` y: −0.308 / −0.231 / −0.348 / −0.936 against 0.2 x large −0.380 / −0.226 / −0.342 / −0.814). Each size's mesh moves along the axle by that difference, so the wheel hangs where the tire does and the grooves keep a 0.2 copy of the large line. LODs switch at 5 / 10 / 20 m. Rerun the script after any large track wheel export.
+- **Designs and styles:** `<Design>_Small` (separate from `_Large`, so tracks can't join across grid sizes), one `_Small_<size>_Swap` per design and size that inherits the large `_Swap` with `SegmentScale` x 0.2, X = 0.2 x large X + the move above, Y = 0.2 x large Y, and the small models; a `_Flip` copy each; `_Small_1x1_Static_Wheel1x1` on Keen's `SmallWheel1x1` (a plain 0.2 copy). The links are the large ones scaled; Tank Tracks divides LOD distance by the Z scale, so they switch 5x sooner.
+- **Offroad:** Keen's small offroad tires are the size of his plain ones (unlike the large), so offroad blocks take the plain swap styles. No `_Swap_Offroad` on small grid.
+- **Radii:** Keen's small tires report 0.2 x the large values (0.179 / 0.424 / 0.651 / 1.096), small Wheel 1x1 0.179 and width 0.2. Digi's `VanillaOTT_Small_*` styles get a `Merge` and GVK's `LiftedOTT_Small_*` their Y moved out to match, by the large formula (Y + sqrt(old R² + (p/2)²) − sqrt(new R² + (p/2)²), his link's half pitch 0.2449 x scale).
+- **Blocks:** Keen's 32 small suspensions, the 16 small Zantulo blocks and `SmallWheel1x1`.
+- **Small Zantulo on Keen's line:** the same fix as large (Part B). `SG_3x3_Lifted_Suspension_ZANTULO.mwm` `electric_motor` y 0.479 → 0.527 (Keen's small `MotorSuspension`); the four small 1x1 blocks use the 3x3 model and build stages; the small 5x5 already mounts at 0.2 x Keen's large. Every small Right block listed `Right` twice and no `Left` mount point; fixed. New: small 2x2 Lifted and Offroad Lifted, Left and Right, on the 3x3 model with Keen's small 2x2 force and power, and Digi's small 2x2 over-the-tire values.
+- **Small Lifted Short and Offroad Lifted Short:** next, in Blender (two lifted small arms, as the large 5x5 in `Source/LiftedShortSuspension5x5/design.md`).
+
+Limits:
+- Keen's small tires collide on a relatively bigger sphere than the large ones (2x2: 0.484 m against 0.456 m for a 0.2 copy; the 1x1, 3x3 and 5x5 shapes couldn't be read), so a small tread may float a few centimetres. The fix is Y per size in the small `_Swap` styles, not a model change.
+- The small 5x5 tire's hub reaches 0.12 m less toward the suspension than a 0.2 copy of the large one; the swapped 5x5 wheel may show its inner face against the suspension.
+
+In-game test (restart the game fully first: new models and dummies):
+1. A small rover on Keen's Suspension 1x1, 2x2 and 3x3 in one row, each design in turn. Pass: road wheels instead of tires, every groove on one line, the tread on the wheels and on the ground (note any gap per size).
+2. The same on Short Suspension and on 5x5. Pass: grooves on one line; no wheel cutting into the suspension.
+3. Small Zantulo 1x1, 2x2, 3x3 (Lifted and Offroad Lifted, Left and Right). Pass: the 1x1 shows the 3x3 arm, tires line up with Keen's, Right blocks attach by every side face; Digi's over-the-tire track still sits on the tires.
+4. Small Wheel 1x1 at each end of a small track. Pass: the end rollers show the Track Wheel 1x1 look on the line.
+5. LODs: back away. Pass: wheels and links simplify without popping out.
+
 ## Existing grids and the player change note
 
 - Short Track and Lifted Short Track 3x3 and 5x5 vehicles ride 0.35 / 0.45 m lower and run about 9% / 7% slower, the same as Lifted Short on tires.
@@ -185,7 +211,6 @@ In-game test (restart the game fully first): a Lifted Short 3x3 track with a Whe
 - Every client and the server need a Tank Tracks build with the swap crash fix before any of this ships. Stock 1.1.5 crashes.
 - A destroyed track leaves the other wheels showing the swap until their next model refresh. If a new track is built on them before that, a 5x5 steers around a pivot 0.26 m off, on that client only.
 - Swapped wheels leave tire trails (trails follow the wheel block, not the model).
-- Small grid has no track wheels.
 
 ## In-game tests
 
@@ -214,6 +239,6 @@ In-game test (restart the game fully first): a Lifted Short 3x3 track with a Whe
 - **D5. Done:** offroad tires get their own _Swap_Offroad styles with the offroad drops ([gvk-treads.md](gvk-treads.md)), on Keen's offroad suspensions and Offroad Lifted alike.
 - **D6. Decided: keep** (owner, 2026-11-22: "I'd rather the 7x7s just be in there as individuals in that group"). The 7x7s stay, with no tracks, as single icons in the GV Kharak Items and Propulsion tabs; on Home they sit in Keen's suspension groups. Was: leave it search-only with no tracks, or retire it?
 - **D7. Decided: hide** (owner, 2026-11-22: "Hide it too"). Every Track Wheel block has `GuiVisible` and `Public` false (Part C); built ones keep working. Was: keep as they are, or put the 1x1 and 3x3 in one visible group?
-- **D9. Decided: later** (owner, 2026-11-22, T4 in [gvk-treads.md](gvk-treads.md)): large grid only for now; small-grid track wheels and `KharakTread_Small` come later. Was: no swaps for now, or a hub issue to model small track wheels?
+- **D9. Done 2026-12-04** (owner: "all of the small grid equivalents, and their tank tracks"; hub #353): small grid swaps to 0.2 copies of the track wheels, all four designs (Small grid, above). Was: later (2026-11-22).
 - **D10. Superseded 2026-11-22** by moving the Zantulo mount (Part B, "Zantulo on Keen's line"); the 1x1 now uses the 2x2/3x3 model. Earlier pick: the shifted swap model (owner, 2026-11-21: "two models are fine"). Was: Zantulo and Offroad Lifted 1x1: a swap model shifted 0.96 m onto the line (it shows away from the tire it rides on), or hide those two 1x1 suspensions instead (owner, 2026-11-21: "I almost want to just delete that one")?
 - **D11. Superseded 2026-11-22:** with the mount moved, the normal Track Wheel blocks fit Zantulo tracks. Earlier pick: make them (owner, 2026-11-21: "Yes, make them"). Was: static idlers for the Zantulo line: two new Track Wheel blocks (1x1, 3x3) 0.28 m nearer the hull, or keep one pair and accept a 0.28 m offset on Zantulo tracks?

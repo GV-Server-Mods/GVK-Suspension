@@ -11,7 +11,7 @@ covers:
 
 # GVK treads
 
-GVK's own track designs for Digi's Tank Tracks (Framework 3208995513, Builder 3209005014), large grid only. They replaced the Morue pack (3225398014), so nothing reads as a copy of Morue's. This page holds the final specs, the Tank Tracks behavior they rely on, and the lessons for the next design. Every review round, render pick and superseded number is in this file's history up to GVK_Suspension a4031e3.
+GVK's own track designs for Digi's Tank Tracks (Framework 3208995513, Builder 3209005014), on large grid and, at 0.2 scale, small grid (T4). They replaced the Morue pack (3225398014), so nothing reads as a copy of Morue's. This page holds the final specs, the Tank Tracks behavior they rely on, and the lessons for the next design. Every review round, render pick and superseded number is in this file's history up to GVK_Suspension a4031e3.
 
 | Design | Id | State |
 |---|---|---|
@@ -24,7 +24,8 @@ The Workshop has the Kharak designs as of @98c8131. The radius fix ([Link bunchi
 Still to do:
 - The Rubber Track's in-game round 2 (runbook E23), and the gaps on Digi's track after the radius fix (E24 c).
 - The player change note: tracks built on Morue designs disappear and have to be rebuilt. The owner takes Morue out of the Workshop collection.
-- The second new style (T6), then small grid (T4).
+- The second new style (T6).
+- Small grid's in-game test ([track-wheel-swap.md](track-wheel-swap.md), "Small grid"), and the small Lifted Short blocks.
 
 ## How Tank Tracks draws a design
 
@@ -400,7 +401,9 @@ Every other design followed the same day (owner, 2026-11-24: "can we do the same
 | Keen's Offroad and Offroad Short Suspension | The three `_Swap_Offroad` |
 | Track Wheel and Short Track Wheel 1x1 and 3x3 | `VanillaOTT_Large_<size>_Static_TrackWheel` and the three `_Static` |
 | Keen's Wheel 1x1 | Digi's over-the-tire style from his pack, then `*_Large_1x1_Static_Wheel1x1` for all four designs |
-| Small grid (`SG_*`) | `LiftedOTT_Small_*` only, until T4 |
+| Small Zantulo (`SG_*`) | `LiftedOTT_Small_<size>` (offroad: `_Offroad`) and the four `_Small_<size>_Swap` |
+| Keen's small suspensions, plain and offroad | The four `_Small_<size>_Swap`; Digi's vanilla track comes from his pack |
+| Keen's Small Wheel 1x1 | Digi's over-the-tire style from his pack, then `*_Small_1x1_Static_Wheel1x1` |
 
 Keen's suspension SBC stays untouched.
 
@@ -431,7 +434,7 @@ From building and testing:
 - **T1, name:** "Kharak Tread", ids `KharakTread_Large` / `KharakTread_Small`.
 - **T2, paint:** fixed dark painted metal with rubber pads (`RubberScratched` until 2026-11-24, Keen's tire rubber since); the tread never takes the grid's paint.
 - **T3, Keen's suspensions:** Keen's large-grid suspensions get GVK swap styles next to Digi's vanilla track; their SBC stays untouched. Offroad tires use the offroad Y (D5 in track-wheel-swap.md).
-- **T4, small grid: later** (owner: "those probably need new track wheel models too"), together with D9 in track-wheel-swap.md. Until then the `SG_*` blocks and Keen's small-grid suspensions offer only Digi's vanilla track, and small-grid tracks on Morue designs disappear.
+- **T4, small grid: built 2026-12-04** (owner: "all of the small grid equivalents, and their tank tracks"; hub #353): every design gets a `_Small` design at 0.2 scale on 0.2 copies of the track wheels ([track-wheel-swap.md](track-wheel-swap.md), "Small grid"). Was: later (owner, 2026-11-22: "those probably need new track wheel models too").
 - **T5, 5x5 link:** the Kharak designs scale one link 2.13x along and in thickness; the Rubber Track has its own 5x5 link.
 - **T6, more styles:** two more GVK designs once the Kharak ones pass every test. First the Rubber Track; the second is next.
 - **DT1-DT3:** no edge wear, decals or hinge pins on the Kharak Tread. Hinge pins replaced on 2026-11-24 by a 9 cm hinge rod seen through an underside slot (owner: "add a metal hinge rod on the back of the tread"; picked "Underside slot").
