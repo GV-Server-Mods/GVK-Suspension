@@ -1,10 +1,12 @@
 """Background Blender: collision and export settings for a lifted small scene (after lift_small.py), then save.
 
-    blender -b <file>.blend --python finish_scene.py -- <half cell span> <plate bottom z> <plate half width>
+    blender -b <file>.blend --python finish_scene.py -- <half span> <plate bottom z> <plate half width>
+
+Half span: one number for a cube, or x,y,z in Blender axes (the large 1x1x2 compact: 1.25,2.5,1.25).
 
 Collision is two boxes inside the bounding box, as the large 5x5: the base (full width, up to the plate) and the
 plate (its width, up to the top). The plate past the block has none: collision outside the bounding box makes the
-game fall back to cube collision. Exports as a small block only, no SBC (the definitions are hand written).
+game fall back to cube collision. Exports for the scene's grid size only, no SBC (the definitions are hand written).
 """
 import sys
 
@@ -12,8 +14,10 @@ import bmesh
 import bpy
 from mathutils import Matrix
 
-h, zp, w = (float(v) for v in sys.argv[sys.argv.index("--") + 1:][:3])
-e = h - 0.001
+A = sys.argv[sys.argv.index("--") + 1:]
+h = [float(v) for v in A[0].split(",")] if "," in A[0] else [float(A[0])] * 3
+zp, w = float(A[1]), float(A[2])
+ex, ey, e = (v - 0.001 for v in h)
 scn = next(s for s in bpy.data.scenes if s.seut.sceneType == 'mainScene')
 win = bpy.context.window or bpy.context.window_manager.windows[0]
 win.scene = scn
@@ -21,7 +25,7 @@ col = next(c for c in scn.collection.children_recursive if c.name.startswith("Co
 for o in list(col.objects):
     bpy.data.objects.remove(o, do_unlink=True)
 
-for name, lo, hi in (("Collision_Base", (-e, -e, -e), (e, e, zp)), ("Collision_Arm", (-w, -e, zp), (w, e, e))):
+for name, lo, hi in (("Collision_Base", (-ex, -ey, -e), (ex, ey, zp)), ("Collision_Arm", (-w, -ey, zp), (w, ey, e))):
     me = bpy.data.meshes.new(name)
     bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
     for v in bm.verts:
@@ -37,8 +41,8 @@ for name, lo, hi in (("Collision_Base", (-e, -e, -e), (e, e, zp)), ("Collision_A
     print("COLL", name, lo, hi)
 
 s = scn.seut
-s.export_largeGrid = False
-s.export_smallGrid = True
+s.export_largeGrid = s.gridScale == 'large'
+s.export_smallGrid = s.gridScale == 'small'
 s.mod_path = r"C:\Users\blayl\source\repos\MDK2 Mods\GVK_Suspension\Content"
 s.export_exportPath = r"C:\Users\blayl\source\repos\MDK2 Mods\GVK_Suspension\Content\Models"
 s.export_sbc_type = 'none'

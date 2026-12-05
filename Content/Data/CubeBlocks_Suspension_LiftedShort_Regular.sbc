@@ -215,8 +215,8 @@
 			</MountPoints>
 			<BuildProgressModels>
 				<Model BuildPercentUpperBound="0.33" File="Models\LiftedMotorSuspensionCompact_BS1.mwm"/>
-				<Model BuildPercentUpperBound="0.66" File="Models\Cubes\Large\MotorSuspensionCompactConstruction_2.mwm"/>
-				<Model BuildPercentUpperBound="1.00" File="Models\Cubes\Large\MotorSuspensionCompactConstruction_3.mwm"/>
+				<Model BuildPercentUpperBound="0.66" File="Models\LiftedMotorSuspensionCompact_BS2.mwm"/>
+				<Model BuildPercentUpperBound="1.00" File="Models\LiftedMotorSuspensionCompact_BS3.mwm"/>
 			</BuildProgressModels>
 			<VoxelPlacement>
 				<StaticMode>
@@ -302,8 +302,8 @@
 			</MountPoints>
 			<BuildProgressModels>
 				<Model BuildPercentUpperBound="0.33" File="Models\LiftedMotorSuspensionCompact_BS1.mwm"/>
-				<Model BuildPercentUpperBound="0.66" File="Models\Cubes\Large\MotorSuspensionCompactConstruction_2.mwm"/>
-				<Model BuildPercentUpperBound="1.00" File="Models\Cubes\Large\MotorSuspensionCompactConstruction_3.mwm"/>
+				<Model BuildPercentUpperBound="0.66" File="Models\LiftedMotorSuspensionCompact_BS2.mwm"/>
+				<Model BuildPercentUpperBound="1.00" File="Models\LiftedMotorSuspensionCompact_BS3.mwm"/>
 			</BuildProgressModels>
 			<VoxelPlacement>
 				<StaticMode>
@@ -391,8 +391,8 @@
 			</MountPoints>
 			<BuildProgressModels>
 				<Model BuildPercentUpperBound="0.33" File="Models\LiftedMotorSuspensionCompact_BS1.mwm"/>
-				<Model BuildPercentUpperBound="0.66" File="Models\Cubes\Large\MotorSuspensionCompactConstruction_2.mwm"/>
-				<Model BuildPercentUpperBound="1.00" File="Models\Cubes\Large\MotorSuspensionCompactConstruction_3.mwm"/>
+				<Model BuildPercentUpperBound="0.66" File="Models\LiftedMotorSuspensionCompact_BS2.mwm"/>
+				<Model BuildPercentUpperBound="1.00" File="Models\LiftedMotorSuspensionCompact_BS3.mwm"/>
 			</BuildProgressModels>
 			<VoxelPlacement>
 				<StaticMode>
@@ -478,8 +478,8 @@
 			</MountPoints>
 			<BuildProgressModels>
 				<Model BuildPercentUpperBound="0.33" File="Models\LiftedMotorSuspensionCompact_BS1.mwm"/>
-				<Model BuildPercentUpperBound="0.66" File="Models\Cubes\Large\MotorSuspensionCompactConstruction_2.mwm"/>
-				<Model BuildPercentUpperBound="1.00" File="Models\Cubes\Large\MotorSuspensionCompactConstruction_3.mwm"/>
+				<Model BuildPercentUpperBound="0.66" File="Models\LiftedMotorSuspensionCompact_BS2.mwm"/>
+				<Model BuildPercentUpperBound="1.00" File="Models\LiftedMotorSuspensionCompact_BS3.mwm"/>
 			</BuildProgressModels>
 			<VoxelPlacement>
 				<StaticMode>
@@ -565,8 +565,8 @@
 			</MountPoints>
 			<BuildProgressModels>
 				<Model BuildPercentUpperBound="0.33" File="Models\LiftedMotorSuspensionCompact_BS1.mwm"/>
-				<Model BuildPercentUpperBound="0.66" File="Models\Cubes\Large\MotorSuspensionCompactConstruction_2.mwm"/>
-				<Model BuildPercentUpperBound="1.00" File="Models\Cubes\Large\MotorSuspensionCompactConstruction_3.mwm"/>
+				<Model BuildPercentUpperBound="0.66" File="Models\LiftedMotorSuspensionCompact_BS2.mwm"/>
+				<Model BuildPercentUpperBound="1.00" File="Models\LiftedMotorSuspensionCompact_BS3.mwm"/>
 			</BuildProgressModels>
 			<VoxelPlacement>
 				<StaticMode>
@@ -651,8 +651,8 @@
 			</MountPoints>
 			<BuildProgressModels>
 				<Model BuildPercentUpperBound="0.33" File="Models\LiftedMotorSuspensionCompact_BS1.mwm"/>
-				<Model BuildPercentUpperBound="0.66" File="Models\Cubes\Large\MotorSuspensionCompactConstruction_2.mwm"/>
-				<Model BuildPercentUpperBound="1.00" File="Models\Cubes\Large\MotorSuspensionCompactConstruction_3.mwm"/>
+				<Model BuildPercentUpperBound="0.66" File="Models\LiftedMotorSuspensionCompact_BS2.mwm"/>
+				<Model BuildPercentUpperBound="1.00" File="Models\LiftedMotorSuspensionCompact_BS3.mwm"/>
 			</BuildProgressModels>
 			<VoxelPlacement>
 				<StaticMode>

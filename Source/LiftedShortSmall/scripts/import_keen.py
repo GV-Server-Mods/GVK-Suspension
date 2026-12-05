@@ -1,7 +1,9 @@
-"""Background Blender: a new .blend with one small-grid SEUT main scene holding Keen's small short suspension
+"""Background Blender: a new .blend with one SEUT main scene holding Keen's short suspension
 (main, LODs, build stages and their LODs) through SEUT's Import Complete.
 
-    blender -b --python import_keen.py -- <Keen model name> <SubtypeId> <bbox cells> <out.blend>
+    blender -b --python import_keen.py -- <Keen model name> <SubtypeId> <bbox cells> <out.blend> [small|large]
+
+Cells: one number for a cube, or x,y,z (Keen's large compact is 1,1,2). The grid defaults to small.
 
 e.g. MotorSuspensionCompact SmallLiftedMotorSuspensionCompact 1 ...\\SmallLiftedCompact.blend
 Keen's LOD distances are copied from his XML afterwards (Import Complete sets SEUT's 25/50/100).
@@ -14,15 +16,18 @@ import sys
 
 import bpy
 
-SDK = r"C:\Program Files (x86)\Steam\steamapps\common\SpaceEngineersModSDK\OriginalContent\Models\Cubes\small"
-keen, subtype, cells, out = sys.argv[sys.argv.index("--") + 1:][:4]
-cells = int(cells)
+A = sys.argv[sys.argv.index("--") + 1:]
+keen, subtype, cells, out = A[:4]
+grid = A[4] if len(A) > 4 else 'small'
+cells = [int(c) for c in cells.split(",")] if "," in cells else [int(cells)] * 3
+SDK = os.path.join(r"C:\Program Files (x86)\Steam\steamapps\common\SpaceEngineersModSDK\OriginalContent\Models\Cubes",
+                   grid)
 
 win = bpy.context.window or bpy.context.window_manager.windows[0]
 scn = bpy.context.scene
 win.scene = scn
 scn.seut.sceneType = 'mainScene'
-scn.seut.gridScale = 'small'
+scn.seut.gridScale = grid
 area = next(a for a in win.screen.areas if a.type == 'VIEW_3D')
 region = next(r for r in area.regions if r.type == 'WINDOW')
 
@@ -53,8 +58,8 @@ with ov(), contextlib.redirect_stdout(buf):
 print("\n".join(l for l in buf.getvalue().splitlines() if "I0" in l or "E0" in l or "W0" in l)[-2000:])
 
 scn = bpy.context.window.scene if bpy.context.window else scn
-scn.seut.gridScale = 'small'
-scn.seut.bBox_X = scn.seut.bBox_Y = scn.seut.bBox_Z = cells
+scn.seut.gridScale = grid
+scn.seut.bBox_X, scn.seut.bBox_Y, scn.seut.bBox_Z = cells
 with ov():
     scn.seut.subtypeId = subtype
 
