@@ -110,6 +110,67 @@ namespace SETestKit
 				return text.ToString();
 			});
 
+			On("tt-align", "tt-align <grid> [left|right]", "the builder's alignment check (Tank Tracks Track.CheckAlignment) for one side, roller by roller: width, lateral center and the margin to the widest wheel's padded span", words =>
+			{
+				Ready();
+				var grid = Grid(words[0]);
+				string side = words.Count > 1 ? words[1] : "left";
+				var rollers = Rollers(grid);
+				double middle = rollers.Average(b => b.Position.X);
+				var picked = rollers.Where(b => side == "left" ? b.Position.X < middle : b.Position.X > middle).OfType<IMyMotorSuspension>().ToList();
+				var rows = new List<Tuple<IMyMotorSuspension, double, double, double>>(); // block, width, radius, unused
+				var centers = new Dictionary<IMyMotorSuspension, Vector3D>();
+				foreach (var s in picked)
+				{
+					if (s.Top == null)
+						continue;
+					WheelOverride wo;
+					api.Definitions.WheelOverrides.TryGetValue(s.Top.BlockDefinition, out wo);
+					double width = wo != null && wo.WidthOverride != null ? wo.WidthOverride.Value : s.Top.LocalAABB.Height;
+					double radius = wo != null && wo.RadiusOverride != null ? wo.RadiusOverride.Value : s.Top.LocalAABB.Width / 2;
+					double outOffset = wo != null && wo.OutOffset != null ? wo.OutOffset.Value : 0;
+					// the builder's WorldCenter: the wheel's position pushed OutOffset along its suspension's up
+					rows.Add(Tuple.Create(s, width, radius, 0.0));
+					centers[s] = s.Top.PositionComp.GetPosition() + s.PositionComp.WorldMatrixRef.Up * outOffset;
+				}
+				if (rows.Count == 0)
+					throw new Exception(side + ": no suspension with a wheel");
+				var primary = rows.OrderByDescending(r => r.Item2 + r.Item3).First();
+				// the check's Z axis is the primary suspension's up
+				var axis = primary.Item1.PositionComp.WorldMatrixRef.Up;
+				double padded = primary.Item2 / 2 * 1.4;
+				var text = new StringBuilder();
+				text.Append(side + ": primary " + primary.Item1.DefinitionDisplayNameText + " width " + primary.Item2.ToString("0.###") + ", span +-" + padded.ToString("0.###") + "\n");
+				foreach (var r in rows)
+				{
+					double d = axis.Dot(centers[r.Item1] - centers[primary.Item1]);
+					double room = padded - (Math.Abs(d) + r.Item2 / 2);
+					text.Append("  " + r.Item1.DefinitionDisplayNameText + " width " + r.Item2.ToString("0.###") + " radius " + r.Item3.ToString("0.###")
+						+ " up.dot " + axis.Dot(r.Item1.PositionComp.WorldMatrixRef.Up).ToString("0.##") + " off " + d.ToString("0.###") + " room " + room.ToString("0.###") + (room < 0 ? " TOO WIDE" : "") + "\n");
+				}
+				return text.ToString();
+			});
+
+			On("tt-wheels", "tt-wheels <grid>", "each suspension's cell and its wheel's position in the grid's own coordinates, in cells (x across the grid), as the wheel settles", words =>
+			{
+				Ready();
+				var grid = Grid(words[0]);
+				var inverse = MatrixD.Invert(grid.WorldMatrix);
+				float size = grid.GridSize;
+				var text = new StringBuilder();
+				foreach (var s in Rollers(grid).OfType<IMyMotorSuspension>().OrderBy(b => b.Position.Z).ThenBy(b => b.Position.X))
+				{
+					if (s.Top == null)
+						continue;
+					var wheel = Vector3D.Transform(s.Top.PositionComp.GetPosition(), inverse) / size;
+					var block = Vector3D.Transform(s.PositionComp.GetPosition(), inverse) / size;
+					var up = Vector3D.TransformNormal(s.PositionComp.WorldMatrixRef.Up, inverse);
+					text.Append(s.BlockDefinition.SubtypeName + " cell " + s.Position + " block center " + block.ToString("0.00") + " wheel " + wheel.ToString("0.00")
+						+ " across " + (wheel.X - block.X).ToString("0.00") + " cells (" + ((wheel.X - block.X) * size).ToString("0.00") + " m), up " + up.ToString("0") + "\n");
+				}
+				return text.ToString();
+			});
+
 			On("untrack", "untrack <grid>", "deletes every track on the grid", words =>
 			{
 				Ready();
