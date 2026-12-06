@@ -5,7 +5,7 @@
 		<Decal>
 			<Id>
 				<TypeId>DecalDefinition</TypeId>
-				<SubtypeId>GenericMaterialDamage</SubtypeId>
+				<SubtypeId>Trail_RealWheel7x7</SubtypeId>
 			</Id>
 			<Target>GenericMaterial</Target>
 			<Source>RealWheel7x7</Source>
@@ -62,7 +62,7 @@
 		<Decal>
 			<Id>
 				<TypeId>DecalDefinition</TypeId>
-				<SubtypeId>GenericMaterialDamage</SubtypeId>
+				<SubtypeId>Trail_RealWheel7x7mirrored</SubtypeId>
 			</Id>
 			<Target>GenericMaterial</Target>
 			<Source>RealWheel7x7mirrored</Source>
@@ -119,7 +119,7 @@
 		<Decal>
 			<Id>
 				<TypeId>DecalDefinition</TypeId>
-				<SubtypeId>GenericMaterialDamage</SubtypeId>
+				<SubtypeId>Trail_SmallRealWheel7x7</SubtypeId>
 			</Id>
 			<Target>GenericMaterial</Target>
 			<Source>SmallRealWheel7x7</Source>
@@ -176,7 +176,7 @@
 		<Decal>
 			<Id>
 				<TypeId>DecalDefinition</TypeId>
-				<SubtypeId>GenericMaterialDamage</SubtypeId>
+				<SubtypeId>Trail_SmallRealWheel7x7mirrored</SubtypeId>
 			</Id>
 			<Target>GenericMaterial</Target>
 			<Source>SmallRealWheel7x7mirrored</Source>
@@ -234,7 +234,7 @@
         <Decal>
             <Id>
                 <TypeId>DecalDefinition</TypeId>
-                <SubtypeId>GenericMaterialDamage</SubtypeId>
+                <SubtypeId>Trail_RealTrackWheel</SubtypeId>
             </Id>
             <Target>GenericMaterial</Target>
             <Source>RealTrackWheel</Source>
@@ -291,7 +291,7 @@
         <Decal>
             <Id>
                 <TypeId>DecalDefinition</TypeId>
-                <SubtypeId>GenericMaterialDamage</SubtypeId>
+                <SubtypeId>Trail_RealTrackWheel5x5</SubtypeId>
             </Id>
             <Target>GenericMaterial</Target>
             <Source>RealTrackWheel5x5</Source>
@@ -348,7 +348,7 @@
         <Decal>
             <Id>
                 <TypeId>DecalDefinition</TypeId>
-                <SubtypeId>GenericMaterialDamage</SubtypeId>
+                <SubtypeId>Trail_RealTrackWheel1x1</SubtypeId>
             </Id>
             <Target>GenericMaterial</Target>
             <Source>RealTrackWheel1x1</Source>
@@ -405,7 +405,7 @@
         <Decal>
             <Id>
                 <TypeId>DecalDefinition</TypeId>
-                <SubtypeId>GenericMaterialDamage</SubtypeId>
+                <SubtypeId>Trail_RealTrackWheel2x2</SubtypeId>
             </Id>
             <Target>GenericMaterial</Target>
             <Source>RealTrackWheel2x2</Source>
@@ -463,7 +463,7 @@
 		<Decal>
 			<Id>
 				<TypeId>DecalDefinition</TypeId>
-				<SubtypeId>GenericMaterialDamage</SubtypeId>
+				<SubtypeId>Trail_SG_1x1_Offroad_Wheel_Left</SubtypeId>
 			</Id>
 			<Target>GenericMaterial</Target>
 			<Source>SG_1x1_Offroad_Wheel_Left</Source>
@@ -520,7 +520,7 @@
 		<Decal>
 			<Id>
 				<TypeId>DecalDefinition</TypeId>
-				<SubtypeId>GenericMaterialDamage</SubtypeId>
+				<SubtypeId>Trail_SG_1x1_Offroad_Wheel_Right</SubtypeId>
 			</Id>
 			<Target>GenericMaterial</Target>
 			<Source>SG_1x1_Offroad_Wheel_Right</Source>

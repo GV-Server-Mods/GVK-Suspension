@@ -1,0 +1,46 @@
+# A 3x3 and a 5x5 Lifted Short in one track: the builder refuses them side by side and takes them with the 3x3 moved out (hub #846; E34 (c))
+# Tank Tracks Track.CheckAlignment wants every wheel inside the widest wheel's width, padded by 1.4. A 5x5 wheel sits 7.10 m from its block and a 3x3 wheel 3.14 m, so
+# in the same cell the 3x3 wheel is 5.2 m inside the 5x5 wheel (the limit is 4.06 m). One cell (2.5 m) further out leaves 2.7 m; two cells leave 0.2 m. Run: setk test mixed-3x3-5x5
+set world EnableSunRotation=false
+clear
+build plat LargeBlockArmorBlock*24@0,0,0 LargeBlockArmorBlock*24@0,0,1 LargeBlockArmorBlock*24@0,0,2 LargeBlockArmorBlock*24@0,0,3 LargeBlockArmorBlock*24@0,0,4 LargeBlockArmorBlock*24@0,0,5 LargeBlockArmorBlock*24@0,0,6 LargeBlockArmorBlock*24@0,0,7 LargeBlockArmorBlock*24@0,0,8 LargeBlockArmorBlock*24@0,0,9 LargeBlockArmorBlock*24@0,0,10 LargeBlockArmorBlock*24@0,0,11 LargeBlockArmorBlock*24@0,0,12 LargeBlockArmorBlock*24@0,0,13 LargeBlockArmorBlock*24@0,0,14 LargeBlockArmorBlock*24@0,0,15 LargeBlockArmorBlock*24@0,0,16 LargeBlockArmorBlock*24@0,0,17 LargeBlockArmorBlock*24@0,0,18 LargeBlockArmorBlock*24@0,0,19 LargeBlockArmorBlock*24@0,0,20 LargeBlockArmorBlock*24@0,0,21 LargeBlockArmorBlock*24@0,0,22 LargeBlockArmorBlock*24@0,0,23 LargeBlockArmorBlock*24@0,0,24 LargeBlockArmorBlock*24@0,0,25 LargeBlockArmorBlock*24@0,0,26 LargeBlockArmorBlock*24@0,0,27 station at=ground+0,-1,0 noplate
+build r LargeHeavyBlockArmorBlock@0,0,0 LargeHeavyBlockArmorBlock@0,-1,0 LargeHeavyBlockArmorBlock@0,0,1 LargeHeavyBlockArmorBlock@0,-1,1 LargeHeavyBlockArmorBlock@0,0,2 LargeHeavyBlockArmorBlock@0,-1,2 LargeHeavyBlockArmorBlock@0,0,3 LargeHeavyBlockArmorBlock@0,-1,3 LargeHeavyBlockArmorBlock@0,0,4 LargeHeavyBlockArmorBlock@0,-1,4 LargeHeavyBlockArmorBlock@0,0,5 LargeHeavyBlockArmorBlock@0,-1,5 LargeHeavyBlockArmorBlock@0,0,6 LargeHeavyBlockArmorBlock@0,-1,6 LargeHeavyBlockArmorBlock@0,0,7 LargeHeavyBlockArmorBlock@0,-1,7 LargeHeavyBlockArmorBlock@0,0,8 LargeHeavyBlockArmorBlock@0,-1,8 LargeHeavyBlockArmorBlock@0,0,9 LargeHeavyBlockArmorBlock@0,-1,9 LargeHeavyBlockArmorBlock@0,0,10 LargeHeavyBlockArmorBlock@0,-1,10 LargeHeavyBlockArmorBlock@0,0,11 LargeHeavyBlockArmorBlock@0,-1,11 LargeHeavyBlockArmorBlock@0,0,12 LargeHeavyBlockArmorBlock@0,-1,12 LargeHeavyBlockArmorBlock@0,0,13 LargeHeavyBlockArmorBlock@0,-1,13 LargeHeavyBlockArmorBlock@0,0,14 LargeHeavyBlockArmorBlock@0,-1,14 LargeHeavyBlockArmorBlock@0,0,15 LargeHeavyBlockArmorBlock@0,-1,15 LargeHeavyBlockArmorBlock@0,0,16 LargeHeavyBlockArmorBlock@0,-1,16 LargeBlockBatteryBlock@0,1,0 LiftedShortSuspension5x5@1,-2,0:Forward,Right LiftedShortSuspension5x5mirrored@-2,-2,0:Forward,Left LiftedShortSuspension3x3@1,-1,8:Forward,Right LiftedShortSuspension3x3mirrored@-1,-1,8:Forward,Left ship at=plat+30,19,35 noplate
+until r/Suspension attached=true within=20
+pin r
+# the wheels take a few seconds to reach their final place; the alignment is read then
+wait 8
+fails track r KharakTreadMk2_Large
+clear
+build plat LargeBlockArmorBlock*24@0,0,0 LargeBlockArmorBlock*24@0,0,1 LargeBlockArmorBlock*24@0,0,2 LargeBlockArmorBlock*24@0,0,3 LargeBlockArmorBlock*24@0,0,4 LargeBlockArmorBlock*24@0,0,5 LargeBlockArmorBlock*24@0,0,6 LargeBlockArmorBlock*24@0,0,7 LargeBlockArmorBlock*24@0,0,8 LargeBlockArmorBlock*24@0,0,9 LargeBlockArmorBlock*24@0,0,10 LargeBlockArmorBlock*24@0,0,11 LargeBlockArmorBlock*24@0,0,12 LargeBlockArmorBlock*24@0,0,13 LargeBlockArmorBlock*24@0,0,14 LargeBlockArmorBlock*24@0,0,15 LargeBlockArmorBlock*24@0,0,16 LargeBlockArmorBlock*24@0,0,17 LargeBlockArmorBlock*24@0,0,18 LargeBlockArmorBlock*24@0,0,19 LargeBlockArmorBlock*24@0,0,20 LargeBlockArmorBlock*24@0,0,21 LargeBlockArmorBlock*24@0,0,22 LargeBlockArmorBlock*24@0,0,23 LargeBlockArmorBlock*24@0,0,24 LargeBlockArmorBlock*24@0,0,25 LargeBlockArmorBlock*24@0,0,26 LargeBlockArmorBlock*24@0,0,27 station at=ground+0,-1,0 noplate
+build r LargeHeavyBlockArmorBlock@0,0,0 LargeHeavyBlockArmorBlock@0,-1,0 LargeHeavyBlockArmorBlock@0,0,1 LargeHeavyBlockArmorBlock@0,-1,1 LargeHeavyBlockArmorBlock@0,0,2 LargeHeavyBlockArmorBlock@0,-1,2 LargeHeavyBlockArmorBlock@0,0,3 LargeHeavyBlockArmorBlock@0,-1,3 LargeHeavyBlockArmorBlock@0,0,4 LargeHeavyBlockArmorBlock@0,-1,4 LargeHeavyBlockArmorBlock@0,0,5 LargeHeavyBlockArmorBlock@0,-1,5 LargeHeavyBlockArmorBlock@0,0,6 LargeHeavyBlockArmorBlock@0,-1,6 LargeHeavyBlockArmorBlock@0,0,7 LargeHeavyBlockArmorBlock@0,-1,7 LargeHeavyBlockArmorBlock@0,0,8 LargeHeavyBlockArmorBlock@0,-1,8 LargeHeavyBlockArmorBlock@0,0,9 LargeHeavyBlockArmorBlock@0,-1,9 LargeHeavyBlockArmorBlock@0,0,10 LargeHeavyBlockArmorBlock@0,-1,10 LargeHeavyBlockArmorBlock@0,0,11 LargeHeavyBlockArmorBlock@0,-1,11 LargeHeavyBlockArmorBlock@0,0,12 LargeHeavyBlockArmorBlock@0,-1,12 LargeHeavyBlockArmorBlock@0,0,13 LargeHeavyBlockArmorBlock@0,-1,13 LargeHeavyBlockArmorBlock@0,0,14 LargeHeavyBlockArmorBlock@0,-1,14 LargeHeavyBlockArmorBlock@0,0,15 LargeHeavyBlockArmorBlock@0,-1,15 LargeHeavyBlockArmorBlock@0,0,16 LargeHeavyBlockArmorBlock@0,-1,16 LargeHeavyBlockArmorBlock@1,-1,8 LargeHeavyBlockArmorBlock@-1,-1,8 LargeBlockBatteryBlock@0,1,0 LiftedShortSuspension5x5@1,-2,0:Forward,Right LiftedShortSuspension5x5mirrored@-2,-2,0:Forward,Left LiftedShortSuspension3x3@2,-1,8:Forward,Right LiftedShortSuspension3x3mirrored@-2,-1,8:Forward,Left ship at=plat+30,19,35 noplate
+until r/Suspension attached=true within=20
+pin r
+wait 8
+# one cell out: every design is accepted
+track r VanillaOTT_Large
+untrack r
+track r KharakTread_Large
+untrack r
+track r KharakDoubleTread_Large
+untrack r
+track r KharakTreadMk2_Large
+untrack r
+track r GVK_RubberTrack_Large
+untrack r
+clear
+build plat LargeBlockArmorBlock*24@0,0,0 LargeBlockArmorBlock*24@0,0,1 LargeBlockArmorBlock*24@0,0,2 LargeBlockArmorBlock*24@0,0,3 LargeBlockArmorBlock*24@0,0,4 LargeBlockArmorBlock*24@0,0,5 LargeBlockArmorBlock*24@0,0,6 LargeBlockArmorBlock*24@0,0,7 LargeBlockArmorBlock*24@0,0,8 LargeBlockArmorBlock*24@0,0,9 LargeBlockArmorBlock*24@0,0,10 LargeBlockArmorBlock*24@0,0,11 LargeBlockArmorBlock*24@0,0,12 LargeBlockArmorBlock*24@0,0,13 LargeBlockArmorBlock*24@0,0,14 LargeBlockArmorBlock*24@0,0,15 LargeBlockArmorBlock*24@0,0,16 LargeBlockArmorBlock*24@0,0,17 LargeBlockArmorBlock*24@0,0,18 LargeBlockArmorBlock*24@0,0,19 LargeBlockArmorBlock*24@0,0,20 LargeBlockArmorBlock*24@0,0,21 LargeBlockArmorBlock*24@0,0,22 LargeBlockArmorBlock*24@0,0,23 LargeBlockArmorBlock*24@0,0,24 LargeBlockArmorBlock*24@0,0,25 LargeBlockArmorBlock*24@0,0,26 LargeBlockArmorBlock*24@0,0,27 station at=ground+0,-1,0 noplate
+build r LargeHeavyBlockArmorBlock@0,0,0 LargeHeavyBlockArmorBlock@0,-1,0 LargeHeavyBlockArmorBlock@0,0,1 LargeHeavyBlockArmorBlock@0,-1,1 LargeHeavyBlockArmorBlock@0,0,2 LargeHeavyBlockArmorBlock@0,-1,2 LargeHeavyBlockArmorBlock@0,0,3 LargeHeavyBlockArmorBlock@0,-1,3 LargeHeavyBlockArmorBlock@0,0,4 LargeHeavyBlockArmorBlock@0,-1,4 LargeHeavyBlockArmorBlock@0,0,5 LargeHeavyBlockArmorBlock@0,-1,5 LargeHeavyBlockArmorBlock@0,0,6 LargeHeavyBlockArmorBlock@0,-1,6 LargeHeavyBlockArmorBlock@0,0,7 LargeHeavyBlockArmorBlock@0,-1,7 LargeHeavyBlockArmorBlock@0,0,8 LargeHeavyBlockArmorBlock@0,-1,8 LargeHeavyBlockArmorBlock@0,0,9 LargeHeavyBlockArmorBlock@0,-1,9 LargeHeavyBlockArmorBlock@0,0,10 LargeHeavyBlockArmorBlock@0,-1,10 LargeHeavyBlockArmorBlock@0,0,11 LargeHeavyBlockArmorBlock@0,-1,11 LargeHeavyBlockArmorBlock@0,0,12 LargeHeavyBlockArmorBlock@0,-1,12 LargeHeavyBlockArmorBlock@0,0,13 LargeHeavyBlockArmorBlock@0,-1,13 LargeHeavyBlockArmorBlock@0,0,14 LargeHeavyBlockArmorBlock@0,-1,14 LargeHeavyBlockArmorBlock@0,0,15 LargeHeavyBlockArmorBlock@0,-1,15 LargeHeavyBlockArmorBlock@0,0,16 LargeHeavyBlockArmorBlock@0,-1,16 LargeHeavyBlockArmorBlock@1,-1,8 LargeHeavyBlockArmorBlock@2,-1,8 LargeHeavyBlockArmorBlock@-1,-1,8 LargeHeavyBlockArmorBlock@-2,-1,8 LargeBlockBatteryBlock@0,1,0 LiftedShortSuspension5x5@1,-2,0:Forward,Right LiftedShortSuspension5x5mirrored@-2,-2,0:Forward,Left LiftedShortSuspension3x3@3,-1,8:Forward,Right LiftedShortSuspension3x3mirrored@-3,-1,8:Forward,Left ship at=plat+30,19,35 noplate
+until r/Suspension attached=true within=20
+pin r
+wait 8
+# two cells out: the wheel planes line up
+track r VanillaOTT_Large
+untrack r
+track r KharakTread_Large
+untrack r
+track r KharakDoubleTread_Large
+untrack r
+track r KharakTreadMk2_Large
+untrack r
+track r GVK_RubberTrack_Large
+untrack r
