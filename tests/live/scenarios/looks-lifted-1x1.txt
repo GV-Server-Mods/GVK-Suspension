@@ -1,0 +1,139 @@
+# Lifted Short 1x1: every track design, straight, at the front bend, close up and at four camera distances (hub #846; E23, E24, E34, E35)
+# needs the game: pictures
+set world EnableSunRotation=false
+set world time=day
+clear
+build plat LargeBlockArmorBlock*24@0,0,0 LargeBlockArmorBlock*24@0,0,1 LargeBlockArmorBlock*24@0,0,2 LargeBlockArmorBlock*24@0,0,3 LargeBlockArmorBlock*24@0,0,4 LargeBlockArmorBlock*24@0,0,5 LargeBlockArmorBlock*24@0,0,6 LargeBlockArmorBlock*24@0,0,7 LargeBlockArmorBlock*24@0,0,8 LargeBlockArmorBlock*24@0,0,9 LargeBlockArmorBlock*24@0,0,10 LargeBlockArmorBlock*24@0,0,11 LargeBlockArmorBlock*24@0,0,12 LargeBlockArmorBlock*24@0,0,13 LargeBlockArmorBlock*24@0,0,14 LargeBlockArmorBlock*24@0,0,15 LargeBlockArmorBlock*24@0,0,16 LargeBlockArmorBlock*24@0,0,17 LargeBlockArmorBlock*24@0,0,18 LargeBlockArmorBlock*24@0,0,19 LargeBlockArmorBlock*24@0,0,20 LargeBlockArmorBlock*24@0,0,21 LargeBlockArmorBlock*24@0,0,22 LargeBlockArmorBlock*24@0,0,23 LargeBlockArmorBlock*24@0,0,24 LargeBlockArmorBlock*24@0,0,25 LargeBlockArmorBlock*24@0,0,26 LargeBlockArmorBlock*24@0,0,27 station at=ground+0,-1,0 noplate
+build r LargeHeavyBlockArmorBlock@-1,0,0 LargeHeavyBlockArmorBlock@0,0,0 LargeHeavyBlockArmorBlock@1,0,0 LargeHeavyBlockArmorBlock@-1,0,1 LargeHeavyBlockArmorBlock@0,0,1 LargeHeavyBlockArmorBlock@1,0,1 LargeHeavyBlockArmorBlock@-1,0,2 LargeHeavyBlockArmorBlock@0,0,2 LargeHeavyBlockArmorBlock@1,0,2 LargeHeavyBlockArmorBlock@-1,0,3 LargeHeavyBlockArmorBlock@0,0,3 LargeHeavyBlockArmorBlock@1,0,3 LargeHeavyBlockArmorBlock@-1,0,4 LargeHeavyBlockArmorBlock@0,0,4 LargeHeavyBlockArmorBlock@1,0,4 LargeHeavyBlockArmorBlock@-1,0,5 LargeHeavyBlockArmorBlock@0,0,5 LargeHeavyBlockArmorBlock@1,0,5 LargeHeavyBlockArmorBlock@-1,0,6 LargeHeavyBlockArmorBlock@0,0,6 LargeHeavyBlockArmorBlock@1,0,6 LargeBlockBatteryBlock@0,1,0 LiftedShortSuspension1x1@1,-1,0:Forward,Right LiftedShortSuspension1x1mirrored@-1,-1,0:Forward,Left LiftedShortSuspension1x1@1,-1,2:Forward,Right LiftedShortSuspension1x1mirrored@-1,-1,2:Forward,Left LiftedShortSuspension1x1@1,-1,4:Forward,Right LiftedShortSuspension1x1mirrored@-1,-1,4:Forward,Left  ship at=plat+30,7,35 noplate
+until r/Suspension attached=true within=20
+set r/Suspension EnableParking=true
+until r speed<0.05 within=30
+wait 2
+pin r
+mark mf r/Battery+4,-5,2.5
+mark mm r/Battery+4,-5,7.5
+track r VanillaOTT_Large
+wait 3
+view r from=Right dist=28
+wait 1
+shot lifted-1x1-ott-side 360,0,1200,1080
+view mf from=Right dist=9.8
+wait 1
+shot lifted-1x1-ott-bend 360,0,1200,1080
+view mm from=Right dist=7.7
+wait 1
+shot lifted-1x1-ott-mid 360,0,1200,1080
+view r from=Right dist=10.5
+wait 1
+shot lifted-1x1-ott-lod1 360,0,1200,1080
+view r from=Right dist=24.5
+wait 1
+shot lifted-1x1-ott-lod2 560,290,800,500
+view r from=Right dist=49
+wait 1
+shot lifted-1x1-ott-lod3 560,290,800,500
+view r from=Right dist=91
+wait 1
+shot lifted-1x1-ott-lod4 560,290,800,500
+untrack r
+wait 1
+track r KharakTread_Large
+wait 3
+view r from=Right dist=28
+wait 1
+shot lifted-1x1-kt-side 360,0,1200,1080
+view mf from=Right dist=9.8
+wait 1
+shot lifted-1x1-kt-bend 360,0,1200,1080
+view mm from=Right dist=7.7
+wait 1
+shot lifted-1x1-kt-mid 360,0,1200,1080
+view r from=Right dist=10.5
+wait 1
+shot lifted-1x1-kt-lod1 360,0,1200,1080
+view r from=Right dist=24.5
+wait 1
+shot lifted-1x1-kt-lod2 560,290,800,500
+view r from=Right dist=49
+wait 1
+shot lifted-1x1-kt-lod3 560,290,800,500
+view r from=Right dist=91
+wait 1
+shot lifted-1x1-kt-lod4 560,290,800,500
+untrack r
+wait 1
+track r KharakDoubleTread_Large
+wait 3
+view r from=Right dist=28
+wait 1
+shot lifted-1x1-kd-side 360,0,1200,1080
+view mf from=Right dist=9.8
+wait 1
+shot lifted-1x1-kd-bend 360,0,1200,1080
+view mm from=Right dist=7.7
+wait 1
+shot lifted-1x1-kd-mid 360,0,1200,1080
+view r from=Right dist=10.5
+wait 1
+shot lifted-1x1-kd-lod1 360,0,1200,1080
+view r from=Right dist=24.5
+wait 1
+shot lifted-1x1-kd-lod2 560,290,800,500
+view r from=Right dist=49
+wait 1
+shot lifted-1x1-kd-lod3 560,290,800,500
+view r from=Right dist=91
+wait 1
+shot lifted-1x1-kd-lod4 560,290,800,500
+untrack r
+wait 1
+track r KharakTreadMk2_Large
+wait 3
+view r from=Right dist=28
+wait 1
+shot lifted-1x1-mk2-side 360,0,1200,1080
+view mf from=Right dist=9.8
+wait 1
+shot lifted-1x1-mk2-bend 360,0,1200,1080
+view mm from=Right dist=7.7
+wait 1
+shot lifted-1x1-mk2-mid 360,0,1200,1080
+view r from=Right dist=10.5
+wait 1
+shot lifted-1x1-mk2-lod1 360,0,1200,1080
+view r from=Right dist=24.5
+wait 1
+shot lifted-1x1-mk2-lod2 560,290,800,500
+view r from=Right dist=49
+wait 1
+shot lifted-1x1-mk2-lod3 560,290,800,500
+view r from=Right dist=91
+wait 1
+shot lifted-1x1-mk2-lod4 560,290,800,500
+untrack r
+wait 1
+track r GVK_RubberTrack_Large
+wait 3
+view r from=Right dist=28
+wait 1
+shot lifted-1x1-rub-side 360,0,1200,1080
+view mf from=Right dist=9.8
+wait 1
+shot lifted-1x1-rub-bend 360,0,1200,1080
+view mm from=Right dist=7.7
+wait 1
+shot lifted-1x1-rub-mid 360,0,1200,1080
+view r from=Right dist=10.5
+wait 1
+shot lifted-1x1-rub-lod1 360,0,1200,1080
+view r from=Right dist=24.5
+wait 1
+shot lifted-1x1-rub-lod2 560,290,800,500
+view r from=Right dist=49
+wait 1
+shot lifted-1x1-rub-lod3 560,290,800,500
+view r from=Right dist=91
+wait 1
+shot lifted-1x1-rub-lod4 560,290,800,500
+untrack r
+wait 1

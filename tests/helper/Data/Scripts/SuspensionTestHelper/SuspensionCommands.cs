@@ -1,0 +1,208 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using Digi.TankTracks.API;
+using Digi.TankTracks.API.Client;
+using Sandbox.ModAPI;
+using VRage.Game;
+using VRage.Game.Components;
+using VRage.Game.ModAPI;
+using VRage.ModAPI;
+using VRageMath;
+
+namespace SETestKit
+{
+	/// <summary>
+	/// GVK_Suspension's own setk do commands (hub #846): build a track on a test rover through the Tank Tracks API,
+	/// the same calls the Tank Tracks builder tool makes, so a scenario can swap designs and take pictures. A command
+	/// that finds a problem throws, and its message is what setk prints. Compiled into the mod only while it is tested.
+	/// The TankTracksApi_*.cs files beside this one are Digi's client API, copied unchanged from the Tank Tracks
+	/// Framework (Workshop 3208995513).
+	/// </summary>
+	[MySessionComponentDescriptor(MyUpdateOrder.NoUpdate)]
+	public class SuspensionCommands : MySessionComponentBase
+	{
+		const long Channel = 5369732112; // SETestKit's bridge, as in the kit's ModCommands.cs
+
+		TankTracksAPI api;
+
+		void On(string verb, string usage, string explanation, Func<List<string>, string> run)
+		{
+			MyAPIGateway.Utilities.SendModMessage(Channel, new object[] { verb, usage, run });
+		}
+
+		void Adds<T>(string name, string explanation, Func<T, object> read) where T : class
+		{
+			Func<object, object> reads = item =>
+			{
+				var slim = item as IMySlimBlock;
+				T found = item as T ?? (slim == null ? null : slim.FatBlock as T);
+				return found == null ? null : read(found);
+			};
+			Func<object, string, bool> writes = (item, text) => false;
+			MyAPIGateway.Utilities.SendModMessage(Channel, new object[] { name, reads, writes });
+		}
+
+		// Every mod has loaded by now, the bridge included.
+		public override void BeforeStart() { Register(); }
+
+		public override void LoadData()
+		{
+			api = new TankTracksAPI();
+		}
+
+		protected override void UnloadData()
+		{
+			if (api != null)
+				api.UnloadData();
+		}
+
+		void Register()
+		{
+			On("tt-status", "tt-status", "whether the Tank Tracks framework answered, and its designs", words =>
+			{
+				Ready();
+				return api.Definitions.Designs.Count + " designs, " + api.Definitions.Tracks.Count + " tracks, "
+					+ api.Definitions.Blocks.Count + " roller blocks: " + string.Join(", ", api.Definitions.Designs.Keys.OrderBy(x => x));
+			});
+
+			On("tt-designs", "tt-designs <grid> [left|right]", "the designs the builder's picker offers for a side of a grid, in its order", words =>
+			{
+				Ready();
+				var builder = api.NewTrackBuilder();
+				try
+				{
+					var text = Fill(builder, Grid(words[0]), words.Count > 1 ? words[1] : "left");
+					return text + "designs: " + string.Join(", ", builder.GetSupportedDesigns().ToList());
+				}
+				finally
+				{
+					builder.Cancel();
+				}
+			});
+
+			On("track", "track <grid> <design> [left|right|both]", "builds a track of a design over the grid's rollers on one side or both (default both)", words =>
+			{
+				Ready();
+				var grid = Grid(words[0]);
+				var design = words[1];
+				string sides = words.Count > 2 ? words[2] : "both";
+				var text = new StringBuilder();
+				foreach (var side in new[] { "left", "right" })
+				{
+					if (sides != "both" && sides != side)
+						continue;
+					var builder = api.NewTrackBuilder();
+					text.Append(Fill(builder, grid, side));
+					var designs = builder.GetSupportedDesigns().ToList();
+					if (!designs.Contains(design))
+					{
+						builder.Cancel();
+						throw new Exception(side + ": design " + design + " is not offered, only " + string.Join(", ", designs));
+					}
+					long id;
+					string message;
+					if (!builder.Finish(design, out id, out message, false))
+						throw new Exception(side + ": " + message);
+					text.Append(side + " track " + id + (message == null ? "" : " " + message) + "\n");
+				}
+				return text.ToString();
+			});
+
+			On("untrack", "untrack <grid>", "deletes every track on the grid", words =>
+			{
+				Ready();
+				var ids = new HashSet<long>();
+				foreach (var block in Rollers(Grid(words[0])))
+				{
+					long id = api.GetTrackIdFromBlockId(block.EntityId);
+					if (id != 0)
+						ids.Add(id);
+				}
+				foreach (long id in ids)
+					api.DeleteTrack(id, false);
+				return ids.Count + " tracks deleted";
+			});
+
+			On("wheel-build", "wheel-build <grid> <left|right> <index> <percent>", "grinds or welds one wheel (index 0 is the front one) to a build percent, for the construction look", words =>
+			{
+				Ready();
+				var grid = Grid(words[0]);
+				var suspensions = Rollers(grid).OfType<IMyMotorSuspension>()
+					.Where(s => words[1] == "left" ? s.Position.X < 0 : s.Position.X > 0)
+					.OrderBy(s => s.Position.Z).ToList();
+				int index = int.Parse(words[2]);
+				if (index >= suspensions.Count || suspensions[index].Top == null)
+					throw new Exception("no wheel " + index + " on the " + words[1] + " side");
+				var slim = suspensions[index].Top.SlimBlock;
+				float wanted = float.Parse(words[3]) / 100f;
+				for (int i = 0; i < 40 && slim.BuildLevelRatio > wanted + 0.005f; i++)
+					slim.DecreaseMountLevel(Math.Max(1f, slim.MaxIntegrity * 0.05f), null);
+				for (int i = 0; i < 40 && slim.BuildLevelRatio < wanted - 0.005f; i++)
+					slim.IncreaseMountLevel(Math.Max(1f, slim.MaxIntegrity * 0.05f), 0L);
+				if (wanted >= 0.99f)
+					slim.IncreaseMountLevel(slim.MaxIntegrity * 2f, 0L);
+				return "wheel " + index + " at " + (int)(slim.BuildLevelRatio * 100) + "% built";
+			});
+
+			Adds<IMyCubeBlock>("trackid","the id of the track a roller block is part of, 0 for none", block =>
+			{
+				Ready();
+				return api.GetTrackIdFromBlockId(block.EntityId);
+			});
+		}
+
+		void Ready()
+		{
+			if (api == null || !api.Initialized)
+				throw new Exception("the Tank Tracks framework has not answered (Workshop 3208995513 is not loaded)");
+			if (api.Definitions == null)
+				api.UpdateDefinitions();
+		}
+
+		static IMyCubeGrid Grid(string name)
+		{
+			var found = new HashSet<IMyEntity>();
+			MyAPIGateway.Entities.GetEntities(found, e => e is IMyCubeGrid);
+			var grid = found.Cast<IMyCubeGrid>().FirstOrDefault(g => g.DisplayName == name)
+				?? found.Cast<IMyCubeGrid>().FirstOrDefault(g => g.DisplayName.IndexOf(name, StringComparison.OrdinalIgnoreCase) >= 0);
+			if (grid == null)
+				throw new Exception("no grid called " + name);
+			return grid;
+		}
+
+		/// <summary>Suspensions and static rollers (Wheel 1x1, Track Wheel blocks) on the grid that Tank Tracks knows.</summary>
+		List<IMyCubeBlock> Rollers(IMyCubeGrid grid)
+		{
+			var blocks = new List<IMySlimBlock>();
+			grid.GetBlocks(blocks);
+			return blocks.Select(b => b.FatBlock).Where(b => b != null && api.Definitions.Blocks.ContainsKey(b.BlockDefinition)).ToList();
+		}
+
+		/// <summary>Adds one side's rollers to the builder, the left side being the one at lower x of the grid.</summary>
+		string Fill(TrackBuilderWrapper builder, IMyCubeGrid grid, string side)
+		{
+			var rollers = Rollers(grid);
+			if (rollers.Count == 0)
+				throw new Exception("no roller blocks on " + grid.DisplayName);
+			double middle = rollers.Average(b => b.Position.X);
+			var text = new StringBuilder();
+			int added = 0;
+			// front to back, so the builder meets them in the order the owner would click them
+			foreach (var block in rollers.Where(b => side == "left" ? b.Position.X < middle : b.Position.X > middle).OrderBy(b => b.Position.Z))
+			{
+				string message;
+				var state = builder.AddBlock(block, out message);
+				if (state == State.Ok)
+					added++;
+				else
+					text.Append(side + ": " + block.DefinitionDisplayNameText + " at " + block.Position + " " + state + ": " + message + "\n");
+			}
+			if (added == 0)
+				throw new Exception(side + ": no roller was accepted\n" + text);
+			text.Append(side + ": " + added + " rollers added\n");
+			return text.ToString();
+		}
+	}
+}

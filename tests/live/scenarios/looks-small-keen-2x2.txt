@@ -1,0 +1,139 @@
+# Small grid Keen's Suspension 2x2: every track design (hub #846; E39)
+# needs the game: pictures
+set world EnableSunRotation=false
+set world time=day
+clear
+build plat LargeBlockArmorBlock*24@0,0,0 LargeBlockArmorBlock*24@0,0,1 LargeBlockArmorBlock*24@0,0,2 LargeBlockArmorBlock*24@0,0,3 LargeBlockArmorBlock*24@0,0,4 LargeBlockArmorBlock*24@0,0,5 LargeBlockArmorBlock*24@0,0,6 LargeBlockArmorBlock*24@0,0,7 LargeBlockArmorBlock*24@0,0,8 LargeBlockArmorBlock*24@0,0,9 LargeBlockArmorBlock*24@0,0,10 LargeBlockArmorBlock*24@0,0,11 LargeBlockArmorBlock*24@0,0,12 LargeBlockArmorBlock*24@0,0,13 LargeBlockArmorBlock*24@0,0,14 LargeBlockArmorBlock*24@0,0,15 LargeBlockArmorBlock*24@0,0,16 LargeBlockArmorBlock*24@0,0,17 LargeBlockArmorBlock*24@0,0,18 LargeBlockArmorBlock*24@0,0,19 LargeBlockArmorBlock*24@0,0,20 LargeBlockArmorBlock*24@0,0,21 LargeBlockArmorBlock*24@0,0,22 LargeBlockArmorBlock*24@0,0,23 LargeBlockArmorBlock*24@0,0,24 LargeBlockArmorBlock*24@0,0,25 LargeBlockArmorBlock*24@0,0,26 LargeBlockArmorBlock*24@0,0,27 station at=ground+0,-1,0 noplate
+build r SmallHeavyBlockArmorBlock@-1,0,0 SmallHeavyBlockArmorBlock@0,0,0 SmallHeavyBlockArmorBlock@1,0,0 SmallHeavyBlockArmorBlock@-1,0,1 SmallHeavyBlockArmorBlock@0,0,1 SmallHeavyBlockArmorBlock@1,0,1 SmallHeavyBlockArmorBlock@-1,0,2 SmallHeavyBlockArmorBlock@0,0,2 SmallHeavyBlockArmorBlock@1,0,2 SmallHeavyBlockArmorBlock@-1,0,3 SmallHeavyBlockArmorBlock@0,0,3 SmallHeavyBlockArmorBlock@1,0,3 SmallHeavyBlockArmorBlock@-1,0,4 SmallHeavyBlockArmorBlock@0,0,4 SmallHeavyBlockArmorBlock@1,0,4 SmallHeavyBlockArmorBlock@-1,0,5 SmallHeavyBlockArmorBlock@0,0,5 SmallHeavyBlockArmorBlock@1,0,5 SmallHeavyBlockArmorBlock@-1,0,6 SmallHeavyBlockArmorBlock@0,0,6 SmallHeavyBlockArmorBlock@1,0,6 SmallHeavyBlockArmorBlock@-1,0,7 SmallHeavyBlockArmorBlock@0,0,7 SmallHeavyBlockArmorBlock@1,0,7 SmallHeavyBlockArmorBlock@-1,0,8 SmallHeavyBlockArmorBlock@0,0,8 SmallHeavyBlockArmorBlock@1,0,8 SmallBlockBatteryBlock@0,1,0 SmallSuspension2x2@1,-1,0:Forward,Right SmallSuspension2x2Mirrored@-1,-1,0:Forward,Left SmallSuspension2x2@1,-1,3:Forward,Right SmallSuspension2x2Mirrored@-1,-1,3:Forward,Left SmallSuspension2x2@1,-1,6:Forward,Right SmallSuspension2x2Mirrored@-1,-1,6:Forward,Left  ship at=plat+30,3.2,35 noplate
+until r/Suspension attached=true within=20
+set r/Suspension EnableParking=true
+until r speed<0.05 within=30
+wait 2
+pin r
+mark mf r/Battery+0.8,-1,0.5
+mark mm r/Battery+0.8,-1,2
+track r VanillaOTT_Small
+wait 3
+view r from=Right dist=6.8
+wait 1
+shot small-keen-2x2-ott-side 360,0,1200,1080
+view mf from=Right dist=2.4
+wait 1
+shot small-keen-2x2-ott-bend 360,0,1200,1080
+view mm from=Right dist=1.9
+wait 1
+shot small-keen-2x2-ott-mid 360,0,1200,1080
+view r from=Right dist=2.6
+wait 1
+shot small-keen-2x2-ott-lod1 360,0,1200,1080
+view r from=Right dist=6
+wait 1
+shot small-keen-2x2-ott-lod2 560,290,800,500
+view r from=Right dist=11.9
+wait 1
+shot small-keen-2x2-ott-lod3 560,290,800,500
+view r from=Right dist=22.1
+wait 1
+shot small-keen-2x2-ott-lod4 560,290,800,500
+untrack r
+wait 1
+track r KharakTread_Small
+wait 3
+view r from=Right dist=6.8
+wait 1
+shot small-keen-2x2-kt-side 360,0,1200,1080
+view mf from=Right dist=2.4
+wait 1
+shot small-keen-2x2-kt-bend 360,0,1200,1080
+view mm from=Right dist=1.9
+wait 1
+shot small-keen-2x2-kt-mid 360,0,1200,1080
+view r from=Right dist=2.6
+wait 1
+shot small-keen-2x2-kt-lod1 360,0,1200,1080
+view r from=Right dist=6
+wait 1
+shot small-keen-2x2-kt-lod2 560,290,800,500
+view r from=Right dist=11.9
+wait 1
+shot small-keen-2x2-kt-lod3 560,290,800,500
+view r from=Right dist=22.1
+wait 1
+shot small-keen-2x2-kt-lod4 560,290,800,500
+untrack r
+wait 1
+track r KharakDoubleTread_Small
+wait 3
+view r from=Right dist=6.8
+wait 1
+shot small-keen-2x2-kd-side 360,0,1200,1080
+view mf from=Right dist=2.4
+wait 1
+shot small-keen-2x2-kd-bend 360,0,1200,1080
+view mm from=Right dist=1.9
+wait 1
+shot small-keen-2x2-kd-mid 360,0,1200,1080
+view r from=Right dist=2.6
+wait 1
+shot small-keen-2x2-kd-lod1 360,0,1200,1080
+view r from=Right dist=6
+wait 1
+shot small-keen-2x2-kd-lod2 560,290,800,500
+view r from=Right dist=11.9
+wait 1
+shot small-keen-2x2-kd-lod3 560,290,800,500
+view r from=Right dist=22.1
+wait 1
+shot small-keen-2x2-kd-lod4 560,290,800,500
+untrack r
+wait 1
+track r KharakTreadMk2_Small
+wait 3
+view r from=Right dist=6.8
+wait 1
+shot small-keen-2x2-mk2-side 360,0,1200,1080
+view mf from=Right dist=2.4
+wait 1
+shot small-keen-2x2-mk2-bend 360,0,1200,1080
+view mm from=Right dist=1.9
+wait 1
+shot small-keen-2x2-mk2-mid 360,0,1200,1080
+view r from=Right dist=2.6
+wait 1
+shot small-keen-2x2-mk2-lod1 360,0,1200,1080
+view r from=Right dist=6
+wait 1
+shot small-keen-2x2-mk2-lod2 560,290,800,500
+view r from=Right dist=11.9
+wait 1
+shot small-keen-2x2-mk2-lod3 560,290,800,500
+view r from=Right dist=22.1
+wait 1
+shot small-keen-2x2-mk2-lod4 560,290,800,500
+untrack r
+wait 1
+track r GVK_RubberTrack_Small
+wait 3
+view r from=Right dist=6.8
+wait 1
+shot small-keen-2x2-rub-side 360,0,1200,1080
+view mf from=Right dist=2.4
+wait 1
+shot small-keen-2x2-rub-bend 360,0,1200,1080
+view mm from=Right dist=1.9
+wait 1
+shot small-keen-2x2-rub-mid 360,0,1200,1080
+view r from=Right dist=2.6
+wait 1
+shot small-keen-2x2-rub-lod1 360,0,1200,1080
+view r from=Right dist=6
+wait 1
+shot small-keen-2x2-rub-lod2 560,290,800,500
+view r from=Right dist=11.9
+wait 1
+shot small-keen-2x2-rub-lod3 560,290,800,500
+view r from=Right dist=22.1
+wait 1
+shot small-keen-2x2-rub-lod4 560,290,800,500
+untrack r
+wait 1
