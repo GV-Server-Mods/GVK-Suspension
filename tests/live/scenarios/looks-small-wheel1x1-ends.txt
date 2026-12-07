@@ -1,0 +1,141 @@
+# Small grid Lifted Short 3x3 with a small Wheel 1x1 at each end, every track design: bend = the front end roller, mid = the rear one (hub #846; E39)
+# needs the game: pictures
+set world EnableSunRotation=false
+set world time=day
+clear
+build plat LargeBlockArmorBlock*24@0,0,0 LargeBlockArmorBlock*24@0,0,1 LargeBlockArmorBlock*24@0,0,2 LargeBlockArmorBlock*24@0,0,3 LargeBlockArmorBlock*24@0,0,4 LargeBlockArmorBlock*24@0,0,5 LargeBlockArmorBlock*24@0,0,6 LargeBlockArmorBlock*24@0,0,7 LargeBlockArmorBlock*24@0,0,8 LargeBlockArmorBlock*24@0,0,9 LargeBlockArmorBlock*24@0,0,10 LargeBlockArmorBlock*24@0,0,11 LargeBlockArmorBlock*24@0,0,12 LargeBlockArmorBlock*24@0,0,13 LargeBlockArmorBlock*24@0,0,14 LargeBlockArmorBlock*24@0,0,15 LargeBlockArmorBlock*24@0,0,16 LargeBlockArmorBlock*24@0,0,17 LargeBlockArmorBlock*24@0,0,18 LargeBlockArmorBlock*24@0,0,19 LargeBlockArmorBlock*24@0,0,20 LargeBlockArmorBlock*24@0,0,21 LargeBlockArmorBlock*24@0,0,22 LargeBlockArmorBlock*24@0,0,23 LargeBlockArmorBlock*24@0,0,24 LargeBlockArmorBlock*24@0,0,25 LargeBlockArmorBlock*24@0,0,26 LargeBlockArmorBlock*24@0,0,27 station at=ground+0,-1,0 noplate
+build r SmallHeavyBlockArmorBlock@-1,0,-4 SmallHeavyBlockArmorBlock@0,0,-4 SmallHeavyBlockArmorBlock@1,0,-4 SmallHeavyBlockArmorBlock@-1,0,-3 SmallHeavyBlockArmorBlock@0,0,-3 SmallHeavyBlockArmorBlock@1,0,-3 SmallHeavyBlockArmorBlock@-1,0,-2 SmallHeavyBlockArmorBlock@0,0,-2 SmallHeavyBlockArmorBlock@1,0,-2 SmallHeavyBlockArmorBlock@-1,0,-1 SmallHeavyBlockArmorBlock@0,0,-1 SmallHeavyBlockArmorBlock@1,0,-1 SmallHeavyBlockArmorBlock@-1,0,0 SmallHeavyBlockArmorBlock@0,0,0 SmallHeavyBlockArmorBlock@1,0,0 SmallHeavyBlockArmorBlock@-1,0,1 SmallHeavyBlockArmorBlock@0,0,1 SmallHeavyBlockArmorBlock@1,0,1 SmallHeavyBlockArmorBlock@-1,0,2 SmallHeavyBlockArmorBlock@0,0,2 SmallHeavyBlockArmorBlock@1,0,2 SmallHeavyBlockArmorBlock@-1,0,3 SmallHeavyBlockArmorBlock@0,0,3 SmallHeavyBlockArmorBlock@1,0,3 SmallHeavyBlockArmorBlock@-1,0,4 SmallHeavyBlockArmorBlock@0,0,4 SmallHeavyBlockArmorBlock@1,0,4 SmallHeavyBlockArmorBlock@-1,0,5 SmallHeavyBlockArmorBlock@0,0,5 SmallHeavyBlockArmorBlock@1,0,5 SmallHeavyBlockArmorBlock@-1,0,6 SmallHeavyBlockArmorBlock@0,0,6 SmallHeavyBlockArmorBlock@1,0,6 SmallHeavyBlockArmorBlock@-1,0,7 SmallHeavyBlockArmorBlock@0,0,7 SmallHeavyBlockArmorBlock@1,0,7 SmallHeavyBlockArmorBlock@-1,0,8 SmallHeavyBlockArmorBlock@0,0,8 SmallHeavyBlockArmorBlock@1,0,8 SmallHeavyBlockArmorBlock@-1,0,9 SmallHeavyBlockArmorBlock@0,0,9 SmallHeavyBlockArmorBlock@1,0,9 SmallHeavyBlockArmorBlock@-1,0,10 SmallHeavyBlockArmorBlock@0,0,10 SmallHeavyBlockArmorBlock@1,0,10 SmallHeavyBlockArmorBlock@-1,0,11 SmallHeavyBlockArmorBlock@0,0,11 SmallHeavyBlockArmorBlock@1,0,11 SmallHeavyBlockArmorBlock@-1,0,12 SmallHeavyBlockArmorBlock@0,0,12 SmallHeavyBlockArmorBlock@1,0,12 SmallHeavyBlockArmorBlock@-1,0,13 SmallHeavyBlockArmorBlock@0,0,13 SmallHeavyBlockArmorBlock@1,0,13 SmallHeavyBlockArmorBlock@-1,0,14 SmallHeavyBlockArmorBlock@0,0,14 SmallHeavyBlockArmorBlock@1,0,14 SmallBlockBatteryBlock@0,1,0 SmallLiftedShortSuspension3x3@1,-1,0:Forward,Right SmallLiftedShortSuspension3x3mirrored@-1,-1,0:Forward,Left SmallLiftedShortSuspension3x3@1,-1,4:Forward,Right SmallLiftedShortSuspension3x3mirrored@-1,-1,4:Forward,Left SmallLiftedShortSuspension3x3@1,-1,8:Forward,Right SmallLiftedShortSuspension3x3mirrored@-1,-1,8:Forward,Left SmallWheel1x1@2,-1,-4:Forward,Right SmallWheel1x1@-2,-1,-4:Forward,Left SmallWheel1x1@2,-1,14:Forward,Right SmallWheel1x1@-2,-1,14:Forward,Left SmallHeavyBlockArmorBlock@1,-1,-4 SmallHeavyBlockArmorBlock@-1,-1,-4 SmallHeavyBlockArmorBlock@1,-1,14 SmallHeavyBlockArmorBlock@-1,-1,14 ship at=plat+30,4.2,35 noplate
+until r/Suspension attached=true within=20
+set r/Suspension EnableParking=true
+until r speed<0.05 within=30
+wait 2
+pin r
+mark mf r/Battery+0.8,-1,0.5
+mark mm r/Battery+0.8,-1,2.5
+mark me r/Battery+0.8,-1,-1.5
+mark mr r/Battery+0.8,-1,7.5
+track r VanillaOTT_Small
+wait 3
+view mm from=Right dist=8.4
+wait 1
+shot small-wheel1x1-ends-ott-side 360,0,1200,1080
+view me from=Right dist=2.8
+wait 1
+shot small-wheel1x1-ends-ott-bend 360,0,1200,1080
+view mr from=Right dist=2.2
+wait 1
+shot small-wheel1x1-ends-ott-mid 360,0,1200,1080
+view r from=Right dist=3
+wait 1
+shot small-wheel1x1-ends-ott-lod1 360,0,1200,1080
+view r from=Right dist=7
+wait 1
+shot small-wheel1x1-ends-ott-lod2 560,290,800,500
+view r from=Right dist=14
+wait 1
+shot small-wheel1x1-ends-ott-lod3 560,290,800,500
+view r from=Right dist=26
+wait 1
+shot small-wheel1x1-ends-ott-lod4 560,290,800,500
+untrack r
+wait 1
+track r KharakTread_Small
+wait 3
+view mm from=Right dist=8.4
+wait 1
+shot small-wheel1x1-ends-kt-side 360,0,1200,1080
+view me from=Right dist=2.8
+wait 1
+shot small-wheel1x1-ends-kt-bend 360,0,1200,1080
+view mr from=Right dist=2.2
+wait 1
+shot small-wheel1x1-ends-kt-mid 360,0,1200,1080
+view r from=Right dist=3
+wait 1
+shot small-wheel1x1-ends-kt-lod1 360,0,1200,1080
+view r from=Right dist=7
+wait 1
+shot small-wheel1x1-ends-kt-lod2 560,290,800,500
+view r from=Right dist=14
+wait 1
+shot small-wheel1x1-ends-kt-lod3 560,290,800,500
+view r from=Right dist=26
+wait 1
+shot small-wheel1x1-ends-kt-lod4 560,290,800,500
+untrack r
+wait 1
+track r KharakDoubleTread_Small
+wait 3
+view mm from=Right dist=8.4
+wait 1
+shot small-wheel1x1-ends-kd-side 360,0,1200,1080
+view me from=Right dist=2.8
+wait 1
+shot small-wheel1x1-ends-kd-bend 360,0,1200,1080
+view mr from=Right dist=2.2
+wait 1
+shot small-wheel1x1-ends-kd-mid 360,0,1200,1080
+view r from=Right dist=3
+wait 1
+shot small-wheel1x1-ends-kd-lod1 360,0,1200,1080
+view r from=Right dist=7
+wait 1
+shot small-wheel1x1-ends-kd-lod2 560,290,800,500
+view r from=Right dist=14
+wait 1
+shot small-wheel1x1-ends-kd-lod3 560,290,800,500
+view r from=Right dist=26
+wait 1
+shot small-wheel1x1-ends-kd-lod4 560,290,800,500
+untrack r
+wait 1
+track r KharakTreadMk2_Small
+wait 3
+view mm from=Right dist=8.4
+wait 1
+shot small-wheel1x1-ends-mk2-side 360,0,1200,1080
+view me from=Right dist=2.8
+wait 1
+shot small-wheel1x1-ends-mk2-bend 360,0,1200,1080
+view mr from=Right dist=2.2
+wait 1
+shot small-wheel1x1-ends-mk2-mid 360,0,1200,1080
+view r from=Right dist=3
+wait 1
+shot small-wheel1x1-ends-mk2-lod1 360,0,1200,1080
+view r from=Right dist=7
+wait 1
+shot small-wheel1x1-ends-mk2-lod2 560,290,800,500
+view r from=Right dist=14
+wait 1
+shot small-wheel1x1-ends-mk2-lod3 560,290,800,500
+view r from=Right dist=26
+wait 1
+shot small-wheel1x1-ends-mk2-lod4 560,290,800,500
+untrack r
+wait 1
+track r GVK_RubberTrack_Small
+wait 3
+view mm from=Right dist=8.4
+wait 1
+shot small-wheel1x1-ends-rub-side 360,0,1200,1080
+view me from=Right dist=2.8
+wait 1
+shot small-wheel1x1-ends-rub-bend 360,0,1200,1080
+view mr from=Right dist=2.2
+wait 1
+shot small-wheel1x1-ends-rub-mid 360,0,1200,1080
+view r from=Right dist=3
+wait 1
+shot small-wheel1x1-ends-rub-lod1 360,0,1200,1080
+view r from=Right dist=7
+wait 1
+shot small-wheel1x1-ends-rub-lod2 560,290,800,500
+view r from=Right dist=14
+wait 1
+shot small-wheel1x1-ends-rub-lod3 560,290,800,500
+view r from=Right dist=26
+wait 1
+shot small-wheel1x1-ends-rub-lod4 560,290,800,500
+untrack r
+wait 1

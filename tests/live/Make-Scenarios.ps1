@@ -34,7 +34,8 @@ function RoverLines($title, $wheels, $height, $unit, $extra) {
     $battery = if ($isSmall) { 'SmallBlockBatteryBlock' } else { 'LargeBlockBatteryBlock' }
     $anyBig = @($wheels | Where-Object { $_.big }).Count -gt 0
     $last = ($wheels | ForEach-Object { $_.z } | Measure-Object -Maximum).Maximum + $(if ($anyBig) { 4 } else { 2 })
-    $first = if ($extra) { -4 } else { 0 }; $end = if ($extra) { $last + 4 } else { $last }
+    $rollers = @($extra | Where-Object { $_ -match 'Wheel1x1' }).Count -gt 0     # end rollers need the hull to reach them
+    $first = if ($rollers) { -4 } else { 0 }; $end = if ($rollers) { $last + 4 } else { $last }
     $hull = @()
     foreach ($z in $first..$end) {
         if ($anyBig) { $hull += "$armor@0,0,$z"; $hull += "$armor@0,-1,$z" }
@@ -45,7 +46,9 @@ function RoverLines($title, $wheels, $height, $unit, $extra) {
         if ($w.big) { $susp += "$($w.sub)@1,-2,$($w.z):Forward,Right"; $susp += "$(Mirror $w.sub)@-2,-2,$($w.z):Forward,Left" }
         else {
             $y = if ($w.y) { $w.y } else { -1 }
-            $susp += "$($w.sub)@1,$y,$($w.z):Forward,Right"; $susp += "$(Mirror $w.sub)@-1,$y,$($w.z):Forward,Left"
+            $xr = if ($w.x) { $w.x } else { 1 }                                    # cells out from the hull's middle
+            $other = if ($w.mir) { $w.mir } else { Mirror $w.sub }                 # the left block's name (Zantulo: _Left / _Right)
+            $susp += "$($w.sub)@$xr,$y,$($w.z):Forward,Right"; $susp += "$other@-$xr,$y,$($w.z):Forward,Left"
         }
     }
     $platform = (0..27 | ForEach-Object { "LargeBlockArmorBlock*24@0,0,$_" }) -join ' '
@@ -68,7 +71,13 @@ function RoverLines($title, $wheels, $height, $unit, $extra) {
 function Marks($unit, $anyBig, $firstZ, $midZ) {
     $mx = $(if ($anyBig) { 6 } else { 4 }) * $unit; $my = $(if ($anyBig) { -8 } else { -5 }) * $unit
     $f = ($firstZ * 2.5 + 2.5) * $unit; $m = ($midZ * 2.5 + 2.5) * $unit
-    @("mark mf r/Battery+$mx,$my,$f", "mark mm r/Battery+$mx,$my,$m")
+    $marks = @("mark mf r/Battery+$mx,$my,$f", "mark mm r/Battery+$mx,$my,$m")
+    # $script:endCells: the cells of an end roller at each end (the Wheel 1x1 scenarios); marks me and mr look at them
+    if ($script:endCells) {
+        $a = ($script:endCells[0] * 2.5 + 2.5) * $unit; $b = ($script:endCells[1] * 2.5 + 2.5) * $unit
+        $marks += @("mark me r/Battery+$mx,$my,$a", "mark mr r/Battery+$mx,$my,$b")
+    }
+    $marks
 }
 
 # One design's pictures. $s: camera scale (distances for 3x3 on the large grid = 1).
@@ -76,10 +85,15 @@ function DesignShots($key, $design, $name, $s) {
     $full = '360,0,1200,1080'; $far = '560,290,800,500'
     $d = [Math]::Round(40 * $s, 1); $bend = [Math]::Round(14 * $s, 1); $mid = [Math]::Round(11 * $s, 1)
     $l = @(15, 35, 70, 130 | ForEach-Object { [Math]::Round($_ * $s, 1) })
+    # $script:tight (the night pass of 2026-12-07): the whole side is framed on the middle wheel's line, closer, so the wheels and links fill the picture
+    $sideDist = if ($script:sideDist) { $script:sideDist } else { 26 }
+    $side = if ($script:tight) { "view mm from=Right dist=$([Math]::Round($sideDist * $s, 1))" } else { "view r from=Right dist=$d" }
+    # with end rollers the close views are the two ends (bend: the front roller, mid: the rear roller)
+    $markA = if ($script:endCells) { 'me' } else { 'mf' }; $markB = if ($script:endCells) { 'mr' } else { 'mm' }
     @("track r $design", "wait 3",
-      "view r from=Right dist=$d", "wait 1", "shot $name-$key-side $full",
-      "view mf from=Right dist=$bend", "wait 1", "shot $name-$key-bend $full",
-      "view mm from=Right dist=$mid", "wait 1", "shot $name-$key-mid $full",
+      $side, "wait 1", "shot $name-$key-side $full",
+      "view $markA from=Right dist=$bend", "wait 1", "shot $name-$key-bend $full",
+      "view $markB from=Right dist=$mid", "wait 1", "shot $name-$key-mid $full",
       "view r from=Right dist=$($l[0])", "wait 1", "shot $name-$key-lod1 $full",
       "view r from=Right dist=$($l[1])", "wait 1", "shot $name-$key-lod2 $far",
       "view r from=Right dist=$($l[2])", "wait 1", "shot $name-$key-lod3 $far",
@@ -154,3 +168,47 @@ foreach ($s in $smallSizes | Where-Object { -not $_.big }) {
     $wheels = 0..2 | ForEach-Object { @{ sub = "SmallSuspension$($s.n)"; z = $_ * $s.sp } }
     Full-Scenario "looks-small-keen-$($s.n).txt" "Small grid Keen's Suspension $($s.n): every track design (hub #846; E39)" $wheels $s.h $s.scale 0.2 $all $null
 }
+
+# Night pass 2026-12-07 (hub #846): the four sheets the first pass lacked.
+
+$script:tight = $true
+# Small Zantulo Lifted 1x1, 2x2 and 3x3 in one track (E39). The blocks come as _Left and _Right; _Left goes at +x, as Keen's unmirrored ones do.
+$wheels = foreach ($p in @(@('1x1', 0), @('2x2', 3), @('3x3', 7))) {
+    @{ sub = "SG_$($p[0])_Lifted_Suspension_Left"; mir = "SG_$($p[0])_Lifted_Suspension_Right"; z = $p[1] }
+}
+Full-Scenario 'looks-small-zantulo.txt' 'Small grid Zantulo Lifted 1x1, 2x2 and 3x3 in one track, every track design (hub #846; E39)' $wheels 4.2 0.2 0.2 $all $null
+
+# Keen's small Wheel 1x1 as a roller at each end of a small Lifted Short 3x3 track (E39 step 4)
+$ends = @('SmallWheel1x1@2,-1,-4:Forward,Right', 'SmallWheel1x1@-2,-1,-4:Forward,Left', 'SmallWheel1x1@2,-1,14:Forward,Right', 'SmallWheel1x1@-2,-1,14:Forward,Left')
+foreach ($z in -4, 14) { $ends += "SmallHeavyBlockArmorBlock@1,-1,$z"; $ends += "SmallHeavyBlockArmorBlock@-1,-1,$z" }
+$wheels = 0..2 | ForEach-Object { @{ sub = 'SmallLiftedShortSuspension3x3'; z = $_ * 4 } }
+$script:endCells = -4, 14; $script:sideDist = 42
+Full-Scenario 'looks-small-wheel1x1-ends.txt' 'Small grid Lifted Short 3x3 with a small Wheel 1x1 at each end, every track design: bend = the front end roller, mid = the rear one (hub #846; E39)' $wheels 4.2 0.2 0.2 $all $ends
+$script:endCells = $null; $script:sideDist = $null
+
+# A 3x3, a 5x5 and a 3x3 Lifted Short in one track, the 3x3 ones one cell (2.5 m) further out on an armor arm: the builder refuses them in the same
+# cell (mixed-3x3-5x5.txt, E34 (c); owner, 2026-12-06)
+# The 5x5 wheel is 2.2 m bigger in radius and its axle 1.25 m lower, so its bottom hangs 3.5 m below a 3x3's in the same row: the 3x3 arms drop one more cell
+# (y -2) so the 3x3 wheels reach the ground with the 5x5 (the first try, at y -1, left them hanging in the air).
+$wheels = @(@{ sub = 'LiftedShortSuspension3x3'; z = 0; x = 2; y = -2 }, @{ sub = 'LiftedShortSuspension5x5'; z = 6; big = $true }, @{ sub = 'LiftedShortSuspension3x3'; z = 12; x = 2; y = -2 })
+$arms = foreach ($z in 0, 12) { foreach ($y in -1, -2) { "LargeHeavyBlockArmorBlock@1,$y,$z"; "LargeHeavyBlockArmorBlock@-1,$y,$z" } }
+Full-Scenario 'looks-mixed-3x3-5x5.txt' 'Lifted Short 3x3, 5x5 and 3x3 in one track, the 3x3 ones one cell further out, every track design (hub #846; E34 (c))' $wheels 19 1.4 1 $all @($arms)
+
+# One wheel ground below full and welded back, every link in view (E23 (g), E34 (e), E35 (d)): per design, the whole side, the front bend (far from the
+# ground wheel) and the ground wheel, with the track whole, the middle right wheel ground to 0 percent, and welded back. The first pass's
+# looks-weld-3x3 framed the wheel only. Sheets: Prefix ground-wheel-<view>, rows the designs, columns full, 0, back. No 50 percent column: wheel-build
+# cannot hold a middle level (the first weld step after 0 jumps to 97-99 percent, in the engine), and "back" stops there too.
+$wheels = 0..2 | ForEach-Object { @{ sub = 'LiftedShortSuspension3x3'; z = $_ * 4 } }
+$lines = @(RoverLines 'Lifted Short 3x3: the middle right wheel ground below full and welded back, every link in view, each track design (hub #846; E23 (g), E34 (e), E35 (d))' $wheels 12 1 $null)
+$lines += Marks 1 $false 0 4
+foreach ($k in $all) {
+    $lines += @("track r $($large[$k])", "wait 3")
+    foreach ($p in 'full', 0, 'back') {
+        if ($p -ne 'full') { $lines += @("wheel-build r right 1 $(if ($p -eq 'back') { 100 } else { $p })", "wait 2") }
+        $lines += @("view mm from=Right dist=28", "wait 1", "shot ground-wheel-side-$k-$p 360,0,1200,1080",
+                    "view mf from=Right dist=14", "wait 1", "shot ground-wheel-bend-$k-$p 360,0,1200,1080",
+                    "view mm from=Right dist=11", "wait 1", "shot ground-wheel-mid-$k-$p 360,0,1200,1080")
+    }
+    $lines += @("untrack r", "wait 1")
+}
+Write-Scenario 'looks-ground-wheel.txt' $lines

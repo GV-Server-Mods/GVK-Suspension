@@ -25,6 +25,14 @@ namespace SETestKit
 	{
 		const long Channel = 5369732112; // SETestKit's bridge, as in the kit's ModCommands.cs
 
+		// one suspension's wheel for tt-align (the game's mod whitelist prohibits Tuple)
+		class WheelRow
+		{
+			public IMyMotorSuspension Block;
+			public double Width;
+			public double Radius;
+		}
+
 		TankTracksAPI api;
 
 		void On(string verb, string usage, string explanation, Func<List<string>, string> run)
@@ -118,7 +126,7 @@ namespace SETestKit
 				var rollers = Rollers(grid);
 				double middle = rollers.Average(b => b.Position.X);
 				var picked = rollers.Where(b => side == "left" ? b.Position.X < middle : b.Position.X > middle).OfType<IMyMotorSuspension>().ToList();
-				var rows = new List<Tuple<IMyMotorSuspension, double, double, double>>(); // block, width, radius, unused
+				var rows = new List<WheelRow>();
 				var centers = new Dictionary<IMyMotorSuspension, Vector3D>();
 				foreach (var s in picked)
 				{
@@ -130,23 +138,23 @@ namespace SETestKit
 					double radius = wo != null && wo.RadiusOverride != null ? wo.RadiusOverride.Value : s.Top.LocalAABB.Width / 2;
 					double outOffset = wo != null && wo.OutOffset != null ? wo.OutOffset.Value : 0;
 					// the builder's WorldCenter: the wheel's position pushed OutOffset along its suspension's up
-					rows.Add(Tuple.Create(s, width, radius, 0.0));
+					rows.Add(new WheelRow { Block = s, Width = width, Radius = radius });
 					centers[s] = s.Top.PositionComp.GetPosition() + s.PositionComp.WorldMatrixRef.Up * outOffset;
 				}
 				if (rows.Count == 0)
 					throw new Exception(side + ": no suspension with a wheel");
-				var primary = rows.OrderByDescending(r => r.Item2 + r.Item3).First();
+				var primary = rows.OrderByDescending(r => r.Width + r.Radius).First();
 				// the check's Z axis is the primary suspension's up
-				var axis = primary.Item1.PositionComp.WorldMatrixRef.Up;
-				double padded = primary.Item2 / 2 * 1.4;
+				var axis = primary.Block.PositionComp.WorldMatrixRef.Up;
+				double padded = primary.Width / 2 * 1.4;
 				var text = new StringBuilder();
-				text.Append(side + ": primary " + primary.Item1.DefinitionDisplayNameText + " width " + primary.Item2.ToString("0.###") + ", span +-" + padded.ToString("0.###") + "\n");
+				text.Append(side + ": primary " + primary.Block.DefinitionDisplayNameText + " width " + primary.Width.ToString("0.###") + ", span +-" + padded.ToString("0.###") + "\n");
 				foreach (var r in rows)
 				{
-					double d = axis.Dot(centers[r.Item1] - centers[primary.Item1]);
-					double room = padded - (Math.Abs(d) + r.Item2 / 2);
-					text.Append("  " + r.Item1.DefinitionDisplayNameText + " width " + r.Item2.ToString("0.###") + " radius " + r.Item3.ToString("0.###")
-						+ " up.dot " + axis.Dot(r.Item1.PositionComp.WorldMatrixRef.Up).ToString("0.##") + " off " + d.ToString("0.###") + " room " + room.ToString("0.###") + (room < 0 ? " TOO WIDE" : "") + "\n");
+					double d = axis.Dot(centers[r.Block] - centers[primary.Block]);
+					double room = padded - (Math.Abs(d) + r.Width / 2);
+					text.Append("  " + r.Block.DefinitionDisplayNameText + " width " + r.Width.ToString("0.###") + " radius " + r.Radius.ToString("0.###")
+						+ " up.dot " + axis.Dot(r.Block.PositionComp.WorldMatrixRef.Up).ToString("0.##") + " off " + d.ToString("0.###") + " room " + room.ToString("0.###") + (room < 0 ? " TOO WIDE" : "") + "\n");
 				}
 				return text.ToString();
 			});
