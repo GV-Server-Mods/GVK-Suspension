@@ -1,0 +1,189 @@
+# Lifted Short 3x3: the middle right wheel ground below full and welded back, every link in view, each track design (hub #846; E23 (g), E34 (e), E35 (d))
+# needs the game: pictures
+set world EnableSunRotation=false
+set world time=day
+clear
+build plat LargeBlockArmorBlock*24@0,0,0 LargeBlockArmorBlock*24@0,0,1 LargeBlockArmorBlock*24@0,0,2 LargeBlockArmorBlock*24@0,0,3 LargeBlockArmorBlock*24@0,0,4 LargeBlockArmorBlock*24@0,0,5 LargeBlockArmorBlock*24@0,0,6 LargeBlockArmorBlock*24@0,0,7 LargeBlockArmorBlock*24@0,0,8 LargeBlockArmorBlock*24@0,0,9 LargeBlockArmorBlock*24@0,0,10 LargeBlockArmorBlock*24@0,0,11 LargeBlockArmorBlock*24@0,0,12 LargeBlockArmorBlock*24@0,0,13 LargeBlockArmorBlock*24@0,0,14 LargeBlockArmorBlock*24@0,0,15 LargeBlockArmorBlock*24@0,0,16 LargeBlockArmorBlock*24@0,0,17 LargeBlockArmorBlock*24@0,0,18 LargeBlockArmorBlock*24@0,0,19 LargeBlockArmorBlock*24@0,0,20 LargeBlockArmorBlock*24@0,0,21 LargeBlockArmorBlock*24@0,0,22 LargeBlockArmorBlock*24@0,0,23 LargeBlockArmorBlock*24@0,0,24 LargeBlockArmorBlock*24@0,0,25 LargeBlockArmorBlock*24@0,0,26 LargeBlockArmorBlock*24@0,0,27 station at=ground+0,-1,0 noplate
+build r LargeHeavyBlockArmorBlock@-1,0,0 LargeHeavyBlockArmorBlock@0,0,0 LargeHeavyBlockArmorBlock@1,0,0 LargeHeavyBlockArmorBlock@-1,0,1 LargeHeavyBlockArmorBlock@0,0,1 LargeHeavyBlockArmorBlock@1,0,1 LargeHeavyBlockArmorBlock@-1,0,2 LargeHeavyBlockArmorBlock@0,0,2 LargeHeavyBlockArmorBlock@1,0,2 LargeHeavyBlockArmorBlock@-1,0,3 LargeHeavyBlockArmorBlock@0,0,3 LargeHeavyBlockArmorBlock@1,0,3 LargeHeavyBlockArmorBlock@-1,0,4 LargeHeavyBlockArmorBlock@0,0,4 LargeHeavyBlockArmorBlock@1,0,4 LargeHeavyBlockArmorBlock@-1,0,5 LargeHeavyBlockArmorBlock@0,0,5 LargeHeavyBlockArmorBlock@1,0,5 LargeHeavyBlockArmorBlock@-1,0,6 LargeHeavyBlockArmorBlock@0,0,6 LargeHeavyBlockArmorBlock@1,0,6 LargeHeavyBlockArmorBlock@-1,0,7 LargeHeavyBlockArmorBlock@0,0,7 LargeHeavyBlockArmorBlock@1,0,7 LargeHeavyBlockArmorBlock@-1,0,8 LargeHeavyBlockArmorBlock@0,0,8 LargeHeavyBlockArmorBlock@1,0,8 LargeHeavyBlockArmorBlock@-1,0,9 LargeHeavyBlockArmorBlock@0,0,9 LargeHeavyBlockArmorBlock@1,0,9 LargeHeavyBlockArmorBlock@-1,0,10 LargeHeavyBlockArmorBlock@0,0,10 LargeHeavyBlockArmorBlock@1,0,10 LargeBlockBatteryBlock@0,1,0 LiftedShortSuspension3x3@1,-1,0:Forward,Right LiftedShortSuspension3x3mirrored@-1,-1,0:Forward,Left LiftedShortSuspension3x3@1,-1,4:Forward,Right LiftedShortSuspension3x3mirrored@-1,-1,4:Forward,Left LiftedShortSuspension3x3@1,-1,8:Forward,Right LiftedShortSuspension3x3mirrored@-1,-1,8:Forward,Left  ship at=plat+30,12,35 noplate
+until r/Suspension attached=true within=20
+set r/Suspension EnableParking=true
+until r speed<0.05 within=30
+wait 2
+pin r
+mark mf r/Battery+4,-5,2.5
+mark mm r/Battery+4,-5,12.5
+track r VanillaOTT_Large
+wait 3
+view mm from=Right dist=28
+wait 1
+shot ground-wheel-side-ott-full 360,0,1200,1080
+view mf from=Right dist=14
+wait 1
+shot ground-wheel-bend-ott-full 360,0,1200,1080
+view mm from=Right dist=11
+wait 1
+shot ground-wheel-mid-ott-full 360,0,1200,1080
+wheel-build r right 1 0
+wait 2
+view mm from=Right dist=28
+wait 1
+shot ground-wheel-side-ott-0 360,0,1200,1080
+view mf from=Right dist=14
+wait 1
+shot ground-wheel-bend-ott-0 360,0,1200,1080
+view mm from=Right dist=11
+wait 1
+shot ground-wheel-mid-ott-0 360,0,1200,1080
+wheel-build r right 1 100
+wait 2
+view mm from=Right dist=28
+wait 1
+shot ground-wheel-side-ott-back 360,0,1200,1080
+view mf from=Right dist=14
+wait 1
+shot ground-wheel-bend-ott-back 360,0,1200,1080
+view mm from=Right dist=11
+wait 1
+shot ground-wheel-mid-ott-back 360,0,1200,1080
+untrack r
+wait 1
+track r KharakTread_Large
+wait 3
+view mm from=Right dist=28
+wait 1
+shot ground-wheel-side-kt-full 360,0,1200,1080
+view mf from=Right dist=14
+wait 1
+shot ground-wheel-bend-kt-full 360,0,1200,1080
+view mm from=Right dist=11
+wait 1
+shot ground-wheel-mid-kt-full 360,0,1200,1080
+wheel-build r right 1 0
+wait 2
+view mm from=Right dist=28
+wait 1
+shot ground-wheel-side-kt-0 360,0,1200,1080
+view mf from=Right dist=14
+wait 1
+shot ground-wheel-bend-kt-0 360,0,1200,1080
+view mm from=Right dist=11
+wait 1
+shot ground-wheel-mid-kt-0 360,0,1200,1080
+wheel-build r right 1 100
+wait 2
+view mm from=Right dist=28
+wait 1
+shot ground-wheel-side-kt-back 360,0,1200,1080
+view mf from=Right dist=14
+wait 1
+shot ground-wheel-bend-kt-back 360,0,1200,1080
+view mm from=Right dist=11
+wait 1
+shot ground-wheel-mid-kt-back 360,0,1200,1080
+untrack r
+wait 1
+track r KharakDoubleTread_Large
+wait 3
+view mm from=Right dist=28
+wait 1
+shot ground-wheel-side-kd-full 360,0,1200,1080
+view mf from=Right dist=14
+wait 1
+shot ground-wheel-bend-kd-full 360,0,1200,1080
+view mm from=Right dist=11
+wait 1
+shot ground-wheel-mid-kd-full 360,0,1200,1080
+wheel-build r right 1 0
+wait 2
+view mm from=Right dist=28
+wait 1
+shot ground-wheel-side-kd-0 360,0,1200,1080
+view mf from=Right dist=14
+wait 1
+shot ground-wheel-bend-kd-0 360,0,1200,1080
+view mm from=Right dist=11
+wait 1
+shot ground-wheel-mid-kd-0 360,0,1200,1080
+wheel-build r right 1 100
+wait 2
+view mm from=Right dist=28
+wait 1
+shot ground-wheel-side-kd-back 360,0,1200,1080
+view mf from=Right dist=14
+wait 1
+shot ground-wheel-bend-kd-back 360,0,1200,1080
+view mm from=Right dist=11
+wait 1
+shot ground-wheel-mid-kd-back 360,0,1200,1080
+untrack r
+wait 1
+track r KharakTreadMk2_Large
+wait 3
+view mm from=Right dist=28
+wait 1
+shot ground-wheel-side-mk2-full 360,0,1200,1080
+view mf from=Right dist=14
+wait 1
+shot ground-wheel-bend-mk2-full 360,0,1200,1080
+view mm from=Right dist=11
+wait 1
+shot ground-wheel-mid-mk2-full 360,0,1200,1080
+wheel-build r right 1 0
+wait 2
+view mm from=Right dist=28
+wait 1
+shot ground-wheel-side-mk2-0 360,0,1200,1080
+view mf from=Right dist=14
+wait 1
+shot ground-wheel-bend-mk2-0 360,0,1200,1080
+view mm from=Right dist=11
+wait 1
+shot ground-wheel-mid-mk2-0 360,0,1200,1080
+wheel-build r right 1 100
+wait 2
+view mm from=Right dist=28
+wait 1
+shot ground-wheel-side-mk2-back 360,0,1200,1080
+view mf from=Right dist=14
+wait 1
+shot ground-wheel-bend-mk2-back 360,0,1200,1080
+view mm from=Right dist=11
+wait 1
+shot ground-wheel-mid-mk2-back 360,0,1200,1080
+untrack r
+wait 1
+track r GVK_RubberTrack_Large
+wait 3
+view mm from=Right dist=28
+wait 1
+shot ground-wheel-side-rub-full 360,0,1200,1080
+view mf from=Right dist=14
+wait 1
+shot ground-wheel-bend-rub-full 360,0,1200,1080
+view mm from=Right dist=11
+wait 1
+shot ground-wheel-mid-rub-full 360,0,1200,1080
+wheel-build r right 1 0
+wait 2
+view mm from=Right dist=28
+wait 1
+shot ground-wheel-side-rub-0 360,0,1200,1080
+view mf from=Right dist=14
+wait 1
+shot ground-wheel-bend-rub-0 360,0,1200,1080
+view mm from=Right dist=11
+wait 1
+shot ground-wheel-mid-rub-0 360,0,1200,1080
+wheel-build r right 1 100
+wait 2
+view mm from=Right dist=28
+wait 1
+shot ground-wheel-side-rub-back 360,0,1200,1080
+view mf from=Right dist=14
+wait 1
+shot ground-wheel-bend-rub-back 360,0,1200,1080
+view mm from=Right dist=11
+wait 1
+shot ground-wheel-mid-rub-back 360,0,1200,1080
+untrack r
+wait 1

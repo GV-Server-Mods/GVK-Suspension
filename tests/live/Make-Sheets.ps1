@@ -12,7 +12,8 @@ param(
     [string[]]$Cols = @('side', 'bend', 'mid', 'lod1', 'lod2', 'lod3', 'lod4'),
     [string]$Source = (Join-Path $PSScriptRoot '..\..\out\setk'),
     [int]$CellWidth = 440,
-    [double]$Scale = 1.0   # the scenario's camera scale (1x1 0.7, 2x2 0.8, 3x3 1, 5x5 1.6): only the column labels use it
+    [double]$Scale = 1.0,  # the scenario's camera scale (1x1 0.7, 2x2 0.8, 3x3 1, 5x5 1.6): only the column labels use it
+    [string]$Labels = ''   # column labels that replace the default ones, "bend=front end roller;mid=rear end roller"
 )
 Add-Type -AssemblyName System.Drawing
 # pwsh -File passes -Cols 0,50,100 as one string
@@ -25,8 +26,10 @@ $colNames = @{
     side = 'whole side'; bend = 'front bend, close'; mid = 'middle wheel, close'
     lod1 = "camera $([int](15 * $Scale)) m"; lod2 = "camera $([int](35 * $Scale)) m"
     lod3 = "camera $([int](70 * $Scale)) m"; lod4 = "camera $([int](130 * $Scale)) m"
+    full = 'track whole'; back = 'wheel welded back'   # looks-ground-wheel
     '0' = 'wheel ground to 0%'; '50' = 'welded to 50%'; '100' = 'welded to 100%'; off = 'track removed'   # looks-weld-3x3
 }
+foreach ($pair in ($Labels -split ';' | Where-Object { $_ })) { $kv = $pair -split '=', 2; $colNames[$kv[0]] = $kv[1] }
 $cellHeight = [int]($CellWidth * 0.72)
 $labelWidth = 170; $head = 56; $titleHeight = 40
 $width = $labelWidth + $CellWidth * $Cols.Count
