@@ -1,6 +1,6 @@
 ---
 title: Track wheel swap (few suspension blocks, track wheels shown on demand)
-checked: 2026-12-05
+checked: 2026-12-19
 covers:
   - Content/Models/TankWheel*.mwm
   - Content/Models/SmallTankWheel*.mwm
