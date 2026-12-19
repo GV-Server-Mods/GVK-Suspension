@@ -1,6 +1,9 @@
-# Hub #822: ModAdjuster V2 (3017795356) loads Data\ModAdjuster\CubeBlocks\CubeBlocks_Wheels.xml and rewrites
-# Wheel/Wheel1x1 and Wheel/SmallWheel1x1 Icons to the mod's folder (setk reads only the first icon layer, so the
-# mod-prefixed path proves ModAdjuster applied the adjustment; check_icons.py checks the second badge layer).
+# Hub #822: ModAdjuster V2 (3017795356) loads Data\ModAdjuster\CubeBlocks\CubeBlocks_Wheels.xml and
+# Data\ModAdjuster\BlockVariantGroups_Suspension.xml: rewrites Wheel/Wheel1x1, Wheel/SmallWheel1x1, and Keen's
+# two offroad suspension groups to the mod's icon paths while keeping Keen's 16 offroad group members in order
+# (Postprocess pairs the primary 3x3 Large+Small pair first, then the remaining 14 in Keen's XML order).
 expect world def.errors=none
 expect def:Wheel/Wheel1x1 Icon~GVK_Suspension\Textures\GUI\Icons\Cubes\Wheel1x1.dds
 expect def:Wheel/SmallWheel1x1 Icon~GVK_Suspension\Textures\GUI\Icons\Cubes\Wheel1x1.dds
+group-check OffroadWheelSuspensionRightGroup GVK_Suspension\Textures\GUI\Icons\Cubes\WheelSuspension3x3_RacingRight.dds GVK_Suspension\Textures\Icons\Track_Icon.dds OffroadSuspension3x3,OffroadSmallSuspension3x3,OffroadSuspension5x5,OffroadSuspension1x1,OffroadSuspension2x2,OffroadSmallSuspension5x5,OffroadSmallSuspension1x1,OffroadSmallSuspension2x2,OffroadShortSuspension3x3,OffroadShortSuspension5x5,OffroadShortSuspension1x1,OffroadShortSuspension2x2,OffroadSmallShortSuspension3x3,OffroadSmallShortSuspension5x5,OffroadSmallShortSuspension1x1,OffroadSmallShortSuspension2x2
+group-check OffroadWheelSuspensionLeftGroup GVK_Suspension\Textures\GUI\Icons\Cubes\WheelSuspension3x3_RacingRight.dds GVK_Suspension\Textures\Icons\Track_Icon.dds OffroadSuspension3x3mirrored,OffroadSmallSuspension3x3mirrored,OffroadSuspension5x5mirrored,OffroadSuspension1x1mirrored,OffroadSuspension2x2Mirrored,OffroadSmallSuspension5x5mirrored,OffroadSmallSuspension1x1mirrored,OffroadSmallSuspension2x2Mirrored,OffroadShortSuspension3x3mirrored,OffroadShortSuspension5x5mirrored,OffroadShortSuspension1x1mirrored,OffroadShortSuspension2x2Mirrored,OffroadSmallShortSuspension3x3mirrored,OffroadSmallShortSuspension5x5mirrored,OffroadSmallShortSuspension1x1mirrored,OffroadSmallShortSuspension2x2Mirrored

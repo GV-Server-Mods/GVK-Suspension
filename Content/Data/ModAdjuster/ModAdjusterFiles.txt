@@ -1,1 +1,2 @@
 CubeBlocks\CubeBlocks_Wheels.xml
+BlockVariantGroups_Suspension.xml

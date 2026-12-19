@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using Digi.TankTracks.API;
 using Digi.TankTracks.API.Client;
+using Sandbox.Definitions;
 using Sandbox.ModAPI;
 using VRage.Game;
 using VRage.Game.Components;
@@ -219,6 +220,23 @@ namespace SETestKit
 			{
 				Ready();
 				return api.GetTrackIdFromBlockId(block.EntityId);
+			});
+
+			On("group-check", "group-check <subtype> <icon0> <icon1> <csvBlocks>", "checks a BlockVariantGroup's icons and member order in the engine", words =>
+			{
+				MyBlockVariantGroup group;
+				if (!MyDefinitionManager.Static.GetBlockVariantGroupDefinitions().TryGetValue(words[0], out group) || group == null)
+					throw new Exception("no BlockVariantGroup " + words[0]);
+				if (group.Icons == null || group.Icons.Length != 2)
+					throw new Exception(words[0] + " expected 2 icons, got " + (group.Icons == null ? 0 : group.Icons.Length));
+				if (group.Icons[0].IndexOf(words[1], StringComparison.OrdinalIgnoreCase) < 0)
+					throw new Exception(words[0] + " icon[0] was " + group.Icons[0]);
+				if (group.Icons[1].IndexOf(words[2], StringComparison.OrdinalIgnoreCase) < 0)
+					throw new Exception(words[0] + " icon[1] was " + group.Icons[1]);
+				string actual = string.Join(",", group.Blocks.Select(b => b.Id.SubtypeName));
+				if (actual != words[3])
+					throw new Exception(words[0] + " blocks mismatch: got " + actual);
+				return words[0] + ": 2 icons ok, " + group.Blocks.Length + " blocks in order";
 			});
 		}
 
