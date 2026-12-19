@@ -1,0 +1,6 @@
+# Hub #822: ModAdjuster V2 (3017795356) loads Data\ModAdjuster\CubeBlocks\CubeBlocks_Wheels.xml and rewrites
+# Wheel/Wheel1x1 and Wheel/SmallWheel1x1 Icons to the mod's folder (setk reads only the first icon layer, so the
+# mod-prefixed path proves ModAdjuster applied the adjustment; check_icons.py checks the second badge layer).
+expect world def.errors=none
+expect def:Wheel/Wheel1x1 Icon~GVK_Suspension\Textures\GUI\Icons\Cubes\Wheel1x1.dds
+expect def:Wheel/SmallWheel1x1 Icon~GVK_Suspension\Textures\GUI\Icons\Cubes\Wheel1x1.dds
