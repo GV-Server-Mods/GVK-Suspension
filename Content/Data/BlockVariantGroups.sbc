@@ -230,57 +230,5 @@
 				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="SmallSuspension7x7mirrored"/>
 			</Blocks>
 		</BlockVariantGroup>
-		<!-- Keen's offroad suspension groups, copied from Keen's BlockVariantGroups.sbc (1.211, Warfare III) with Keen's member list
-		     and order, only to add the track badge (GVK-Settings#822). Recheck against Keen's file after a game update. -->
-		<BlockVariantGroup>
-			<Id Type="MyObjectBuilder_BlockVariantGroup" Subtype="OffroadWheelSuspensionRightGroup" />
-			<Icon>Textures\GUI\Icons\Cubes\WheelSuspension3x3_RacingRight.dds</Icon>
-			<Icon>Textures\Icons\Track_Icon.dds</Icon>
-			<DisplayName>DisplayName_Block_OffroadSuspension3x3</DisplayName>
-			<Description>Description_Suspension</Description>
-			<Blocks>
-				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSuspension3x3" />
-				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSuspension5x5" />
-				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSuspension1x1" />
-				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSuspension2x2" />
-				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSmallSuspension3x3" />
-				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSmallSuspension5x5" />
-				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSmallSuspension1x1" />
-				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSmallSuspension2x2" />
-				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadShortSuspension3x3" />
-				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadShortSuspension5x5" />
-				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadShortSuspension1x1" />
-				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadShortSuspension2x2" />
-				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSmallShortSuspension3x3" />
-				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSmallShortSuspension5x5" />
-				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSmallShortSuspension1x1" />
-				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSmallShortSuspension2x2" />
-			</Blocks>
-		</BlockVariantGroup>
-		<BlockVariantGroup>
-			<Id Type="MyObjectBuilder_BlockVariantGroup" Subtype="OffroadWheelSuspensionLeftGroup" />
-			<Icon>Textures\GUI\Icons\Cubes\WheelSuspension3x3_RacingRight.dds</Icon>
-			<Icon>Textures\Icons\Track_Icon.dds</Icon>
-			<DisplayName>DisplayName_Block_OffroadSuspension3x3mirrored</DisplayName>
-			<Description>Description_Suspension</Description>
-			<Blocks>
-				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSuspension3x3mirrored" />
-				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSuspension5x5mirrored" />
-				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSuspension1x1mirrored" />
-				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSuspension2x2Mirrored" />
-				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSmallSuspension3x3mirrored" />
-				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSmallSuspension5x5mirrored" />
-				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSmallSuspension1x1mirrored" />
-				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSmallSuspension2x2Mirrored" />
-				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadShortSuspension3x3mirrored" />
-				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadShortSuspension5x5mirrored" />
-				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadShortSuspension1x1mirrored" />
-				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadShortSuspension2x2Mirrored" />
-				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSmallShortSuspension3x3mirrored" />
-				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSmallShortSuspension5x5mirrored" />
-				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSmallShortSuspension1x1mirrored" />
-				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="OffroadSmallShortSuspension2x2Mirrored" />
-			</Blocks>
-		</BlockVariantGroup>
 	</BlockVariantGroups>
 </Definitions>

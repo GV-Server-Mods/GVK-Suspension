@@ -58,8 +58,26 @@ def adjuster_files(bad):
     return out
 
 
+def vanilla_group_members():
+    """Map BlockVariantGroup Subtype -> set of Type/Subtype members from Keen's BlockVariantGroups.sbc."""
+    fp = os.path.join(GAME, "Data", "BlockVariantGroups.sbc")
+    if not os.path.exists(fp):
+        return {}
+    raw = open(fp, encoding="utf-8-sig").read()
+    t = re.sub(r"<!--.*?-->", "", raw, flags=re.S)
+    out = {}
+    for m in re.finditer(r"<BlockVariantGroup\b.*?</BlockVariantGroup>", t, re.S):
+        blk = m.group(0)
+        gm = re.search(r'Subtype="([^"]+)"', blk)
+        if gm:
+            out[gm.group(1)] = {"%s/%s" % (a.replace("MyObjectBuilder_", ""), b)
+                                for a, b in re.findall(r'<Block Type="([^"]+)" Subtype="([^"]+)"', blk)}
+    return out
+
+
 def check(fix):
     need = tread_blocks()
+    van_groups = vanilla_group_members()
     bad, n, defined, changed = [], 0, set(), {}
     files = [(fp, False) for fp in sorted(glob.glob(os.path.join(CONTENT, "Data", "*.sbc")))]
     files += [(fp, True) for fp in adjuster_files(bad)]
@@ -75,6 +93,8 @@ def check(fix):
                 name = gm.group(1) if gm else "?"
                 members = {"%s/%s" % (a.replace("MyObjectBuilder_", ""), b)
                            for a, b in re.findall(r'<Block Type="([^"]+)" Subtype="([^"]+)"', blk)}
+                if is_adjuster and not members:
+                    members = van_groups.get(name, set())
                 wants = bool(members & need)
             else:
                 name = block_id(blk) or "?"

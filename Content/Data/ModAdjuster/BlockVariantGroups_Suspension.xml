@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<BlockVariantGroups>
+		<!-- Keen's offroad suspension groups: <Blocks> omitted so ModAdjuster V2 keeps Keen's member list and order,
+		     updating only <Icon> with the track badge (GVK-Settings#822). ModAdjuster prefixes every <Icon> with the
+		     mod root, so Keen's WheelSuspension3x3_RacingRight.dds is carried in Content\Textures\GUI\Icons\Cubes\. -->
+		<BlockVariantGroup>
+			<Id Type="MyObjectBuilder_BlockVariantGroup" Subtype="OffroadWheelSuspensionRightGroup" />
+			<Icon>Textures\GUI\Icons\Cubes\WheelSuspension3x3_RacingRight.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
+		</BlockVariantGroup>
+		<BlockVariantGroup>
+			<Id Type="MyObjectBuilder_BlockVariantGroup" Subtype="OffroadWheelSuspensionLeftGroup" />
+			<Icon>Textures\GUI\Icons\Cubes\WheelSuspension3x3_RacingRight.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
+		</BlockVariantGroup>
+	</BlockVariantGroups>
+</Definitions>
