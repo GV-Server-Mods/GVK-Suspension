@@ -3,7 +3,8 @@ title: Block icons (full color)
 covers:
   - Content/Textures/Icons/*.dds
   - Content/Textures/Icons/Vanilla/*.dds
-  - Content/Data/CubeBlocks_Vanilla_Wheel1x1.sbc
+  - Content/Textures/GUI/Icons/Cubes/Wheel1x1.dds
+  - Content/Data/ModAdjuster/CubeBlocks/CubeBlocks_Wheels.xml
   - Source/Icons/*.py
 ---
 
@@ -53,12 +54,12 @@ Also: `Lifted_Icon` (the small "lifted" badge drawn over the group icons; flippe
 
 Built 2026-11-28; large-grid live pass E40 (2026-12-06) passed in the G menu, variant picker and toolbar. `Track_Icon` is a small badge, three tread links, drawn in the top-left corner of every block and group icon that takes a GVK tread, so a player can tell from the G menu which suspensions do (owner, 2026-11-28: a link silhouette, no text, top left, knowing the toolbar draws its slot number there). The lifted badge stays bottom left and the game's DLC icon bottom right.
 
-- **Rule:** a block gets the badge when its `[Blocks]` line in `Content/Data/TankTracks.ini` names a GVK tread design (Kharak Tread, Kharak Double Tread, Kharak Tread Mk II or Rubber Track); a block variant group gets it when any member does, mixed groups included (the variant picker shows which sizes take one). The badge is always the last `<Icon>`, after the lifted badge where there is one. 149 blocks and 12 groups on 2026-12-19 (32 small-grid Keen suspensions added after `#353`). Keen's `Wheel/SmallWheel1x1` also takes a GVK tread (150th block) but is not defined in the mod, so it does not carry the badge (`check_icons.py` flags it as `NOT IN MOD`).
+- **Rule:** a block gets the badge when its `[Blocks]` line in `Content/Data/TankTracks.ini` names a GVK tread design (Kharak Tread, Kharak Double Tread, Kharak Tread Mk II or Rubber Track); a block variant group gets it when any member does, mixed groups included (the variant picker shows which sizes take one). The badge is always the last `<Icon>`, after the lifted badge where there is one. 150 blocks and 12 groups on 2026-12-19 (32 small-grid Keen suspensions added after `#353`, plus Keen's `Wheel/Wheel1x1` and `Wheel/SmallWheel1x1` via ModAdjuster).
 - **Where it shows:** the G menu, the variant picker and the toolbar draw a definition's whole `Icons` list, each entry on top of the one before (`MyGuiControlGrid.DrawItems`). The build planner draws only the first icon, so the badge doesn't show there.
-- **Keen copies:** Keen's `OffroadWheelSuspensionRightGroup`/`LeftGroup` (in `BlockVariantGroups.sbc`, Keen's member list and order) and Keen's `Wheel/Wheel1x1`, the static roller that shows the Track Wheel 1x1 under a GVK track (`CubeBlocks_Vanilla_Wheel1x1.sbc`), are copied in only to add the badge. Each is identical to Keen's 1.211 definition apart from that `<Icon>`; recheck them after a game update.
+- **Keen copies & ModAdjuster:** Keen's `OffroadWheelSuspensionRightGroup`/`LeftGroup` (in `BlockVariantGroups.sbc`, Keen's member list and order) are copied in only to add the badge; recheck them after a game update. Keen's `Wheel/Wheel1x1` and `Wheel/SmallWheel1x1` (the static rollers that show the Track Wheel 1x1 under a GVK track) get their badge through ModAdjuster (`Content/Data/ModAdjuster/CubeBlocks/CubeBlocks_Wheels.xml`, listed in `ModAdjusterFiles.txt`) instead of copying their full definitions — `CubeBlocks_Vanilla_Wheel1x1.sbc` was removed on 2026-12-19, leaving one fewer Keen block copy to recheck after game updates. Because ModAdjuster V2 prefixes every `<Icon>` with the adjusting mod's root path (`mod.GetPath() + "\\"`), Keen's `Textures\GUI\Icons\Cubes\Wheel1x1.dds` is carried unchanged in `Content/Textures/GUI/Icons/Cubes/Wheel1x1.dds`.
 - **Look:** flat line art in the lifted badge's style (hollow white strokes about 2 px wide with a thin dark edge, on a diagonal): three links seen edge on, each a plate with a grouser, with a ring at every hinge pin, rising to the right from the top-left corner. A single rendered link was hard to read and didn't match the lifted badge, and four links reach into the wheel (owner, 2026-11-28: "a few tread links", picked 3).
 - **How it's made:** `Source/Icons/track_badge.py` draws it with Pillow at 8x and scales it to the 128 px canvas; texconv writes BC7 sRGB DDS (SEUT's preset).
-- **Check:** `Source/Icons/check_icons.py` derives the badged blocks and groups from `TankTracks.ini` and fails on a missing badge, a badge on a block or group that takes no GVK tread, a badge that isn't the last `<Icon>`, or a tread block the mod doesn't define. `--fix` adds missing badges.
+- **Check:** `Source/Icons/check_icons.py` derives the badged blocks and groups from `TankTracks.ini`, checks both `Data/*.sbc` and files listed in `Data/ModAdjuster/ModAdjusterFiles.txt` (requiring mod-local icon files for ModAdjuster entries), and fails on a missing badge, a badge on a block or group that takes no GVK tread, a badge that isn't the last `<Icon>`, or a tread block the mod neither defines nor adjusts. `--fix` adds missing badges.
 
 ## How
 

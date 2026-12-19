@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<CubeBlocks>
+		<!-- Keen's Wheel 1x1 and Small Wheel 1x1 (static rollers that show the Track Wheel 1x1 under a GVK track, GVK-Settings#822).
+		     ModAdjuster prefixes every <Icon> with the mod's root path, so Keen's Wheel1x1.dds is carried in Content\Textures\GUI\Icons\Cubes\. -->
+		<Definition>
+			<Id>
+				<TypeId>Wheel</TypeId>
+				<SubtypeId>Wheel1x1</SubtypeId>
+			</Id>
+			<Icon>Textures\GUI\Icons\Cubes\Wheel1x1.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
+		</Definition>
+		<Definition>
+			<Id>
+				<TypeId>Wheel</TypeId>
+				<SubtypeId>SmallWheel1x1</SubtypeId>
+			</Id>
+			<Icon>Textures\GUI\Icons\Cubes\Wheel1x1.dds</Icon>
+			<Icon>Textures\Icons\Track_Icon.dds</Icon>
+		</Definition>
+	</CubeBlocks>
+</Definitions>

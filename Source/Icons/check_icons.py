@@ -1,9 +1,10 @@
-"""Check every <Icon> in GVK_Suspension's SBCs (XML comments skipped): the file must exist in the mod or the game,
-and must not be one of Keen's retired blue icons (a suspension icon in the game older than Warfare III, 2026-11-16).
+"""Check every <Icon> in GVK_Suspension's SBCs and ModAdjuster XMLs (XML comments skipped): the file must exist in the
+mod or the game (mod-only for ModAdjuster files, since ModAdjuster prefixes every <Icon> with the mod root), and must
+not be one of Keen's retired blue icons (a suspension icon in the game older than Warfare III, 2026-11-16).
 Also checks the track badge (GVK-Settings#822): a block gets Textures\\Icons\\Track_Icon.dds as its last <Icon> when
 its [Blocks] line in Data/TankTracks.ini names a GVK tread (Kharak Tread, Kharak Double Tread, Kharak Tread Mk II,
 Rubber Track), and a block variant group gets it when any of its members does. No other block or group may list it,
-and every block that needs it must be defined in the mod (Keen's Wheel 1x1 is copied in for that).
+and every block that needs it must be defined in the mod or adjusted via Data/ModAdjuster/ModAdjusterFiles.txt.
     python check_icons.py [Content dir] [--fix]     prints problems; exit 1 if any
 --fix adds the badge where it's missing (after the last <Icon>) and rechecks. It never removes one.
 """
@@ -39,10 +40,30 @@ def block_id(blk):
     return "%s/%s" % (m.group(1).replace("MyObjectBuilder_", ""), m.group(2)) if m else None
 
 
+def adjuster_files(bad):
+    """Return paths listed in Data/ModAdjuster/ModAdjusterFiles.txt, flagging any missing file."""
+    list_fp = os.path.join(CONTENT, "Data", "ModAdjuster", "ModAdjusterFiles.txt")
+    if not os.path.exists(list_fp):
+        return []
+    out = []
+    for line in open(list_fp, encoding="utf-8-sig").read().splitlines():
+        name = line.strip()
+        if not name:
+            continue
+        fp = os.path.join(CONTENT, "Data", "ModAdjuster", name.replace("\\", os.sep))
+        if os.path.exists(fp):
+            out.append(fp)
+        else:
+            bad.append("MISSING  ModAdjusterFiles.txt  %s" % name)
+    return out
+
+
 def check(fix):
     need = tread_blocks()
     bad, n, defined, changed = [], 0, set(), {}
-    for fp in sorted(glob.glob(os.path.join(CONTENT, "Data", "*.sbc"))):
+    files = [(fp, False) for fp in sorted(glob.glob(os.path.join(CONTENT, "Data", "*.sbc")))]
+    files += [(fp, True) for fp in adjuster_files(bad)]
+    for fp, is_adjuster in files:
         raw = open(fp, encoding="utf-8-sig", newline="").read()
         t = re.sub(r"<!--.*?-->", lambda m: re.sub(r"[^\r\n]", " ", m.group(0)), raw, flags=re.S)
         edits = []
@@ -66,7 +87,9 @@ def check(fix):
                 mod, van = os.path.join(CONTENT, rel), os.path.join(GAME, rel)
                 if os.path.exists(mod):
                     continue
-                if not os.path.exists(van):
+                if is_adjuster:
+                    bad.append("MISSING  %s  %s  %s (ModAdjuster needs mod-local copy)" % (os.path.basename(fp), name, p))
+                elif not os.path.exists(van):
                     bad.append("MISSING  %s  %s  %s" % (os.path.basename(fp), name, p))
                 elif "uspension" in rel and os.path.getmtime(van) < WF3:
                     bad.append("RETIRED  %s  %s  %s" % (os.path.basename(fp), name, p))
