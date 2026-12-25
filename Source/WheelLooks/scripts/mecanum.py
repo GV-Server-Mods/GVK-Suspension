@@ -9,7 +9,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from parts import DECALS, MOUNT, PAINT, STEEL, TAU, UV_PER_M, WASHER_NUT, Mesh, Profile, Size, add_lathe, add_stud, planar_uv, simplify
+from parts import DECALS, MOUNT, PAINT, STEEL, TAU, UV_PER_M, Mesh, Profile, Size, add_lathe, add_stud, planar_uv, simplify
 
 Array = np.ndarray
 ROLLER, CRADLE = "Rubber", "BlackMetal"      # the art's rollers are smooth, plain and dark
@@ -24,6 +24,7 @@ NOSE = 0.010                        # how much the rounded end takes off the rad
 HUB_CORNER, HUB_HALF, HUB_CHAMFER = 0.575, 0.185, 0.040
 CAP_FRONT = 0.400
 CAP_WALL = 0.440                    # radius of the cap's rim, where the slots sit
+CAP_SEAM = 0.385                    # radius of the seam line on the cap's face
 LIFT = 0.0015                       # metres a decal floats over its surface
 SEAM_HALF = 0.0095                  # half the width of the seam decal
 
@@ -38,10 +39,11 @@ class Disc:
 
 
 END_CAP = Disc("Atlas3_Darker", 0.0930, 0.9060, 0.0815)         # Atlas3 piece 4, hub cap
-CAP_BOLT = Disc(DECALS, *WASHER_NUT)
+CAP_BOLT = Disc("Atlas3_Colorable", 0.96945, 0.78125, 0.0280) # Atlas3 piece 14, a domed head sunk in a ring
 SOCKET = Disc(DECALS, 0.2654, 0.98435, 0.0138)                  # Decals piece 9, hex socket head
 SLOT = ("Atlas3_Colorable", (0.6274, 0.1274, 0.8726, 0.2476))   # Atlas3 piece 38, framed black slot
-GROOVE = ("Atlas4_VeryDark", (0.4834, 0.5166), 34 / 1024)       # Atlas4 piece 3, V groove: its V range and height over length
+GROOVE = ((0.4834, 0.5166), 34 / 1024)      # Atlas4 piece 3, V groove: its V range and height over length
+RUBBER_GROOVE, PAINT_GROOVE = "Atlas4_VeryDark", "Atlas4_Colorable"
 
 
 @dataclass
@@ -131,13 +133,13 @@ def rubber_profile(shape: str) -> Profile:
 
 def add_seam(m: Mesh, frame: Frame, size: Size, sides: int) -> None:
     """A V-groove decal round the rubber, one flat piece on each of its facets."""
-    seam, (mat, (v0, v1), shape) = SEAM * HALF_LENGTH, GROOVE
+    seam, ((v0, v1), shape) = SEAM * HALF_LENGTH, GROOVE
     lift = LIFT / size.radius / math.cos(math.pi / sides)
     tiles = round(TAU * reach(seam) * shape / (2 * SEAM_HALF))
     for s in range(sides):
         a0, a1 = TAU * s / sides, TAU * (s + 1) / sides
         corners = [(seam - SEAM_HALF, a0, v0), (seam - SEAM_HALF, a1, v0), (seam + SEAM_HALF, a1, v1), (seam + SEAM_HALF, a0, v1)]
-        m.face([to_metres(frame.point(t, reach(t) + lift, a), size) for t, a, _ in corners], mat, [(a / TAU * tiles, v) for _, a, v in corners],
+        m.face([to_metres(frame.point(t, reach(t) + lift, a), size) for t, a, _ in corners], RUBBER_GROOVE, [(a / TAU * tiles, v) for _, a, v in corners],
                [tuple(float(c) for c in frame.around(a)) for _, a, _ in corners])
 
 
@@ -272,18 +274,16 @@ def add_foot(m: Mesh, frame: Frame, size: Size) -> None:
 
 
 def add_cap(m: Mesh, size: Size, lod: RollerLod) -> None:
-    """The big round cap on the outer face: a flat face, two stepped rings, and two bolts and eight slots as decals."""
+    """The big round cap on the outer face: a flat face with one bevel. The seam, two bolts and eight slots are decals."""
     f = CAP_FRONT
     if lod.shape == "full":
-        prof = [(0.0, f), (0.376, f), (0.384, f - 0.007), (0.384, f - 0.020), (0.404, f - 0.020), (0.412, f - 0.027), (0.412, f - 0.048), (0.430, f - 0.048),
-                (CAP_WALL, f - 0.057), (CAP_WALL, f - 0.090), (0.431, f - 0.093), (0.431, f - 0.103), (0.450, f - 0.106), (0.450, HUB_HALF - 0.01)]
+        prof = [(0.0, f), (CAP_WALL - 0.022, f), (CAP_WALL - 0.0065, f - 0.0065), (CAP_WALL, f - 0.022), (CAP_WALL, HUB_HALF - 0.01)]
     else:
-        prof = [(0.0, f), (0.382, f), (0.384, f - 0.020), (0.412, f - 0.024), (0.412, f - 0.048), (0.440, f - 0.054), (0.450, HUB_HALF - 0.01)]
-    if lod.shape == "bare":
-        prof = [(0.0, f), (0.382, f), (0.440, f - 0.050), (0.450, HUB_HALF - 0.01)]
+        prof = [(0.0, f), (CAP_WALL - 0.017, f), (CAP_WALL, f - 0.017), (CAP_WALL, HUB_HALF - 0.01)]
     add_lathe(m, prof[::-1], PAINT, lod.turn, size)
     if lod.shape == "bare":
         return
+    add_cap_seam(m, lod.turn, size)
     for k in (0, 1):
         a = math.radians(CAP_BOLT_ANGLE + 180 * k)
         out = np.array([math.cos(a), math.sin(a), 0.0])
@@ -291,6 +291,19 @@ def add_cap(m: Mesh, size: Size, lod: RollerLod) -> None:
     if lod.shape == "full":
         for k in range(8):
             add_slot(m, (k + 0.5) / 8, lod.turn, size)
+
+
+def add_cap_seam(m: Mesh, sides: int, size: Size) -> None:
+    """A painted V-groove decal in a ring on the cap's face."""
+    (v0, v1), shape = GROOVE
+    tiles = 4
+    half = TAU * CAP_SEAM * shape / tiles / 2
+    z = CAP_FRONT + LIFT / size.radius
+    for s in range(sides):
+        a0, a1 = TAU * s / sides, TAU * (s + 1) / sides
+        corners = [(CAP_SEAM - half, a0, v0), (CAP_SEAM + half, a0, v1), (CAP_SEAM + half, a1, v1), (CAP_SEAM - half, a1, v0)]
+        pts = [to_metres(np.array([r * math.cos(a), r * math.sin(a), z]), size) for r, a, _ in corners]
+        m.face(pts, PAINT_GROOVE, [(-a / TAU * tiles, v) for _, a, v in corners])
 
 
 def add_slot(m: Mesh, share: float, turn: int, size: Size) -> None:
