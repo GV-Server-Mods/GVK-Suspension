@@ -88,7 +88,7 @@ def add_tire(m: Mesh, style: Style, size: Size, sec: Section, lod: Lod, turn: in
             c = facets.at(u)
             r, y = c[2] + lug * (c[0] - c[2]), c[3] + lug * (c[1] - c[3])
             spot.append((r * size.radius, y * size.radius, a))
-        level = {"top": 0, "side": 0, "floor": 1, "bar": 1}
+        level = {"top": 0, "side": 0, "floor": 1}
         scale = size.radius * UV_PER_M
         for k in range(style.pitches // 2):
             for t, zone, cell, lug in zip(patch.faces, patch.zones, patch.cells, patch.lug_centers):
@@ -114,6 +114,9 @@ def add_tire(m: Mesh, style: Style, size: Size, sec: Section, lod: Lod, turn: in
                         normals.append((nr * math.cos(th), nr * math.sin(th), side * ny))
                     else:
                         normals.append(None)
+                if zone == "bar":                                       # a flat lid
+                    n = np.cross(np.subtract(pts, pts[0]), np.subtract(np.roll(pts, -1, 0), pts[0])).sum(0)
+                    normals = [tuple(n / np.linalg.norm(n) * (-1 if side * turn > 0 else 1))] * len(pts)
                 if side * turn > 0:
                     pts, uvs, normals = pts[::-1], uvs[::-1], normals[::-1]
                 m.face(pts, ZONE_MATERIAL[zone], uvs, normals, BEVEL if zone in ("edge", "foot", "corner") else 30.0)
@@ -320,8 +323,8 @@ BASERUNNER = Style(
     "Baserunner", 32,
     SectionSpec(0.507, 0.60, Shoulder(0.045, 0.030, 0.051), Shoulder(0.034, 0.028, 0.054), 0.031, 0.848, 0.034, 0),
     baserunner_layout,
-    [Lod(Detail(0.0026, 2, 2, "all", True, 0.0080, 0.26, 0.0070, 0.22, 0.0100), 64, 0.0, "full", "outline", 0, True),
-     Lod(Detail(0.0080, 1, 1, "all", True, 0.0080, 0.26, 0.0070, 0.22, 0.0100), 32, 0.003, "plain", "outline", 10),
+    [Lod(Detail(0.0040, 2, 1, "all", True, 0.0080, 0.26, 0.0070, 0.22, 0.0100), 64, 0.0015, "full", "outline", 0, True),
+     Lod(Detail(0.0080, 1, 1, "all", True, 0.0080, 0.26), 32, 0.003, "plain", "outline", 10),
      Lod(Detail(0.020, 1, 1, "main", False, 0.0), 20, 0.010, "none", "none", 45),
      Lod(Detail(0.030, 1, 1, "none", False, 0.0), 12, 0.025, "none", "none", 110)],
     (0.805, 0.605), True, 1.12)
@@ -329,8 +332,8 @@ LAV = Style(
     "LAV", 20,
     SectionSpec(0.592, 0.67, Shoulder(0.055, 0.022, 0.080), Shoulder(0.044, 0.020, 0.089), 0.025, 0.880, 0.026, 0),
     lav_layout,
-    [Lod(Detail(0.0030, 2, 4, "all", True, 0.0070, 0.28, 0.0050, 0.20, 0.0090), 64, 0.0, "full", "solid", 0, True),
-     Lod(Detail(0.0080, 1, 2, "all", False, 0.0070, 0.28, 0.0050, 0.20, 0.0090), 32, 0.003, "plain", "flat", 10),
+    [Lod(Detail(0.0040, 1, 2, "all", True, 0.0070, 0.28, 0.0050, 0.20, 0.0090), 64, 0.0015, "full", "solid", 0, True),
+     Lod(Detail(0.0080, 1, 2, "all", False, 0.0070, 0.28, 0.0, 0.0, 0.0090), 32, 0.003, "plain", "flat", 10),
      Lod(Detail(0.020, 1, 2, "main", False, 0.0), 20, 0.010, "none", "flat", 45),
      Lod(Detail(0.030, 1, 1, "none", False, 0.0), 12, 0.025, "none", "none", 110)],
     (0.62,), False, 1.12)

@@ -316,7 +316,7 @@ class Layout:
 class Detail:
     """What one LOD keeps."""
     tolerance: float
-    splits: int             # cuts per pitch across the tread
+    splits: int             # cuts per pitch across lug tops and groove floors; the slopes get one
     side_splits: int        # cuts per pitch on the smooth sidewall, for a rounder outline
     grooves: str            # "all", "main" or "none"
     bars: bool
@@ -584,10 +584,15 @@ def triangulate(layout: Layout, facets: Facets, d: Detail) -> Patch:
                 line(list(part.coords))
     for u in facets.u:
         line([(u, lo), (u, hi)])
-    for start, splits in ((0.0, d.splits), (facets.u_lug_end, d.side_splits)):
+    for start, splits in ((0.0, 1), (facets.u_lug_end, d.side_splits)):
         for i in range(2 * splits + 1):
             a = lo + i * p / splits
             line([(start, a), (u_max, a)])
+    slopes = unary_union([Polygon(c.corners) for c in layout.cells])
+    for i in range(2 * d.splits):
+        tops = LineString([(0, lo + i * p / d.splits), (facets.u_lug_end, lo + i * p / d.splits)]) - slopes
+        for part in getattr(tops, "geoms", [tops]) if i % d.splits else []:
+            line(list(part.coords))
     points, _, faces, *_ = delaunay_2d_cdt(verts, edges, [], 0, 2e-5)
     pts = [(q.x, q.y) for q in points]
     keep, zones = [], []
@@ -601,7 +606,7 @@ def triangulate(layout: Layout, facets: Facets, d: Detail) -> Patch:
     groups = []
     for f, zone in zip(keep, zones):
         cu, ca = (sum(pts[i][k] for i in f) / 3 for k in (0, 1))
-        splits = d.side_splits if zone == "side" else d.splits
+        splits = {"side": d.side_splits, "top": d.splits, "floor": d.splits}.get(zone, 1)
         whole = zone in ("wall", "edge", "foot", "corner")                                # these bend, so they stay triangles
         groups.append((zone, len(groups) if whole else int(np.searchsorted(facets.u, cu)), int((ca - lo) / p * splits)))
     joined, names = join_flats(pts, keep, groups)
