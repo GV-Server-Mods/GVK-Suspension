@@ -27,6 +27,8 @@ __pycache__/
 *_before_*.blend
 # Icon scenes: Source/Icons/build_icon_scenes.py rebuilds them (Docs/design/icons.md)
 Source/Icons/SuspensionIcons.blend
+# Wheel look scenes: Source/WheelLooks/scripts/build.py rebuilds them
+Source/WheelLooks/*.blend
 
 # Reference pictures from other games (public repo: keep them local)
 Source/*/reference/

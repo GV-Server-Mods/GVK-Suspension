@@ -3,11 +3,14 @@ title: Wheel look picker (players choose a wheel's look on the suspension)
 covers:
   - Content/Data/Scripts/WheelLook/*.cs
   - Content/Data/EntityComponents_WheelLook.sbc
+  - Source/WheelLooks/scripts/*.py
+  - Content/Models/WheelBaserunner*.mwm
+  - Content/Models/WheelLAV*.mwm
 ---
 
 # Wheel look picker: design
 
-Status 2026-12-25: **design agreed, nothing built** (hub [#922](https://github.com/GV-Server-Mods/GVK-Settings/issues/922)). Checked against Tank Tracks v1.1.6 (Workshop 3208995513, `Data/Scripts/TankTracks`) and the decompiled game code, 1.211.019. None of it has been tested in game. [HARD] = read in source, [SOFT] = inferred.
+Status 2026-12-25: **large 3x3 models built, for the owner to look at; other sizes and the script not started** (hub [#922](https://github.com/GV-Server-Mods/GVK-Settings/issues/922)). Checked against Tank Tracks v1.1.6 (Workshop 3208995513, `Data/Scripts/TankTracks`) and the decompiled game code, 1.211.019. None of it has been tested in game. [HARD] = read in source, [SOFT] = inferred.
 
 ## Goal
 
@@ -58,15 +61,23 @@ A destroyed track (rather than a removed one) leaves Tank Tracks' wheels showing
 Two styles, both from art the owner supplied: **Baserunner** and **LAV** (owner, 2026-11-22). No other styles are planned (owner, 2026-12-25: "stick to the two that I gave art for"). Both treads have a direction, so both need mirrored models.
 
 - **Concept render** of the two beside the owner's art (not game models): `C:\Users\blayl\source\reference\GVK_Suspension\wheel-looks\wheel-concepts-round13.png` (lettering masks drawn by `letters.py`), drawn by `render_concepts.py` beside it, whose `carve()` functions hold both tread layouts. The owner's tread markups (2026-12-25) are in the same folder as `owner-markup-*.png`, and they win over the other references where they differ. It uses the stock large 3x3 proportions, tread width 0.41 of the diameter. The other sizes differ (1x1 0.84, 2x2 0.41, 5x5 0.52), so a style is refitted per size, not only scaled.
+- **Models:** `Source/WheelLooks/scripts/build.py` builds both styles as SEUT scenes (tire, lettering, rim, mount, LODs, mirrored copies), and se-dev-blender's `export_scenes.py` exports them. Built so far: large 3x3, `WheelBaserunner3x3` and `WheelLAV3x3`, each with a `mirrored` copy (Keen's plain model is the right-hand wheel, and so is ours). The script is the source; the .blend files are rebuilt from it.
+
+  ![Keen's 3x3, the Baserunner and the LAV in the same light, from outside and from the suspension side](wheel-look-picker/wheels-3x3.jpg)
+
+  - **Keen's style, measured on its 3x3 tire:** rubber textures at 0.40 tiles per metre, `RubberWheels` on the lugs and sidewall, `RubberDry` on the groove walls, and `RubberWheelsScratched` on a 45-degree bevel along every lug edge. Keen's bevel is mostly 39 to 53 mm wide and ours about 40.
+  - **Only vanilla materials, none of them DLC.** The lettering is raised rubber (white plastic on the LAV), so the mod ships no wheel texture. The rim takes the block's paint; the bolts, mount and lettering don't.
+  - **Triangles:** Baserunner 29,000 / 11,600 / 4,800 / 1,100, LAV 24,100 / 10,900 / 4,200 / 800, switching at 10, 45 and 110 m. Keen's 3x3 has 13,200 up close, and its offroad 3x3 has 27,000 in the rubber alone.
+  - **Suspension side** (owner, 2026-12-25: "make the wheel mount fill in that space and mount further out"): a bolted drum and flange fill the rim close to its face instead of a deep open barrel. The axle keeps Keen's length and attach point, so the wheel sits where the stock one does.
 - **Tall sidewalls on both** (owner, 2026-12-25: "I want more MEAT on those tires too", "larger ratio sidewall"). The Baserunner's rim is 0.51 of the tire's diameter, against 0.55 in the art. The LAV's cover is 0.59, against about two thirds in the art; 0.53 was "a little too much sidewall" (owner, 2026-12-25). The tire stays at the stock radius and width.
 - **Stretched tires** (owner, 2026-12-25: "more tire stretch meaning I should be able to see the sidewall better edge on"). The tread is narrower than the rim, and the sidewall slopes out, close to straight, from the shoulder to its widest point just outside the rim. The tread's flat width is about 75% of the tire's width on the Baserunner and 80% on the LAV; the widest point is the stock width.
-- **Lugs stand on the tire, they are not cut into it** (owner, 2026-12-25: "the lugs should be added on top of the tire"). The tire is a plain body, and the valleys are that body, in the same rubber as the sidewall. The lugs' outer faces follow the sidewall's slope and run flush into it, with no groove round the tire between them. Lug height is 0.038 of the radius on the Baserunner, close to even from the crown over the shoulder, and 0.032 on the LAV. At 0.055, and deeper at the shoulder, the Baserunner's grooves looked cut in (owner, 2026-12-25).
+- **Lugs stand on the tire, they are not cut into it** (owner, 2026-12-25: "the lugs should be added on top of the tire"). The tire is a plain body, and the valleys are that body, in the same rubber as the sidewall. The lugs' outer faces follow the sidewall's slope and run flush into it, with no groove round the tire between them. Lug height is 0.031 of the radius on the Baserunner (0.038 until the owner asked for "just a little bit shallower", 2026-12-25), close to even from the crown over the shoulder, and 0.032 on the LAV. At 0.055, and deeper at the shoulder, the Baserunner's grooves looked cut in (owner, 2026-12-25).
 - **Inspired, not copied:** each style is modeled from scratch from reference art, with no geometry or textures taken from the game.
 - **Per style, large grid:** one model per wheel size (1x1, 2x2, 3x3, 5x5), each with LOD1 to LOD3. Each size must match the stock tire it replaces (see the size rule above).
 - **Mirrored copies:** Keen's mirrored tires use their own models (`WheelSuspension1x1mirrored.mwm` next to `WheelSuspension1x1.mwm`). Each size of each style needs one too, so a style is 8 large-grid models.
 - **Small grid** gets 0.2 copies made by script, the way `Source/TrackWheels/scripts/make_small_wheels.py` makes the small track wheels, each moved to its small tire's attach point.
 - **Baserunner main reference:** `Source/BaserunnerWheel/art/baserunner-detailed.jpg`, the owner's AI-generated, high-detail concept of the Baserunner's wheels, which look inspired by Stryker armored-car wheels (owner, 2026-11-22). It is the owner's own art and stays local (`.gitignore` keeps `Source/*/art/` out of git; owner, 2026-11-29). It replaces the game screenshot below where the two differ: a block-lug military tire instead of a smooth balloon tire, and a bolted steel rim instead of a plain dish. Ratios are read from the side view and are approximate:
-  - **Tire:** a military off-road tire with a tall sidewall. The tread is big, separate chunky blocks that wrap round the shoulder, with deep gaps between them, so the lugs show in the wheel's outline. The lug tips sit at the stock tire's radius and the gaps go below it, so the look stays the stock size (collision is the stock sphere). A rotation arrow on the sidewall marks the tread as directional, so mirrored copies are needed.
+  - **Tire:** a military off-road tire with a tall sidewall. The tread is big, separate chunky blocks that wrap round the shoulder, with deep gaps between them, so the lugs show in the wheel's outline. The lug tips sit at the stock tire's radius and the gaps go below it, so the look stays the stock size (collision is the stock sphere). The tread points one way, so mirrored copies are needed.
   - **Tread face** (from `Source/BaserunnerWheel/reference/baserunner-tread.png`, a game screenshot looking at the tread from the front; owner, 2026-11-22): it fills in the detailed art, which shows the tread only edge-on. Proportions are fractions of the tread's width and approximate:
     - A light crown, dropping 0.034 of the radius from the center line to the shoulder (owner, 2026-12-25: "just a little bit more crown"), and a firm but eased shoulder: the lug tops meet their outer faces at an edge rounded by 0.05 of the radius. The owner found the fully round version too soft and a 0.016 edge "a little too strong" (2026-12-25).
     - Each shoulder has 32 plain, blocky lugs round the tire, counted from the detailed art's outline. The grooves between them are square to the rolling direction, as wide as the lugs, half the spacing each (owner, 2026-12-25), and keep that full width out over the shoulder until they run out on the sidewall. The sidewall and the groove floor are one continuous curve, with no step where they meet and no crease across the groove at the crown or the shoulder (owner, 2026-12-25). The same goes for the LAV. The inner end is slanted, and its lower corner runs on toward the center in a short point, like the tear duct of an eye (owner markup, 2026-12-25). The valley floor is flat, and one flat sloped facet rises from it to the lug surface along the inner end and out to the point, with straight edges and no warping. The upper corner is plain.
@@ -75,7 +86,7 @@ Two styles, both from art the owner supplied: **Baserunner** and **LAV** (owner,
     - A plain band of rubber separates the Vs from the shoulder blocks on each side.
     - All the Vs point the same way, so the tread is directional, matching the sidewall arrow.
   - **Rim:** a deep steel wheel, about 0.55 of the tire's diameter in the art and 0.51 on ours. The sidewall stays out all the way to the bead, which seats against a slim J-lip rolled over the rim's edge, so none of the barrel shows outside the lip (owner, 2026-12-25: "The bead should come out to a J-lip on the rim"). The lip sits about 0.01 of the radius in from the sidewall's widest point. Its face has an outer ring of 12 bolts (the split-rim bolts military wheels have), then a raised ring of 12 lug nuts round the hub, and a domed hub cap in the middle, about 0.12 of the tire's diameter. Painted in the vehicle's color, with dark metal on the hub. The bolts are large, each a hex head on a washer: 12 in the outer ring, washers 0.086 of the radius across, and 12 lug nuts round the hub, 0.074 (owner, 2026-12-25: "much larger").
-  - **Sidewall lettering:** raised rubber outline letters, not painted: "TERRA-TRACK HD" across the top, the size code "395/85R20" on the right and the rotation arrow at the bottom, pointing clockwise as in the art. The small print is left out.
+  - **Sidewall lettering:** raised rubber outline letters, not painted: "TERRA-TRACK HD" twice, top and bottom. No size code and no arrow (owner, 2026-12-25: "I don't want tire dimensions on the baserunner wheel, just double the terra-track HD text").
   - **Detail budget:** the bolts and lugs are many small parts. LOD1 drops the bolts, LOD2 the lug gaps.
 - **Baserunner game screenshot:** `Source/BaserunnerWheel/reference/baserunner.png` (from the owner, 2026-11-22). Now used for overall feel only (the tall, wide tire and the deep-set rim). It is a game screenshot and the repo is public, so `.gitignore` keeps `Source/*/reference/` out of git. What the picture shows:
   - A wide flotation (sand) tire with a tall sidewall and a heavily rounded crown: the tread wraps over round shoulders instead of ending at a square edge.
@@ -94,7 +105,7 @@ Two styles, both from art the owner supplied: **Baserunner** and **LAV** (owner,
     - Wear bars (owner, 2026-12-25): low rubber bridges across the two long valleys, near their middle, a little under half the lug height, on both sides of every other row.
     - No valley runs round the edge (owner, 2026-12-25; this replaces the edge line in the markup). The V valleys carry on down the lugs' outer faces and run out on the sidewall. The lugs are low, so the wheel's outline stays smooth, unlike the Baserunner.
   - **Wheel cover:** a flat, full-face disc in the paint color, about two thirds of the tire's diameter in the art and 0.59 on ours, with a bevelled outer edge sitting almost flush with the sidewall. A center plate about 0.3 of the tire's diameter sits inside a thin seam ring. Two trapezoid notches, at the top and the bottom of the disc's edge, show the dark metal rim behind it, never the tire's sidewall. Each notch's inner cut is straight, about 0.21 of the cover's diameter long, with slanted ends out to 0.29 at the edge (owner, 2026-12-25: "a tad longer and straighter along that inner cut").
-  - **Sidewall lettering:** "TERRA-TRACK AT", twice, in worn white letters. The art says "HD"; the LAV gets "AT" (owner, 2026-12-25).
+  - **Sidewall lettering:** "TERRA-TRACK AT", twice, in white letters. The art says "HD"; the LAV gets "AT" (owner, 2026-12-25).
   - **Width:** about the same width for its height as an SE tire, so it fits the stock width without changing the look.
 - **Workflow:** each style gets a design doc and reference sheet in `Source/<Style>/` before any modeling, with the owner's model-style rules (gvk-wiki `wiki/systems/model-style.md`: match the art, silhouette signed off before detail). That page is written for weapons; agree with the owner which parts apply to wheels.
 
@@ -104,9 +115,9 @@ Two styles, both from art the owner supplied: **Baserunner** and **LAV** (owner,
 - **Not on the 7x7 suspensions.**
 - **One look per wheel at a time.** On a track, the track style's swap shows; the picker's choice waits.
 
-## Open decision
+## Settled
 
-**Sidewall lettering:** whether it ships. The owner asked to see it (2026-12-25: "lets see what the lettering looks like"), with HD on the Baserunner and AT on the LAV. It would be the mod's first custom wheel texture. Mirrored models must carry it unmirrored, or it reads backwards on one side of the vehicle.
+Lettering ships on both wheels, and both were signed off to model (owner, 2026-12-25: "lets start making them SE wheels").
 
 Settled by the owner on 2026-12-25: two new styles only, no offroad tire in the list, no hovering track wheel, a track always wins.
 
