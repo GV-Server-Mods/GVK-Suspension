@@ -1,0 +1,123 @@
+"""Shared mesh building of the wheel looks: loose faces with UVs and light, spun metal and studs.
+
+Lengths in tire radii unless a name says metres. The wheel's axle is Z, its outer face +Z.
+"""
+import math
+from dataclasses import dataclass, field
+
+import numpy as np
+from shapely import LineString
+
+from tire import Detail
+
+TAU = math.tau
+UV_PER_M = 0.40                         # Keen's tile scale on the stock tires (measured 0.39 to 0.42)
+# Keen's own split on its tires: smooth rubber on the lug tops, dry rubber on the groove walls, scratched on the bevels
+RUBBER, WALL, EDGE = "RubberWheels", "RubberDry", "RubberWheelsScratched"
+PAINT, STEEL, DARK, MOUNT, WHITE = "PaintedMetal_Colorable", "Metal_Dull", "PaintedMetal_VeryDark", "PaintedMetal_Darker", "PlasticWhite"
+V3 = tuple[float, float, float]
+Profile = list[tuple[float, float]]     # (radius, distance out along the axle from the tire's middle), in tire radii
+
+
+@dataclass
+class Size:
+    """Stock tire measures, metres (read from Keen's .mwm)."""
+    name: str
+    radius: float
+    half_width: float
+    middle: float           # the tire's middle along the axle
+    dummy: float            # where the suspension attaches
+    dummy_size: float
+    collision: float
+
+
+@dataclass
+class Lod:
+    detail: Detail
+    turn: int               # segments round the rim
+    rim_tolerance: float
+    bolts: str              # "full", "plain" or "none"
+    letters: str            # "outline", "solid", "flat" or "none"
+    distance: int           # metres where this LOD takes over
+    ridges: bool = False
+
+
+@dataclass
+class Mesh:
+    """Loose faces; corner normals are given, or None to be worked out from the neighbours."""
+    starts: list[int] = field(default_factory=list)          # first corner of each face
+    corners: list[V3] = field(default_factory=list)
+    normals: list[V3 | None] = field(default_factory=list)
+    uvs: list[tuple[float, float]] = field(default_factory=list)
+    materials: list[str] = field(default_factory=list)
+    limits: list[float] = field(default_factory=list)       # smoothing angle of each face's worked-out normals
+
+    def face(self, pts: list[V3], mat: str, uvs: list[tuple[float, float]], normals: list[V3 | None] | None = None,
+            limit: float = 38.0) -> None:
+        self.starts.append(len(self.corners))
+        self.corners += pts
+        self.uvs += uvs
+        self.normals += normals or [None] * len(pts)
+        self.materials.append(mat)
+        self.limits.append(limit)
+
+
+def planar_uv(pts: list[V3]) -> list[tuple[float, float]]:
+    a, b, c = (np.array(p) for p in pts[:3])
+    n = np.cross(b - a, c - a)
+    axis = int(np.argmax(np.abs(n)))
+    keep = [i for i in range(3) if i != axis]
+    return [(p[keep[0]] * UV_PER_M, p[keep[1]] * UV_PER_M) for p in pts]
+
+
+def simplify(prof: Profile, tolerance: float) -> Profile:
+    return list(LineString(prof).simplify(tolerance).coords) if tolerance else prof
+
+
+def profile_normals(prof: Profile, limit: float = 50.0) -> list[tuple[tuple[float, float], tuple[float, float]]]:
+    """(start, end) normals of each strip: the mean of both strips at a joint, or the strip's own where it turns hard."""
+    d = np.diff(np.array(prof), axis=0)
+    own = np.stack([d[:, 1], -d[:, 0]], 1) / np.maximum(np.hypot(d[:, 0], d[:, 1]), 1e-12)[:, None]
+    ends = [[o, o] for o in own]
+    for i in range(len(own) - 1):
+        if own[i] @ own[i + 1] > math.cos(math.radians(limit)):
+            mean = (own[i] + own[i + 1]) / np.linalg.norm(own[i] + own[i + 1])
+            ends[i][1] = ends[i + 1][0] = mean
+    return [((float(a[0]), float(a[1])), (float(b[0]), float(b[1]))) for a, b in ends]
+
+
+def add_lathe(m: Mesh, prof: Profile, mat: str, n: int, size: Size, shape: object = None) -> None:
+    """Spin a profile; seen from its lit side the profile runs from the rim's edge toward the axle, outer face up."""
+    angles = [TAU * i / n for i in range(n + 1)] if shape is None else shape.angles(n)
+    joints = profile_normals(prof)
+    for th0, th1 in zip(angles, angles[1:]):
+        for ((r0, y0), (r1, y1)), (n0, n1) in zip(zip(prof, prof[1:]), joints):
+            def at(r: float, y: float, th: float) -> V3:
+                rr = shape.radius(th, r) if shape else r
+                return (rr * size.radius * math.cos(th), rr * size.radius * math.sin(th), size.middle + y * size.radius)
+            quad = [at(r0, y0, th0), at(r0, y0, th1), at(r1, y1, th1), at(r1, y1, th0)]
+            lit = [(nr * math.cos(th), nr * math.sin(th), ny) for (nr, ny), th in ((n0, th0), (n0, th1), (n1, th1), (n1, th0))]
+            ids = [i for i in range(4) if math.dist(quad[i], quad[i - 1]) > 1e-5]
+            pts = [quad[i] for i in ids]
+            m.face(pts, mat, planar_uv(pts), None if shape else [lit[i] for i in ids])
+
+
+def add_stud(m: Mesh, r: float, th: float, base: float, size_: float, height: float, sides: int, bevel: float, mat: str, size: Size,
+             out: int = 1) -> None:
+    """A many-sided stud standing along the axle, out (1) or toward the suspension (-1), with a bevelled top edge."""
+    def put(pts: list[V3]) -> None:
+        pts = pts[::out]
+        m.face(pts, mat, planar_uv(pts))
+
+    c = (r * math.cos(th), r * math.sin(th))
+    def ring(rad: float, y: float) -> list[V3]:
+        return [((c[0] + rad * math.cos(th + TAU * i / sides)) * size.radius, (c[1] + rad * math.sin(th + TAU * i / sides)) * size.radius,
+                 size.middle + y * size.radius) for i in range(sides)]
+    rings = [ring(size_, base), ring(size_, base + out * (height - bevel))]
+    if bevel:
+        rings.append(ring(size_ - bevel, base + out * height))
+    for a, b in zip(rings, rings[1:]):
+        for i in range(sides):
+            j = (i + 1) % sides
+            put([a[i], a[j], b[j], b[i]])
+    put(rings[-1])

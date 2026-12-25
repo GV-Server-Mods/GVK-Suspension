@@ -1,6 +1,6 @@
 """Build the wheel look models (Docs/design/wheel-look-picker.md) as SEUT scenes in one .blend.
 
-    blender -b --python build.py -- <out.blend> [--shapely <folder>] [--only Baserunner|LAV]
+    blender -b --python build.py -- <out.blend> [--shapely <folder>] [--only Baserunner|LAV|Mecanum]
 
 Blender keeps the add-ons on (no --factory-startup): SEUT makes the scenes. The wheel's axle is Blender Z, its outer
 face +Z, as in Keen's tires. The plain model is the right-hand wheel (Keen's "Wheel Suspension 3x3 Right"); the
@@ -10,7 +10,9 @@ mirrored one turns the tread round but not the lettering. shapely: `<blender's p
 import argparse
 import math
 import sys
-from dataclasses import dataclass, field
+from collections.abc import Callable
+from dataclasses import dataclass
+from functools import partial
 from pathlib import Path
 
 import bmesh
@@ -29,72 +31,15 @@ from mathutils.geometry import delaunay_2d_cdt  # noqa: E402
 from shapely import Point, Polygon, box  # noqa: E402
 
 from lettering import text  # noqa: E402
+from mecanum import LODS, RollerLod, mecanum_mesh  # noqa: E402
+from parts import (DARK, EDGE, MOUNT, PAINT, RUBBER, STEEL, TAU, UV_PER_M, V3, WALL, WHITE, Lod, Mesh, Profile, Size, add_lathe, add_stud,  # noqa: E402
+                   planar_uv, simplify)
 from tire import Detail, Facets, Layout, Section, SectionSpec, Shoulder, baserunner_layout, join_flats, lav_layout, triangulate  # noqa: E402
 
-TAU = math.tau
-UV_PER_M = 0.40                         # Keen's tile scale on the stock tires (measured 0.39 to 0.42)
 CONTENT = Path(__file__).resolve().parents[3] / "Content"
 MATERIALS = r"C:\SE_Assets\Materials\Materials.blend"
-# Keen's own split on its tires: smooth rubber on the lug tops, dry rubber on the groove walls, scratched on the bevels
-RUBBER, WALL, EDGE = "RubberWheels", "RubberDry", "RubberWheelsScratched"
-PAINT, STEEL, DARK, MOUNT, WHITE = "PaintedMetal_Colorable", "Metal_Dull", "PaintedMetal_VeryDark", "PaintedMetal_Darker", "PlasticWhite"
 ZONE_MATERIAL = {"top": RUBBER, "side": RUBBER, "floor": RUBBER, "wall": WALL, "edge": EDGE}
-V3 = tuple[float, float, float]
-Profile = list[tuple[float, float]]     # (radius, distance out along the axle from the tire's middle), in tire radii
-
-
-@dataclass
-class Size:
-    """Stock tire measures, metres (read from Keen's .mwm)."""
-    name: str
-    radius: float
-    half_width: float
-    middle: float           # the tire's middle along the axle
-    dummy: float            # where the suspension attaches
-    dummy_size: float
-    collision: float
-
-
 SIZES = [Size("3x3", 3.85, 1.588, 0.8765, -1.711, 0.659, 3.4)]
-
-
-@dataclass
-class Lod:
-    detail: Detail
-    turn: int               # segments round the rim
-    rim_tolerance: float
-    bolts: str              # "full", "plain" or "none"
-    letters: str            # "outline", "solid", "flat" or "none"
-    distance: int           # metres where this LOD takes over
-    ridges: bool = False
-
-
-@dataclass
-class Mesh:
-    """Loose faces; corner normals are given, or None to be worked out from the neighbours."""
-    starts: list[int] = field(default_factory=list)          # first corner of each face
-    corners: list[V3] = field(default_factory=list)
-    normals: list[V3 | None] = field(default_factory=list)
-    uvs: list[tuple[float, float]] = field(default_factory=list)
-    materials: list[str] = field(default_factory=list)
-    limits: list[float] = field(default_factory=list)       # smoothing angle of each face's worked-out normals
-
-    def face(self, pts: list[V3], mat: str, uvs: list[tuple[float, float]], normals: list[V3 | None] | None = None,
-            limit: float = 38.0) -> None:
-        self.starts.append(len(self.corners))
-        self.corners += pts
-        self.uvs += uvs
-        self.normals += normals or [None] * len(pts)
-        self.materials.append(mat)
-        self.limits.append(limit)
-
-
-def planar_uv(pts: list[V3]) -> list[tuple[float, float]]:
-    a, b, c = (np.array(p) for p in pts[:3])
-    n = np.cross(b - a, c - a)
-    axis = int(np.argmax(np.abs(n)))
-    keep = [i for i in range(3) if i != axis]
-    return [(p[keep[0]] * UV_PER_M, p[keep[1]] * UV_PER_M) for p in pts]
 
 
 # ---- tire -----------------------------------------------------------------
@@ -247,60 +192,6 @@ def add_letters(m: Mesh, w: Words, size: Size, facets: Facets, mode: str) -> Non
 
 # ---- metal ----------------------------------------------------------------
 
-def simplify(prof: Profile, tolerance: float) -> Profile:
-    from shapely import LineString
-    return list(LineString(prof).simplify(tolerance).coords) if tolerance else prof
-
-
-def profile_normals(prof: Profile, limit: float = 50.0) -> list[tuple[tuple[float, float], tuple[float, float]]]:
-    """(start, end) normals of each strip: the mean of both strips at a joint, or the strip's own where it turns hard."""
-    d = np.diff(np.array(prof), axis=0)
-    own = np.stack([d[:, 1], -d[:, 0]], 1) / np.maximum(np.hypot(d[:, 0], d[:, 1]), 1e-12)[:, None]
-    ends = [[o, o] for o in own]
-    for i in range(len(own) - 1):
-        if own[i] @ own[i + 1] > math.cos(math.radians(limit)):
-            mean = (own[i] + own[i + 1]) / np.linalg.norm(own[i] + own[i + 1])
-            ends[i][1] = ends[i + 1][0] = mean
-    return [((float(a[0]), float(a[1])), (float(b[0]), float(b[1]))) for a, b in ends]
-
-
-def add_lathe(m: Mesh, prof: Profile, mat: str, n: int, size: Size, shape: object = None) -> None:
-    """Spin a profile; seen from its lit side the profile runs from the rim's edge toward the axle, outer face up."""
-    angles = [TAU * i / n for i in range(n + 1)] if shape is None else shape.angles(n)
-    joints = profile_normals(prof)
-    for th0, th1 in zip(angles, angles[1:]):
-        for ((r0, y0), (r1, y1)), (n0, n1) in zip(zip(prof, prof[1:]), joints):
-            def at(r: float, y: float, th: float) -> V3:
-                rr = shape.radius(th, r) if shape else r
-                return (rr * size.radius * math.cos(th), rr * size.radius * math.sin(th), size.middle + y * size.radius)
-            quad = [at(r0, y0, th0), at(r0, y0, th1), at(r1, y1, th1), at(r1, y1, th0)]
-            lit = [(nr * math.cos(th), nr * math.sin(th), ny) for (nr, ny), th in ((n0, th0), (n0, th1), (n1, th1), (n1, th0))]
-            ids = [i for i in range(4) if math.dist(quad[i], quad[i - 1]) > 1e-5]
-            pts = [quad[i] for i in ids]
-            m.face(pts, mat, planar_uv(pts), None if shape else [lit[i] for i in ids])
-
-
-def add_stud(m: Mesh, r: float, th: float, base: float, size_: float, height: float, sides: int, bevel: float, mat: str, size: Size,
-             out: int = 1) -> None:
-    """A many-sided stud standing along the axle, out (1) or toward the suspension (-1), with a bevelled top edge."""
-    def put(pts: list[V3]) -> None:
-        pts = pts[::out]
-        m.face(pts, mat, planar_uv(pts))
-
-    c = (r * math.cos(th), r * math.sin(th))
-    def ring(rad: float, y: float) -> list[V3]:
-        return [((c[0] + rad * math.cos(th + TAU * i / sides)) * size.radius, (c[1] + rad * math.sin(th + TAU * i / sides)) * size.radius,
-                 size.middle + y * size.radius) for i in range(sides)]
-    rings = [ring(size_, base), ring(size_, base + out * (height - bevel))]
-    if bevel:
-        rings.append(ring(size_ - bevel, base + out * height))
-    for a, b in zip(rings, rings[1:]):
-        for i in range(sides):
-            j = (i + 1) % sides
-            put([a[i], a[j], b[j], b[i]])
-    put(rings[-1])
-
-
 def baserunner_metal(m: Mesh, size: Size, lod: Lod) -> None:
     f = size.half_width / size.radius - 0.034                           # the sidewall's face at the bead
     t = lod.rim_tolerance
@@ -375,24 +266,25 @@ class Notch:
 
 
 def add_mount(m: Mesh, lip: Profile, f: float, lod: Lod, size: Size) -> None:
-    """The side toward the suspension: a drum and flange that fill the rim (owner, 2026-12-25), then the axle.
+    """The side toward the suspension: a barrel as deep as Keen's with a flanged drum standing in it, then the axle.
 
-    f is the rim face's distance from the tire's middle. Keen's suspension starts 1.4 m in from the wheel block's
-    middle, so the flange stays short of that; the axle keeps Keen's sizes to meet the arm. Profiles run axle first."""
+    f is the rim face's distance from the tire's middle. Deeper looked silly and a drum near the rim's face too shallow
+    (owner, 2026-12-25). The axle keeps Keen's sizes to meet the arm. Profiles run axle first."""
     t, k = lod.rim_tolerance, lip[0][0] / 0.462
+    face, floor = -f + 0.125, -f + 0.260
 
     def metres(r: float, y: float) -> tuple[float, float]:
         return r / 3.85, (y * size.radius / 3.85 - size.middle) / size.radius
 
     axle = [metres(*p) for p in ((0.0, -2.24), (0.27, -2.24), (0.31, -2.20), (0.31, -1.77), (0.50, -1.77), (0.55, -1.72), (0.55, -1.08), (0.60, -1.00))]
-    flange = [(0.205 * k, -f - 0.050), (0.238 * k, -f - 0.050), (0.246 * k, -f - 0.042), (0.246 * k, -f - 0.004)]
-    drum = [(0.250 * k, -f), (0.372 * k, -f), (0.386 * k, -f + 0.014), (0.386 * k, -f + 0.062)]
+    flange = [(0.205 * k, face - 0.050), (0.238 * k, face - 0.050), (0.246 * k, face - 0.042), (0.246 * k, face - 0.004)]
+    drum = [(0.250 * k, face), (0.338 * k, face), (0.352 * k, face + 0.014), (0.352 * k, floor)]
     add_lathe(m, simplify(axle + flange + drum, t), MOUNT, lod.turn, size)
-    add_lathe(m, simplify([(0.386 * k, -f + 0.062), (0.440 * k, -f + 0.062), (0.462 * k, -f + 0.048)] + lip, t), PAINT, lod.turn, size)
+    add_lathe(m, simplify([(0.352 * k, floor), (0.440 * k, floor), (0.462 * k, floor - 0.018)] + lip, t), PAINT, lod.turn, size)
     if lod.bolts != "none":
         full = lod.bolts == "full"
         for i in range(10):
-            add_stud(m, 0.309 * k, TAU * i / 10, -f, 0.024 * k, 0.026, 6, 0.004 if full else 0, STEEL, size, -1)
+            add_stud(m, 0.293 * k, TAU * i / 10, face, 0.024 * k, 0.026, 6, 0.004 if full else 0, STEEL, size, -1)
 
 
 # ---- styles ---------------------------------------------------------------
@@ -419,7 +311,8 @@ WORDS = {"Baserunner": Words("TERRA-TRACK HD", 0.102, 1.0, 0.20, 0.22, 0.665, (9
          "LAV": Words("TERRA-TRACK AT", 0.078, 0.95, 0.20, 0.20, 0.755, (143, -37), 0.004, WHITE)}
 METAL = {"Baserunner": baserunner_metal, "LAV": lav_metal}
 # Blender names are unique in a file, so each model numbers its attach point the way Keen's mirrored tire does (wheel001)
-DUMMY_NAMES = {"WheelBaserunner3x3": "wheel", "WheelBaserunner3x3mirrored": "wheel001", "WheelLAV3x3": "wheel002", "WheelLAV3x3mirrored": "wheel003"}
+DUMMY_NAMES = {"WheelBaserunner3x3": "wheel", "WheelBaserunner3x3mirrored": "wheel001", "WheelLAV3x3": "wheel002", "WheelLAV3x3mirrored": "wheel003",
+               "WheelMecanum3x3": "wheel004", "WheelMecanum3x3mirrored": "wheel005"}
 
 
 # ---- Blender --------------------------------------------------------------
@@ -493,12 +386,23 @@ def to_object(m: Mesh, name: str) -> bpy.types.Object:
     return bpy.data.objects.new(name, me)
 
 
-def build_mesh(style: Style, size: Size, sec: Section, lod: Lod, turn: int) -> Mesh:
-    m = Mesh()
+def tire_mesh(style: Style, size: Size, lod: Lod, turn: int) -> Mesh:
+    m, sec = Mesh(), Section(spec(style, size))
     add_tire(m, style, size, sec, lod, turn)
     add_letters(m, WORDS[style.name], size, skin(style, sec, lod), lod.letters)
     METAL[style.name](m, size, lod)
     return m
+
+
+@dataclass
+class Look:
+    """One entry of the wheel look list."""
+    name: str
+    lods: list[Lod] | list[RollerLod]
+    mesh: Callable[..., Mesh]           # (size, lod, turn)
+
+
+LOOKS = [Look(s.name, s.lods, partial(tire_mesh, s)) for s in (BASERUNNER, LAV)] + [Look("Mecanum", LODS, mecanum_mesh)]
 
 
 def add_collision(s: bpy.types.Scene, col: bpy.types.Collection, size: Size, name: str) -> None:
@@ -517,8 +421,8 @@ def add_collision(s: bpy.types.Scene, col: bpy.types.Collection, size: Size, nam
     ob.rigid_body.collision_shape = "SPHERE"
 
 
-def make_scene(style: Style, size: Size, turn: int) -> None:
-    name = "Wheel%s%s%s" % (style.name, size.name, "" if turn == 1 else "mirrored")
+def make_scene(look: Look, size: Size, turn: int) -> None:
+    name = "Wheel%s%s%s" % (look.name, size.name, "" if turn == 1 else "mirrored")
     s = bpy.data.scenes.new(name)
     s.seut.sceneType, s.seut.subtypeId, s.seut.gridScale = "mainScene", name, "large"
     s = bpy.data.scenes[name]
@@ -529,10 +433,9 @@ def make_scene(style: Style, size: Size, turn: int) -> None:
     s.seut.bBox_X = s.seut.bBox_Y = math.ceil(2 * size.radius / cell)
     s.seut.bBox_Z = 2 * math.ceil((size.middle + size.collision) / cell)
     add_collision(s, cols["Collision - Main"], size, name)
-    sec = Section(spec(style, size))
-    for i, lod in enumerate(style.lods):
+    for i, lod in enumerate(look.lods):
         kind = "Main" if i == 0 else "LOD%d" % i
-        m = build_mesh(style, size, sec, lod, turn)
+        m = look.mesh(size, lod, turn)
         ob = to_object(m, name if i == 0 else "%s_%s" % (name, kind))
         cols[kind].objects.link(ob)
         if i:
@@ -550,10 +453,10 @@ def make_scene(style: Style, size: Size, turn: int) -> None:
 
 
 def main() -> None:
-    for style in (BASERUNNER, LAV):
-        if OPT.only in ("", style.name):
+    for look in LOOKS:
+        if OPT.only in ("", look.name):
             for turn in (1, -1):
-                make_scene(style, SIZES[0], turn)
+                make_scene(look, SIZES[0], turn)
     bpy.ops.wm.save_as_mainfile(filepath=OPT.out)
 
 

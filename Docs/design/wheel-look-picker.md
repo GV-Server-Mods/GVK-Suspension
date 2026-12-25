@@ -6,22 +6,23 @@ covers:
   - Source/WheelLooks/scripts/*.py
   - Content/Models/WheelBaserunner*.mwm
   - Content/Models/WheelLAV*.mwm
+  - Content/Models/WheelMecanum*.mwm
 ---
 
 # Wheel look picker: design
 
-Status 2026-12-25: **large 3x3 models built, for the owner to look at; other sizes and the script not started** (hub [#922](https://github.com/GV-Server-Mods/GVK-Settings/issues/922)). Checked against Tank Tracks v1.1.6 (Workshop 3208995513, `Data/Scripts/TankTracks`) and the decompiled game code, 1.211.019. None of it has been tested in game. [HARD] = read in source, [SOFT] = inferred.
+Status 2026-12-25: **large 3x3 models of all three wheels built, for the owner to look at; other sizes and the script not started** (hub [#922](https://github.com/GV-Server-Mods/GVK-Settings/issues/922)). Checked against Tank Tracks v1.1.6 (Workshop 3208995513, `Data/Scripts/TankTracks`) and the decompiled game code, 1.211.019. None of it has been tested in game. [HARD] = read in source, [SOFT] = inferred.
 
 ## Goal
 
-- A "Wheel look" list in the suspension's terminal lets a player choose how the wheel on it looks: the stock tire, the Baserunner wheel or the LAV wheel.
+- A "Wheel look" list in the suspension's terminal lets a player choose how the wheel on it looks: the stock tire, the Baserunner wheel, the LAV wheel or the Mecanum wheel.
 - Looks only. The wheel keeps its own collision and definition, so no choice changes speed, ride height, grip or strength. This meets the rule that no version of a wheel size may have an advantage over another.
 - It works with Digi's Tank Tracks: while a wheel is part of a track, the track style decides its look; when the track is removed, the player's choice comes back.
 - No new mod: the script goes into GVK_Suspension.
 
 ## What the player sees
 
-- **Terminal:** a "Wheel look" dropdown on every 1x1 to 5x5 suspension, Keen's included, on both grid sizes: "Stock" first, then "Baserunner" and "LAV". The game doesn't tell a mod which block a list is drawn for (`IMyTerminalControlCombobox.ComboBoxContent`) [HARD], so every style must exist in every size. The tooltip says that a track overrides the choice.
+- **Terminal:** a "Wheel look" dropdown on every 1x1 to 5x5 suspension, Keen's included, on both grid sizes: "Stock" first, then "Baserunner", "LAV" and "Mecanum". The game doesn't tell a mod which block a list is drawn for (`IMyTerminalControlCombobox.ComboBoxContent`) [HARD], so every style must exist in every size. The tooltip says that a track overrides the choice.
 - **Stock** is the wheel the suspension block builds. The offroad tire (Wasteland DLC) is never a choice on another block (owner, 2026-12-25: "I dont want to allow players that dont own the wasteland DLC to be able to pick those wheels on vanilla-style suspension blocks").
 - **On a track:** the track's wheels show whatever is picked. A choice made while the track is on is saved, and shows when the track comes off (owner, 2026-12-25: "if you add a suspension track then that needs to override anything set in this selector").
 - **Saved on the suspension:** the choice belongs to the suspension, not the wheel, so it stays when a wheel is swapped or destroyed.
@@ -58,19 +59,19 @@ A destroyed track (rather than a removed one) leaves Tank Tracks' wheels showing
 
 ### New wheel styles
 
-Two styles, both from art the owner supplied: **Baserunner** and **LAV** (owner, 2026-11-22). No other styles are planned (owner, 2026-12-25: "stick to the two that I gave art for"). Both treads have a direction, so both need mirrored models.
+Three styles, all from art the owner supplied: **Baserunner** and **LAV** (owner, 2026-11-22), and **Mecanum**, a roller wheel (owner, 2026-12-25: "I have one more wheel"). No others are planned. All three have a direction, so all need mirrored models.
 
-- **Concept render** of the two beside the owner's art (not game models): `C:\Users\blayl\source\reference\GVK_Suspension\wheel-looks\wheel-concepts-round13.png` (lettering masks drawn by `letters.py`), drawn by `render_concepts.py` beside it, whose `carve()` functions hold both tread layouts. The owner's tread markups (2026-12-25) are in the same folder as `owner-markup-*.png`, and they win over the other references where they differ. It uses the stock large 3x3 proportions, tread width 0.41 of the diameter. The other sizes differ (1x1 0.84, 2x2 0.41, 5x5 0.52), so a style is refitted per size, not only scaled.
-- **Models:** `Source/WheelLooks/scripts/build.py` builds both styles as SEUT scenes (tire, lettering, rim, mount, LODs, mirrored copies), and se-dev-blender's `export_scenes.py` exports them. Built so far: large 3x3, `WheelBaserunner3x3` and `WheelLAV3x3`, each with a `mirrored` copy (Keen's plain model is the right-hand wheel, and so is ours). The script is the source; the .blend files are rebuilt from it.
+- **Concept render** of the first two beside the owner's art (not game models): `C:\Users\blayl\source\reference\GVK_Suspension\wheel-looks\wheel-concepts-round13.png` (lettering masks drawn by `letters.py`), drawn by `render_concepts.py` beside it, whose `carve()` functions hold both tread layouts. The owner's tread markups (2026-12-25) are in the same folder as `owner-markup-*.png`, and they win over the other references where they differ. It uses the stock large 3x3 proportions, tread width 0.41 of the diameter. The other sizes differ (1x1 0.84, 2x2 0.41, 5x5 0.52), so a style is refitted per size, not only scaled.
+- **Models:** `Source/WheelLooks/scripts/build.py` builds every style as SEUT scenes (LODs and mirrored copies included; `tire.py` draws the treads, `lettering.py` the letters, `mecanum.py` the roller wheel, `parts.py` holds the shared mesh helpers), and se-dev-blender's `export_scenes.py` exports them. Built so far: large 3x3, `WheelBaserunner3x3`, `WheelLAV3x3` and `WheelMecanum3x3`, each with a `mirrored` copy (Keen's plain model is the right-hand wheel, and so is ours). The script is the source; the .blend files are rebuilt from it.
 
-  ![Keen's 3x3, the Baserunner and the LAV in the same light, from outside and from the suspension side](wheel-look-picker/wheels-3x3.jpg)
+  ![Keen's 3x3, the Baserunner, the LAV and the Mecanum in the same light, from outside and from the suspension side](wheel-look-picker/wheels-3x3.jpg)
 
   - **Keen's style, measured on its 3x3 tire:** rubber textures at 0.40 tiles per metre, `RubberWheels` on the lugs and sidewall, `RubberDry` on the groove walls, and `RubberWheelsScratched` on a 45-degree bevel along every lug edge. Keen's bevel is mostly 39 to 53 mm wide and ours about 40.
   - **Only vanilla materials, none of them DLC.** The lettering is raised rubber (white plastic on the LAV), so the mod ships no wheel texture. The rim takes the block's paint; the bolts, mount and lettering don't.
-  - **Triangles:** Baserunner 29,000 / 11,600 / 4,800 / 1,100, LAV 24,100 / 10,900 / 4,200 / 800, switching at 10, 45 and 110 m. Keen's 3x3 has 13,200 up close, and its offroad 3x3 has 27,000 in the rubber alone.
-  - **Suspension side** (owner, 2026-12-25: "make the wheel mount fill in that space and mount further out"): a bolted drum and flange fill the rim close to its face instead of a deep open barrel. The axle keeps Keen's length and attach point, so the wheel sits where the stock one does.
-- **Tall sidewalls on both** (owner, 2026-12-25: "I want more MEAT on those tires too", "larger ratio sidewall"). The Baserunner's rim is 0.51 of the tire's diameter, against 0.55 in the art. The LAV's cover is 0.59, against about two thirds in the art; 0.53 was "a little too much sidewall" (owner, 2026-12-25). The tire stays at the stock radius and width.
-- **Stretched tires** (owner, 2026-12-25: "more tire stretch meaning I should be able to see the sidewall better edge on"). The tread is narrower than the rim, and the sidewall slopes out, close to straight, from the shoulder to its widest point just outside the rim. The tread's flat width is about 75% of the tire's width on the Baserunner and 80% on the LAV; the widest point is the stock width.
+  - **Triangles:** Baserunner 29,000 / 11,600 / 4,800 / 1,100, LAV 24,100 / 10,800 / 4,300 / 800, Mecanum 28,900 / 8,700 / 2,200 / 1,100, switching at 10, 45 and 110 m. Keen's 3x3 has 13,200 up close, and its offroad 3x3 has 27,000 in the rubber alone.
+  - **Suspension side:** a barrel 0.26 of the radius deep, about as deep as Keen's, with a bolted drum standing in it to half that depth. An open barrel twice as deep "looks silly", and a drum near the rim's face was "too shallow" (owner, 2026-12-25). The axle keeps Keen's length and attach point, so the wheel sits where the stock one does.
+- **Tall sidewalls on both tires** (owner, 2026-12-25: "I want more MEAT on those tires too", "larger ratio sidewall"). The Baserunner's rim is 0.51 of the tire's diameter, against 0.55 in the art. The LAV's cover is 0.59, against about two thirds in the art; 0.53 was "a little too much sidewall" (owner, 2026-12-25). The tire stays at the stock radius and width.
+- **Stretched tires on both** (owner, 2026-12-25: "more tire stretch meaning I should be able to see the sidewall better edge on"). The tread is narrower than the rim, and the sidewall slopes out, close to straight, from the shoulder to its widest point just outside the rim. The tread's flat width is about 75% of the tire's width on the Baserunner and 80% on the LAV; the widest point is the stock width.
 - **Lugs stand on the tire, they are not cut into it** (owner, 2026-12-25: "the lugs should be added on top of the tire"). The tire is a plain body, and the valleys are that body, in the same rubber as the sidewall. The lugs' outer faces follow the sidewall's slope and run flush into it, with no groove round the tire between them. Lug height is 0.031 of the radius on the Baserunner (0.038 until the owner asked for "just a little bit shallower", 2026-12-25), close to even from the crown over the shoulder, and 0.032 on the LAV. At 0.055, and deeper at the shoulder, the Baserunner's grooves looked cut in (owner, 2026-12-25).
 - **Inspired, not copied:** each style is modeled from scratch from reference art, with no geometry or textures taken from the game.
 - **Per style, large grid:** one model per wheel size (1x1, 2x2, 3x3, 5x5), each with LOD1 to LOD3. Each size must match the stock tire it replaces (see the size rule above).
@@ -107,6 +108,12 @@ Two styles, both from art the owner supplied: **Baserunner** and **LAV** (owner,
   - **Wheel cover:** a flat, full-face disc in the paint color, about two thirds of the tire's diameter in the art and 0.59 on ours, with a bevelled outer edge sitting almost flush with the sidewall. A center plate about 0.3 of the tire's diameter sits inside a thin seam ring. Two trapezoid notches, at the top and the bottom of the disc's edge, show the dark metal rim behind it, never the tire's sidewall. Each notch's inner cut is straight, about 0.21 of the cover's diameter long, with slanted ends out to 0.29 at the edge (owner, 2026-12-25: "a tad longer and straighter along that inner cut").
   - **Sidewall lettering:** "TERRA-TRACK AT", twice, in white letters. The art says "HD"; the LAV gets "AT" (owner, 2026-12-25).
   - **Width:** about the same width for its height as an SE tire, so it fits the stock width without changing the look.
+- **Mecanum reference:** two crops of a Deserts of Kharak concept picture (owner, 2026-12-25), kept outside git beside the .blend files as `mecanum-concept-art-*.png`. `mecanum_art_fit.py` there fits a wheel to points read off each crop. Both crops gave the same answer: six rollers, 46 degrees off the axle, roller diameter about a quarter of the wheel's.
+  - **Rollers:** smooth, plain rubber barrels with one soft seam per half, a blunt nose and a recessed end face. Each is held at its middle by a black cradle with a pin on each side, on a short arm from the hub, and both ends are free (owner: "free floating on the ends and attached to the hub at the center"). They don't turn (owner: "they just need to look convincing").
+  - **Seven rollers, not six** (owner, 2026-12-25: "ok with adding an extra roller or two to make it look better as a wheel"). Six leave gaps in the outline, and eight turn stubby and touch.
+  - **Fitted to the stock width:** the art's wheel is about 45% wider for its height, so ours has shorter rollers, set 52 degrees off the axle. The outline is round to within 2% and stays inside the stock tire's size.
+  - **Hub:** a seven-sided block in the block's paint, with a round cap on the outside: a flat face, two stepped rings, small dark slots and two hex bolts.
+  - **End faces** are `BlackMattePlastic`. `BlackMetal` glares in the sun, and SEUT flags `FabricBlack` as DLC.
 - **Workflow:** each style gets a design doc and reference sheet in `Source/<Style>/` before any modeling, with the owner's model-style rules (gvk-wiki `wiki/systems/model-style.md`: match the art, silhouette signed off before detail). That page is written for weapons; agree with the owner which parts apply to wheels.
 
 ## Limits
@@ -119,7 +126,7 @@ Two styles, both from art the owner supplied: **Baserunner** and **LAV** (owner,
 
 Lettering ships on both wheels, and both were signed off to model (owner, 2026-12-25: "lets start making them SE wheels").
 
-Settled by the owner on 2026-12-25: two new styles only, no offroad tire in the list, no hovering track wheel, a track always wins.
+Settled by the owner on 2026-12-25: three new styles (Baserunner, LAV and Mecanum), no offroad tire in the list, no hovering track wheel, a track always wins.
 
 ## Build and test
 
