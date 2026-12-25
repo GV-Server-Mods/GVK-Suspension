@@ -44,7 +44,7 @@ SIZES = {s.name: s for s in (
     Size("1x1", 1.286, 1.088, 0.091, -1.901, [(0.0, -2.24), (0.12, -2.24), (0.14, -2.215), (0.14, -2.07), (0.235, -2.07), (0.255, -2.05), (0.255, -1.25)], 1.45),
     Size("2x2", 2.567, 1.059, 0.584, -1.129, [(0.0, -1.49), (0.18, -1.49), (0.207, -1.465), (0.207, -1.18), (0.333, -1.18), (0.367, -1.147), (0.367, -0.72), (0.40, -0.667)]),
     Size("3x3", 3.85, 1.588, 0.8765, -1.711, [(0.0, -2.24), (0.27, -2.24), (0.31, -2.20), (0.31, -1.77), (0.50, -1.77), (0.55, -1.72), (0.55, -1.08), (0.60, -1.00)]),
-    Size("5x5", 6.335, 3.334, 0.768, -4.071, [(0.0, -5.05), (0.52, -5.05), (0.58, -4.97), (0.58, -4.30), (0.87, -4.30), (0.92, -4.23), (0.92, -3.20), (1.0, -3.05)]))}
+    Size("5x5", 6.335, 3.334, 0.768, -4.071, [(0.0, -5.05), (0.52, -5.05), (0.58, -4.97), (0.58, -4.30), (0.87, -4.30), (0.92, -4.23), (0.92, -3.20), (1.0, -3.05)], fine=0.75, curve=0.95, crease=8.0))}
 DUMMY_SIZE = 0.659          # Keen's attach point, the same on every wheel
 COLLISION = 0.88312           # the stock collision's radius, share of the tire's
 
@@ -76,10 +76,10 @@ def spec(style: Style, size: Size) -> SectionSpec:
     return replace(s, half_width=size.half_width / size.radius, lug_height=s.lug_height * style.pitches / style.count(size))
 
 
-def skin(style: Style, sec: Section, lod: Lod) -> Facets:
+def skin(style: Style, size: Size, sec: Section, lod: Lod) -> Facets:
     """The outer half as this LOD draws it, raised rings included."""
     rings = [(float(np.interp(-r, -sec.curves[:, 0], sec.u)), 0.006) for r in style.ridges] if lod.ridges else []
-    return Facets(sec, lod.detail.tolerance, rings)
+    return Facets(sec, lod.detail.tolerance * size.curve, rings)
 
 
 def add_tire(m: Mesh, style: Style, size: Size, sec: Section, lod: Lod, turn: int) -> None:
@@ -88,12 +88,13 @@ def add_tire(m: Mesh, style: Style, size: Size, sec: Section, lod: Lod, turn: in
     The rubber textures show a line where they repeat, so no repeat runs down the middle or across a free-standing lug."""
     count = style.count(size)
     pitch, grow = TAU / count, style.pitches / count
+    detail = replace(lod.detail, chamfer=lod.detail.chamfer * size.fine, tolerance=lod.detail.tolerance * size.curve)
     uv_turn = round(TAU * size.radius * UV_PER_M) / TAU                 # whole tiles round the tire, so the UVs close
     tread = 1 + 1.2 * (size.spread / style.wider - 1)                   # its width against the 3x3's: the shoulders take the same share
     for side in (1, -1):                                                # 1 = outer face
-        facets = skin(style, sec, lod) if side == 1 else Facets(sec, lod.detail.tolerance, [])
-        layout: Layout = style.layout(pitch / grow, sec.u_lug_end / grow, lod.detail, sec.spec.lug_height / grow, tread / grow).enlarged(grow)
-        patch = triangulate(layout, facets, lod.detail)
+        facets = skin(style, size, sec, lod) if side == 1 else Facets(sec, detail.tolerance, [])
+        layout: Layout = style.layout(pitch / grow, sec.u_lug_end / grow, detail, sec.spec.lug_height / grow, tread / grow).enlarged(grow)
+        patch = triangulate(layout, facets, detail)
         spot: list[tuple[float, float, float]] = []
         for (u, a), lug in zip(patch.points, patch.lug):
             c = facets.at(u)
@@ -133,7 +134,7 @@ def add_tire(m: Mesh, style: Style, size: Size, sec: Section, lod: Lod, turn: in
                     normals = [tuple(n / np.linalg.norm(n) * (-1 if side * turn > 0 else 1))] * len(pts)
                 if side * turn > 0:
                     pts, uvs, normals = pts[::-1], uvs[::-1], normals[::-1]
-                m.face(pts, ZONE_MATERIAL[zone], uvs, normals, BEVEL if zone in ("edge", "foot", "corner") else 30.0)
+                m.face(pts, ZONE_MATERIAL[zone], uvs, normals, BEVEL if zone in ("edge", "foot", "corner") else size.crease)
 
 
 # ---- sidewall signs -------------------------------------------------------
@@ -444,7 +445,7 @@ def tire_mesh(style: Style, size: Size, lod: Lod, turn: int) -> Mesh:
     size = style.fit(size)
     m, sec = Mesh(), Section(spec(style, size))
     add_tire(m, style, size, sec, lod, turn)
-    add_signs(m, SIGNS[style.name], size, skin(style, sec, lod), lod)
+    add_signs(m, SIGNS[style.name], size, skin(style, size, sec, lod), lod)
     METAL[style.name](m, size, lod)
     return m
 

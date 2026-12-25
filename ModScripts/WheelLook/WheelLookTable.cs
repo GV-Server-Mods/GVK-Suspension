@@ -17,10 +17,18 @@ namespace GVK.WheelLook
         // Wheel subtype -> size part of the model name. Keen's plain wheel is the right-hand one, and so is ours
         private static readonly Dictionary<string, string> SIZES = new Dictionary<string, string>
         {
+            { "RealWheel2x2", "2x2" },
+            { "RealWheel2x2Mirrored", "2x2mirrored" },
+            { "OffroadRealWheel2x2", "2x2" },
+            { "OffroadRealWheel2x2Mirrored", "2x2mirrored" },
             { "RealWheel", "3x3" },
             { "RealWheelmirrored", "3x3mirrored" },
             { "OffroadRealWheel", "3x3" },
-            { "OffroadRealWheelmirrored", "3x3mirrored" }
+            { "OffroadRealWheelmirrored", "3x3mirrored" },
+            { "RealWheel5x5", "5x5" },
+            { "RealWheel5x5mirrored", "5x5mirrored" },
+            { "OffroadRealWheel5x5", "5x5" },
+            { "OffroadRealWheel5x5mirrored", "5x5mirrored" }
         };
 
         private readonly Dictionary<string, string[]> _models = new Dictionary<string, string[]>();

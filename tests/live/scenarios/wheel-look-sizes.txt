@@ -1,0 +1,48 @@
+# The "Wheel look" list on the large 2x2 and 5x5 suspensions (hub #922): every look shows on both sides, plain and offroad, with the stock collision
+clear
+build r2x2 LargeBlockArmorBlock@0,0,0 LargeBlockArmorBlock@0,0,1 LargeBlockArmorBlock@0,0,2 LargeBlockArmorBlock@0,0,3 LargeBlockArmorBlock@0,0,4 LargeBlockArmorBlock@0,0,5 LargeBlockArmorBlock@0,0,6 LargeBlockArmorBlock@0,0,7 LargeBlockBatteryBlock@0,1,0 Suspension2x2@1,0,0:Right,Up Suspension2x2Mirrored@-1,0,0:Left,Up OffroadSuspension2x2@1,0,7:Right,Up OffroadSuspension2x2Mirrored@-1,0,7:Left,Up at=space ship noplate
+build r5x5 LargeBlockArmorBlock@0,0,0 LargeBlockArmorBlock@0,0,1 LargeBlockArmorBlock@0,0,2 LargeBlockArmorBlock@0,0,3 LargeBlockArmorBlock@0,0,4 LargeBlockArmorBlock@0,0,5 LargeBlockArmorBlock@0,0,6 LargeBlockArmorBlock@0,0,7 LargeBlockBatteryBlock@0,1,0 Suspension5x5@1,0,0:Right,Up Suspension5x5mirrored@-1,0,0:Left,Up OffroadSuspension5x5@1,0,7:Right,Up OffroadSuspension5x5mirrored@-1,0,7:Left,Up at=r2x2+0,80,0 ship noplate
+until r2x2/Suspension attached=true within=20
+until r5x5/Suspension attached=true within=20
+expect r2x2/Suspension GVK_WheelLook=0 looklist=true controls~GVK_WheelLook
+expect r5x5/Suspension GVK_WheelLook=0 looklist=true controls~GVK_WheelLook
+set r2x2/Suspension GVK_WheelLook=1
+set r5x5/Suspension GVK_WheelLook=1
+expect */=RealWheel2x2 model~WheelBaserunner2x2.mwm collisionmodel~WheelSuspension2x2
+expect */=RealWheel2x2Mirrored model~WheelBaserunner2x2mirrored.mwm collisionmodel~WheelSuspension2x2
+expect */=OffroadRealWheel2x2 model~WheelBaserunner2x2.mwm collisionmodel~WheelSuspension2x2
+expect */=OffroadRealWheel2x2Mirrored model~WheelBaserunner2x2mirrored.mwm collisionmodel~WheelSuspension2x2
+expect */=RealWheel5x5 model~WheelBaserunner5x5.mwm collisionmodel~WheelSuspension5x5
+expect */=RealWheel5x5mirrored model~WheelBaserunner5x5mirrored.mwm collisionmodel~WheelSuspension5x5
+expect */=OffroadRealWheel5x5 model~WheelBaserunner5x5.mwm collisionmodel~WheelSuspension5x5
+expect */=OffroadRealWheel5x5mirrored model~WheelBaserunner5x5mirrored.mwm collisionmodel~WheelSuspension5x5
+set r2x2/Suspension GVK_WheelLook=2
+set r5x5/Suspension GVK_WheelLook=2
+expect */=RealWheel2x2 model~WheelLAV2x2.mwm collisionmodel~WheelSuspension2x2
+expect */=RealWheel2x2Mirrored model~WheelLAV2x2mirrored.mwm collisionmodel~WheelSuspension2x2
+expect */=OffroadRealWheel2x2 model~WheelLAV2x2.mwm collisionmodel~WheelSuspension2x2
+expect */=OffroadRealWheel2x2Mirrored model~WheelLAV2x2mirrored.mwm collisionmodel~WheelSuspension2x2
+expect */=RealWheel5x5 model~WheelLAV5x5.mwm collisionmodel~WheelSuspension5x5
+expect */=RealWheel5x5mirrored model~WheelLAV5x5mirrored.mwm collisionmodel~WheelSuspension5x5
+expect */=OffroadRealWheel5x5 model~WheelLAV5x5.mwm collisionmodel~WheelSuspension5x5
+expect */=OffroadRealWheel5x5mirrored model~WheelLAV5x5mirrored.mwm collisionmodel~WheelSuspension5x5
+set r2x2/Suspension GVK_WheelLook=3
+set r5x5/Suspension GVK_WheelLook=3
+expect */=RealWheel2x2 model~WheelMecanum2x2.mwm collisionmodel~WheelSuspension2x2
+expect */=RealWheel2x2Mirrored model~WheelMecanum2x2mirrored.mwm collisionmodel~WheelSuspension2x2
+expect */=OffroadRealWheel2x2 model~WheelMecanum2x2.mwm collisionmodel~WheelSuspension2x2
+expect */=OffroadRealWheel2x2Mirrored model~WheelMecanum2x2mirrored.mwm collisionmodel~WheelSuspension2x2
+expect */=RealWheel5x5 model~WheelMecanum5x5.mwm collisionmodel~WheelSuspension5x5
+expect */=RealWheel5x5mirrored model~WheelMecanum5x5mirrored.mwm collisionmodel~WheelSuspension5x5
+expect */=OffroadRealWheel5x5 model~WheelMecanum5x5.mwm collisionmodel~WheelSuspension5x5
+expect */=OffroadRealWheel5x5mirrored model~WheelMecanum5x5mirrored.mwm collisionmodel~WheelSuspension5x5
+save
+reload
+until r5x5/Suspension attached=true within=20
+until */=RealWheel2x2Mirrored model~WheelMecanum2x2mirrored.mwm within=5
+until */=RealWheel5x5 model~WheelMecanum5x5.mwm within=5
+# Stock gives the wheels back
+set r2x2/Suspension GVK_WheelLook=0
+set r5x5/Suspension GVK_WheelLook=0
+expect */=RealWheel2x2 model~WheelSuspension2x2.mwm
+expect */=RealWheel5x5 model~WheelSuspension5x5.mwm

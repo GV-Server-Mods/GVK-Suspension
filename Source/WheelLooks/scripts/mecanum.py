@@ -161,12 +161,13 @@ def add_seam(m: Mesh, frame: Frame, size: Size, sides: int, form: Form) -> None:
     """A V-groove decal round the rubber, one flat piece on each of its facets."""
     seam, ((v0, v1), shape) = SEAM * form.half_length, GROOVE
     lift = LIFT / size.radius / math.cos(math.pi / sides)
+    taper = (form.reach(seam - SEAM_HALF) - form.reach(seam + SEAM_HALF)) / (2 * SEAM_HALF)
     tiles = round(TAU * form.reach(seam) * shape / (2 * SEAM_HALF))
     for s in range(sides):
         a0, a1 = TAU * s / sides, TAU * (s + 1) / sides
         corners = [(seam - SEAM_HALF, a0, v0), (seam - SEAM_HALF, a1, v0), (seam + SEAM_HALF, a1, v1), (seam + SEAM_HALF, a0, v1)]
         m.face([to_metres(frame.point(t, form.reach(t) + lift, a), size) for t, a, _ in corners], RUBBER_GROOVE, [(a / TAU * tiles, v) for _, a, v in corners],
-               [tuple(float(c) for c in frame.around(a)) for _, a, _ in corners])
+               [tuple(float(c) for c in (frame.around(a) + taper * frame.axis) / math.hypot(1, taper)) for _, a, _ in corners])
 
 
 def add_disc(m: Mesh, frame: Frame, along: float, radius: float, mat: str, sides: int, size: Size) -> None:

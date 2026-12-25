@@ -35,6 +35,9 @@ class Size:
     dummy: float            # where the suspension attaches
     axle: Profile           # Keen's axle, which meets the suspension's arm: (radius, place along the axle), metres
     grow: float = 1.0       # how much bigger the tread pattern is for its height than on the 3x3
+    fine: float = 1.0       # its bevels' width for its height, against the 3x3's
+    curve: float = 1.0      # how far its straight strips may stray from the tire's curve, against the 3x3's
+    crease: float = 30.0    # degrees between two groove walls that still share their light; big walls show more
 
     @property
     def spread(self) -> float:
