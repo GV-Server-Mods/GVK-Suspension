@@ -294,7 +294,7 @@ BASERUNNER = Style(
     SectionSpec(0.478, 0.58, Shoulder(0.045, 0.030, 0.102), Shoulder(0.034, 0.028, 0.105), 0.031, 0.848, 0.034, 0),
     baserunner_layout,
     [Lod(Detail(0.0026, 2, 2, "all", True, 0.0074, 0.24), 64, 0.0, "full", "outline", 0, True),
-     Lod(Detail(0.0080, 1, 1, "all", True, 0.0), 32, 0.003, "plain", "solid", 10),
+     Lod(Detail(0.0080, 1, 1, "all", True, 0.0), 32, 0.003, "plain", "none", 10),
      Lod(Detail(0.020, 1, 1, "main", False, 0.0), 20, 0.010, "none", "none", 45),
      Lod(Detail(0.030, 1, 1, "none", False, 0.0), 12, 0.025, "none", "none", 110)],
     (0.775, 0.555), True)
@@ -303,7 +303,7 @@ LAV = Style(
     SectionSpec(0.592, 0.67, Shoulder(0.055, 0.022, 0.080), Shoulder(0.044, 0.020, 0.089), 0.032, 0.880, 0.026, 0),
     lav_layout,
     [Lod(Detail(0.0030, 2, 4, "all", True, 0.0070, 0.22), 64, 0.0, "full", "solid", 0, True),
-     Lod(Detail(0.0080, 1, 2, "all", False, 0.0), 32, 0.003, "plain", "solid", 10),
+     Lod(Detail(0.0080, 1, 2, "all", False, 0.0), 32, 0.003, "plain", "flat", 10),
      Lod(Detail(0.020, 1, 2, "main", False, 0.0), 20, 0.010, "none", "flat", 45),
      Lod(Detail(0.030, 1, 1, "none", False, 0.0), 12, 0.025, "none", "none", 110)],
     (0.62,), False)
