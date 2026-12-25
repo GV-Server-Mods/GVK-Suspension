@@ -38,7 +38,7 @@ from tire import Detail, Facets, Layout, Section, SectionSpec, Shoulder, baserun
 
 CONTENT = Path(__file__).resolve().parents[3] / "Content"
 MATERIALS = r"C:\SE_Assets\Materials\Materials.blend"
-ZONE_MATERIAL = {"top": RUBBER, "side": RUBBER, "floor": RUBBER, "wall": WALL, "edge": EDGE, "foot": WALL}
+ZONE_MATERIAL = {"top": RUBBER, "side": RUBBER, "floor": RUBBER, "wall": WALL, "edge": EDGE, "foot": WALL, "bar": RUBBER}
 SIZES = [Size("3x3", 3.85, 1.588, 0.8765, -1.711, 0.659, 3.4)]
 
 
@@ -73,29 +73,39 @@ def skin(style: Style, sec: Section, lod: Lod) -> Facets:
 
 
 def add_tire(m: Mesh, style: Style, size: Size, sec: Section, lod: Lod, turn: int) -> None:
-    """turn: 1 for the right-hand wheel, -1 mirrored."""
+    """turn: 1 for the right-hand wheel, -1 mirrored.
+
+    The rubber textures show a line where they repeat, so no repeat runs down the middle or across a free-standing lug."""
     pitch = TAU / style.pitches
     uv_turn = round(TAU * size.radius * UV_PER_M) / TAU                 # whole tiles round the tire, so the UVs close
     for side in (1, -1):                                                # 1 = outer face
         facets = skin(style, sec, lod) if side == 1 else Facets(sec, lod.detail.tolerance, [])
         odd = 1 if side == 1 or not style.alternate_sides else 0
-        layout: Layout = style.layout(pitch, sec.u_lug_end, odd, lod.detail)
+        layout: Layout = style.layout(pitch, sec.u_lug_end, odd, lod.detail, sec.spec.lug_height)
         patch = triangulate(layout, facets, lod.detail)
         spot: list[tuple[float, float, float]] = []
         for (u, a), lug in zip(patch.points, patch.lug):
             c = facets.at(u)
             r, y = c[2] + lug * (c[0] - c[2]), c[3] + lug * (c[1] - c[3])
             spot.append((r * size.radius, y * size.radius, a))
-        level = {"top": 0, "side": 0, "floor": 1}
+        level = {"top": 0, "side": 0, "floor": 1, "bar": 1}
+        scale = size.radius * UV_PER_M
         for k in range(style.pitches // 2):
-            for t, zone in zip(patch.faces, patch.zones):
+            for t, zone, cell, lug in zip(patch.faces, patch.zones, patch.cells, patch.lug_centers):
                 pts, uvs, normals = [], [], []
                 for i in t:
                     r, y, a = spot[i]
                     u = patch.points[i][0]
                     th = turn * (a + 2 * k * pitch)
                     pts.append((r * math.cos(th), r * math.sin(th), size.middle + side * y))
-                    uvs.append(((a + 2 * k * pitch) * uv_turn, side * u * size.radius * UV_PER_M))
+                    if cell:                                            # the texture runs along the lug's edge
+                        along, inward = cell.uv(np.array(patch.points[i]))
+                        uvs.append((along * scale + 0.05 + 5 * cell.start[0] % 0.3, inward * scale + 0.05))
+                    elif lug:
+                        row = round(lug[1] / pitch + 2 * k) % style.pitches
+                        uvs.append(((a - lug[1]) * scale + 0.4 + 0.2 * (0.618 * row % 1), side * (u - lug[0]) * scale + 0.4 + 0.2 * (0.382 * row % 1)))
+                    else:
+                        uvs.append(((a + 2 * k * pitch) * uv_turn, 0.5 + side * u * scale))
                     if zone in level:
                         nr, ny = facets.normal(u, level[zone])
                         normals.append((nr * math.cos(th), nr * math.sin(th), side * ny))
@@ -106,8 +116,6 @@ def add_tire(m: Mesh, style: Style, size: Size, sec: Section, lod: Lod, turn: in
                         normals.append(None)
                 if side * turn > 0:
                     pts, uvs, normals = pts[::-1], uvs[::-1], normals[::-1]
-                if zone == "wall":
-                    uvs = planar_uv(pts)
                 m.face(pts, ZONE_MATERIAL[zone], uvs, normals, BEVEL if zone in ("edge", "foot") else 6.0)
 
 
@@ -184,7 +192,7 @@ def add_letters(m: Mesh, w: Words, size: Size, facets: Facets, mode: str) -> Non
         for p, q in zip(ring, ring[1:]):
             a, b = put(*p, deg, high)[0], put(*q, deg, high)[0]
             c, d = put(*q, deg, low)[0], put(*p, deg, low)[0]
-            m.face([a, b, c, d], w.material, planar_uv([a, b, c, d]), None, 2.0)
+            m.face([a, b, c, d], RUBBER, planar_uv([a, b, c, d]), None, 2.0)
 
     sink = -0.004
     for deg in w.angles:

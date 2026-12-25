@@ -5,14 +5,15 @@ two pitches long, because the rock ejectors and wear bars sit in every other gro
 Docs/design/wheel-look-picker.md. Needs shapely.
 """
 import math
-from collections.abc import Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import numpy as np
 from mathutils import Vector
 from mathutils.geometry import delaunay_2d_cdt
 from shapely import LineString, Point, Polygon, box, prepare
+from shapely.affinity import translate
 from shapely.geometry.base import BaseGeometry
+from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
 
 Array = np.ndarray
@@ -174,49 +175,121 @@ class Facets:
 
 
 @dataclass
+class Ring:
+    """One height line of a groove or bar: how far in from the loop it runs (per edge, or the same for all) and how high."""
+    inset: float | list[float]
+    height: float
+    zone: str = ""          # of the band from the ring before to this one
+
+
+@dataclass
+class Cell:
+    """One flat facet of the tread between two rings, with its own frame so textures run along it."""
+    corners: Array
+    zone: str
+    start: Array
+    along: Array
+    inward: Array
+    base: float             # height at the start line
+    slope: float            # height gained per length inward
+    stretch: float          # facet length per length inward
+
+    def height(self, p: Array) -> float:
+        return self.base + self.slope * float((p - self.start) @ self.inward)
+
+    def uv(self, p: Array) -> tuple[float, float]:
+        return float((p - self.start) @ self.along), float((p - self.start) @ self.inward) * self.stretch
+
+
+def left(d: Array) -> Array:
+    return np.array([-d[1], d[0]])
+
+
+def loft(loop: Array, rings: list[Ring], depth: float) -> tuple[list[Cell], Array]:
+    """Flat facets between rings drawn inside a loop (its inside on the left), and the last ring. Corners stay corners:
+    each ring's corner is where its two moved edges cross, so neighbours always share one straight crease."""
+    n = len(loop)
+    along = np.array([(loop[(i + 1) % n] - loop[i]) / np.linalg.norm(loop[(i + 1) % n] - loop[i]) for i in range(n)])
+    inward = np.array([left(d) for d in along])
+
+    def corners(ring: Ring) -> Array:
+        inset = np.broadcast_to(np.array(ring.inset, float), (n,))
+        out = []
+        for i in range(n):
+            lines, moved = np.array([inward[i - 1], inward[i]]), np.array([inset[i - 1], inset[i]])
+            straight = abs(np.linalg.det(lines)) < 1e-6
+            out.append(loop[i] + (inward[i] * inset[i] if straight else np.linalg.solve(lines, moved)))
+        return np.array(out)
+
+    cells, drawn = [], [corners(r) for r in rings]
+    for (low, high), (r0, r1) in zip(zip(drawn, drawn[1:]), zip(rings, rings[1:])):
+        for i in range(n):
+            j = (i + 1) % n
+            if (low[j] - low[i]) @ along[i] < -1e-6 or (high[j] - high[i]) @ along[i] < -1e-6:
+                raise ValueError("a %s facet turns over at %s: the bands are wider than the lug or groove" % (r1.zone, loop[i].round(4)))
+            wide = float((high[i] - low[i]) @ inward[i])
+            if wide < 1e-7:                                             # the open end past the tread
+                continue
+            rise = r1.height - r0.height
+            cells.append(Cell(np.array([low[i], low[j], high[j], high[i]]), r1.zone, low[i], along[i], inward[i],
+                              r0.height, rise / wide, math.hypot(wide, rise * depth) / wide))
+    return cells, drawn[-1]
+
+
+@dataclass
 class Layout:
-    """Tread of one tile side: outlines to follow, height (0 groove floor, 1 lug top) and the zones."""
+    """Tread of one tile side as flat facets. Height: 0 groove floor, 1 lug top, which is everywhere outside the facets."""
     pitch: float
-    mouth: BaseGeometry                             # grooves at the lug tops
-    height: Callable[[float, float], float]         # inside the grooves only
-    outlines: list[BaseGeometry] = field(default_factory=list)
-    flats: BaseGeometry = field(default_factory=Polygon)        # groove floors and the tops of bars in them
-    chamfer: float = 0.0    # width of the 45-degree bevel on the lug edges
-    drop: float = 0.0       # its share of the lug height
-    floor: BaseGeometry = field(default_factory=Polygon)        # whole groove floors, bars or not
-    foot: float = 0.0       # width of the bevel where the lugs meet the groove floor
-    rise: float = 0.0       # its share of the lug height
-    bars: Callable[[float, float], float] = lambda u, a: 0.0    # height of bars across the grooves, wall to wall
-    bar_tops: BaseGeometry = field(default_factory=Polygon)
+    grooves: list[Cell] = field(default_factory=list)
+    floors: list[tuple[BaseGeometry, float]] = field(default_factory=list)
+    bars: list[Cell] = field(default_factory=list)
+    lugs: list[BaseGeometry] = field(default_factory=list)      # lugs with grooves all round, each textured on its own
 
     def __post_init__(self) -> None:
-        self.edge = self.mouth.buffer(self.chamfer, join_style="mitre", mitre_limit=2) if self.chamfer else self.mouth
-        self.outlines = self.outlines + [self.mouth] + ([self.edge] if self.chamfer else [])
-        self.bed = self.floor.buffer(-self.foot, join_style="mitre", mitre_limit=2) if self.foot else self.floor
-        self.outlines = self.outlines + ([self.bed] if self.foot else [])
-        for shape in (self.mouth, self.edge, self.flats, self.floor, self.bed, self.bar_tops):
+        self.cells = self.grooves + self.bars                   # the last one found wins, so bars hide the groove under them
+        for shape in [s for s, _ in self.floors] + self.lugs:
             prepare(shape)
+        if self.cells:
+            quads = np.array([c.corners for c in self.cells])
+            side = np.roll(quads, -1, 1) - quads
+            size = np.linalg.norm(side, axis=2, keepdims=True)
+            self._quads, self._in = quads, np.stack([-side[..., 1], side[..., 0]], 2) / np.maximum(size, 1e-9)
+
+    def cell(self, p: Array, slack: float) -> Cell | None:
+        if not self.cells:
+            return None
+        inside = ((p - self._quads) * self._in).sum(2).min(1) > -slack
+        return self.cells[int(np.nonzero(inside)[0][-1])] if inside.any() else None
+
+    def floor(self, p: Array, slack: float) -> float | None:
+        return next((h for shape, h in self.floors if shape.distance(Point(p)) <= slack), None)
 
     def lug(self, u: float, a: float) -> float:
-        p = Point(u, a)
-        drop = self.drop if self.chamfer else 0.0
-        off = self.mouth.distance(p)
-        if off > 1e-7:
-            return 1 - drop * (1 - min(off / self.chamfer, 1)) if self.chamfer else 1.0
-        level = min(1.0, max(0.0, self.height(u, a)))
-        if self.foot:
-            level += self.rise * (1 - level) * min(1.0, self.bed.distance(p) / self.foot)
-        return (1 - drop) * max(level, self.bars(u, a))
+        p, slack = np.array([u, a]), 3e-5
+        cell = self.cell(p, slack)
+        if cell:
+            return min(1.0, max(0.0, cell.height(p)))
+        floor = self.floor(p, slack)
+        return 1.0 if floor is None else floor
 
-    def zone(self, u: float, a: float) -> str:
-        p = Point(u, a)
-        if self.foot and self.floor.contains(p) and not self.bed.contains(p) and not self.bar_tops.contains(p):
-            return "foot"
-        if self.flats.contains(p):
-            return "floor"
-        if self.mouth.contains(p):
-            return "wall"
-        return "edge" if self.edge.contains(p) else "top"
+    def zone(self, u: float, a: float) -> tuple[str, Cell | None]:
+        p = np.array([u, a])
+        cell = self.cell(p, 0.0)
+        if cell:
+            return cell.zone, cell
+        return ("top" if self.floor(p, 0.0) is None else "floor"), None
+
+    def lug_center(self, p: Point) -> tuple[float, float] | None:
+        box_ = next((s.bounds for s in self.lugs if s.contains(p)), None)
+        return ((box_[0] + box_[2]) / 2, (box_[1] + box_[3]) / 2) if box_ else None
+
+    def lines(self) -> BaseGeometry:
+        """Every crease that shows."""
+        under = unary_union([Polygon(c.corners).boundary for c in self.grooves])
+        if not self.bars:
+            return under
+        cover = unary_union([Polygon(c.corners) for c in self.bars])
+        return unary_union([under - cover] + [Polygon(c.corners).boundary for c in self.bars])
 
 
 @dataclass
@@ -233,91 +306,79 @@ class Detail:
     rise: float = 0.0       # its height, share of the lug height
 
 
-def repeat(shapes: list[BaseGeometry], pitch: float, count: range) -> BaseGeometry:
-    from shapely.affinity import translate
-    return unary_union([translate(s, 0, k * pitch) for s in shapes for k in count])
+def shifted(cells: list[Cell], da: float) -> list[Cell]:
+    d = np.array([0.0, da])
+    return [replace(c, corners=c.corners + d, start=c.start + d) for c in cells]
 
 
-def baserunner_layout(pitch: float, u_end: float, odd: int, d: Detail) -> Layout:
+def repeat(cells: list[Cell], floor: Array, height: float, offsets: list[float]) -> tuple[list[Cell], list[tuple[BaseGeometry, float]]]:
+    return [c for o in offsets for c in shifted(cells, o)], [(Polygon(floor + [0.0, o]), height) for o in offsets]
+
+
+def line_offsets(points: list[Array]) -> tuple[Array, Array]:
+    """Direction and left normal of the line through two points."""
+    d = (points[1] - points[0]) / np.linalg.norm(points[1] - points[0])
+    return d, left(d)
+
+
+def baserunner_layout(pitch: float, u_end: float, odd: int, d: Detail, depth: float) -> Layout:
     """Owner's markup (2026-12-25): square outer grooves with a tear-duct point, and a V of slots per pitch."""
-    half, w, run = 0.25 * pitch, 0.0055, 0.038
     if d.grooves == "none":
-        return Layout(pitch, Polygon(), lambda u, a: 1.0)
-    duct = 0.22 * pitch
-    top, tip = (0.172, half), (0.142, -half - duct)                     # the point stops short of the middle slots
-    length = math.hypot(tip[0] - top[0], tip[1] - top[1])
-    nu, na = (top[1] - tip[1]) / length, (tip[0] - top[0]) / length
-    foot_u = top[0] + (run - (-half - top[1]) * na) / nu
-    low_len = math.hypot(foot_u - tip[0], duct)
+        return Layout(pitch)
+    half, wall, run, far = 0.25 * pitch, 0.011, 0.038, u_end + 0.10
+    low_a, high_a = -half - wall / 2, half + wall / 2
+    top, tip = np.array([0.172, high_a]), np.array([0.142, low_a - 0.20 * pitch])      # the point stops short of the middle slots
+    _, ramp_in = line_offsets([top, tip])
+    bed_low = low_a + wall + d.foot                                                    # the floor's edges
+    bed_u = float(top[0] + (run - ramp_in[1] * (bed_low - top[1])) / ramp_in[0])
+    corner = np.array([bed_u, bed_low])
+    # the point's lower side: the plane from the tip down to the floor's corner, so the floor keeps its square end
+    knee = np.array([corner[0] + 0.012, low_a])
+    loop = np.array([top, tip, knee, [far, low_a], [far, high_a]])
+    _, low_in = line_offsets([tip, knee])
+    low_run = float((corner - tip) @ low_in)
 
-    def ramp(u: float, a: float) -> float:
-        return ((u - top[0]) * nu + (a - top[1]) * na) / run
+    def ring(share: float, side: float, height: float, zone: str = "") -> Ring:
+        return Ring([share * run, share * low_run, side, 0.0, side], height, zone)
 
-    def low(u: float, a: float) -> float:
-        return max(a + half, ((a - tip[1]) * (foot_u - tip[0]) - (u - tip[0]) * duct) / low_len)
+    rings = [ring(0, 0, 1 - d.drop)]
+    if d.chamfer:
+        rings = [Ring([-1.5 * d.chamfer, -1.2 * d.chamfer, -d.chamfer, 0.0, -d.chamfer], 1.0), replace(rings[0], zone="edge")]
+    if d.foot:
+        rise = d.rise * (1 - d.drop)
+        rings.append(ring(1 - d.rise, wall, rise, "wall"))
+    rings.append(ring(1, wall + d.foot, 0.0, "foot" if d.foot else "wall"))
+    offsets = [k * pitch for k in range(-2, 4)]
+    cells, floors = repeat(*loft(loop, rings, depth), 0.0, offsets)
 
-    def clip(x: float) -> float:
-        return min(1.0, max(0.0, x))
-
-    big = 2.0
-
-    def beyond(point: tuple[float, float], normal: tuple[float, float]) -> Polygon:
-        """Everything on the normal's side of the line through the point."""
-        t = (-normal[1], normal[0])
-        p0 = (point[0] - big * t[0], point[1] - big * t[1])
-        p1 = (point[0] + big * t[0], point[1] + big * t[1])
-        return Polygon([p0, p1, (p1[0] + big * normal[0], p1[1] + big * normal[1]),
-                        (p0[0] + big * normal[0], p0[1] + big * normal[1])])
-
-    low_n = (-duct / low_len, (foot_u - tip[0]) / low_len)
-
-    def groove(away: float, wall: float) -> BaseGeometry:
-        lower = unary_union([beyond((0, -half + wall), (0, 1)),
-                             beyond((tip[0] + wall * low_n[0], tip[1] + wall * low_n[1]), low_n)])
-        return (beyond((top[0] + away * nu, top[1] + away * na), (nu, na)) & lower
-                & beyond((0, half - wall), (0, -1)) & box(0, -big, u_end, big))
-
-    mouth, core, floor = groove(0, -w), groove(0, w), groove(run, w)
-    bar_u, bar_half, slope = (0.226, 0.334), 0.0135, 0.0035
-    bar_top = box(bar_u[0] + slope, -bar_half + slope, bar_u[1] - slope, bar_half - slope)
-    bar_foot = box(bar_u[0] - slope, -bar_half - slope, bar_u[1] + slope, bar_half + slope)
-    slot_line = LineString([(0.034, -0.29 * pitch), (0.072, 0.29 * pitch)])
-    slot_mouth, slot_floor, slot_half = 0.0180, 0.0070, 0.5
-    slots = d.grooves == "all"
-    round_ = 2 if d.chamfer else 1
-
-    def height(u: float, a: float) -> float:
-        local = (a + pitch / 2) % pitch - pitch / 2
-        if slots and u < 0.10:
-            away = slot_line.distance(Point(u, local))
-            return 1 - slot_half * clip((slot_mouth - away) / (slot_mouth - slot_floor))
-        local = min((local, local + pitch, local - pitch), key=lambda q: abs(q) if low(u, q) > -w - 1e-6 and q < half + w + 1e-6 else 9)
-        depth = clip(ramp(u, local)) * clip((half - local) / (2 * w) + 0.5) * clip(low(u, local) / (2 * w) + 0.5)
-        is_bar = d.bars and round((a - local) / pitch) % 2 == odd
-        inside = min(u - bar_u[0], bar_u[1] - u, bar_half - abs(local))
-        return 1 - depth * (1 - 0.5 * clip(inside / (2 * slope) + 0.5) * is_bar)
-
-    grooves = range(-2, 4)
-    outlines = [repeat([core], pitch, grooves), repeat([floor], pitch, grooves)]
-    flats = floors = outlines[1]
-    mouths = repeat([mouth], pitch, grooves)
-    if slots:
-        mouths = mouths | repeat([slot_line.buffer(slot_mouth, quad_segs=round_)], pitch, grooves)
-        slot_floors = repeat([slot_line.buffer(slot_floor, quad_segs=round_)], pitch, grooves)
-        outlines.append(slot_floors)
-        flats = floors = flats | slot_floors
+    if d.grooves == "all":
+        line = LineString([(0.034, -0.29 * pitch), (0.072, 0.29 * pitch)])
+        capsule = np.array(line.buffer(0.0165, quad_segs=2 if d.chamfer else 1).normalize().exterior.coords)[:-1][::-1]
+        rings = [Ring(0, 0.80), Ring(0.0065, 0.48, "wall"), Ring(0.0100, 0.38, "foot")] if d.foot else [Ring(0, 0.80 if d.chamfer else 1.0), Ring(0.0100, 0.38, "wall")]
+        if d.chamfer:
+            rings = [Ring(-0.0060, 1.0), replace(rings[0], zone="edge")] + rings[1:]
+        more = repeat(*loft(capsule, rings, depth), 0.38, offsets)
+        cells, floors = cells + more[0], floors + more[1]
+    bars: list[Cell] = []
     if d.bars:
-        rows = range(odd - 2, 5, 2)
-        feet, tops = repeat([bar_foot], pitch, rows), repeat([bar_top], pitch, rows)
-        outlines += [feet, tops]
-        flats = (flats - feet) | tops
-    return Layout(pitch, mouths, height, outlines, flats, d.chamfer, d.drop, floors, d.foot, d.rise)
+        u0, u1, wide = 0.2225, 0.3375, 0.0170
+        rect = np.array([[u0, -wide], [u1, -wide], [u1, wide], [u0, wide]])
+        rings = [Ring(0, 0.0), Ring(0.0055, 0.42, "wall"), Ring(0.0080, 0.50, "edge")] if d.foot else [Ring(0, 0.0), Ring(0.0060, 0.50, "wall")]
+        sides, lid = loft(rect, rings, depth)
+        sides.append(flat_cell(lid, 0.50))
+        bars = [c for k in range(odd - 2, 5, 2) for c in shifted(sides, k * pitch)]
+    return Layout(pitch, cells, floors, bars)
 
 
-def lav_layout(pitch: float, u_end: float, odd: int, d: Detail) -> Layout:
+def flat_cell(corners: Array, height: float) -> Cell:
+    d, n = line_offsets([corners[0], corners[1]])
+    return Cell(corners, "bar", corners[0], d, n, height, 0.0, 1.0)
+
+
+def lav_layout(pitch: float, u_end: float, odd: int, d: Detail, depth: float) -> Layout:
     """Owner's markup (2026-12-25): x is a fraction of the tread's half width, y runs in pitches up the V's arms."""
     if d.grooves == "none":
-        return Layout(pitch, Polygon(), lambda u, a: 1.0)
+        return Layout(pitch)
     edge, s = 0.385, 1.364
 
     def at(x: float, y: float) -> tuple[float, float]:
@@ -328,51 +389,86 @@ def lav_layout(pitch: float, u_end: float, odd: int, d: Detail) -> Layout:
         lines += [[at(0, 0), at(0, 0.15)],                                          # link down from the point
                   [at(0, 0.15), at(0.284, 1 - s * 0.284)],                          # diamond roof
                   [at(0, 0.61), at(0.123, 1 - s * 0.123)],                          # small diamond above the next point
-                  [at(0.119, 0.5 - s * 0.119), at(1, 0.5 - s), at(0.86, -s * 0.86)]]    # second valley, then back round a small shoulder lug
+                  [at(0.119, 0.5 - s * 0.119), at(1, 0.5 - s), at(0.86, -s * 0.86)],    # second valley, then back round a small shoulder lug
+                  [at(1, 0.5 - s), at(1.6, 0.5 - s)]]                               # and on down the side
     floor_half, mouth_half = (0.0105, 0.0235) if d.grooves == "all" else (0.012, 0.030)
     wall = mouth_half - floor_half
+    one = []
+    for path in lines:
+        for ln in (LineString(path), LineString([(-u, a) for u, a in path])):
+            one.append(ln.buffer(mouth_half, cap_style="flat", join_style="mitre", mitre_limit=4))
+        if path[0][0] == 0 and path[1][0] != 0:                                                         # square the joint on the center line
+            one.append(LineString([(-path[1][0], path[1][1])] + path).buffer(mouth_half, cap_style="flat", join_style="mitre", mitre_limit=4))
+    net = tidy(unary_union([translate(g, 0, k * pitch) for g in one for k in range(-4, 7)]))
 
-    def valleys(width: float) -> BaseGeometry:
-        one = []
-        for path in lines:
-            both = [LineString(path), LineString([(-u, a) for u, a in path])]
-            one += [ln.buffer(width, cap_style="flat", join_style="mitre", mitre_limit=3) for ln in both]
-            if path[0][0] == 0 and path[1][0] != 0:                                                     # square the joint on the center line
-                mirror = [(-path[1][0], path[1][1])] + path
-                one.append(LineString(mirror).buffer(width, cap_style="flat", join_style="mitre", mitre_limit=3))
-        return repeat(one, pitch, range(-3, 6)) & box(0, -4 * pitch, u_end, 6 * pitch)
-
-    floor, mouth = valleys(floor_half), valleys(mouth_half)
-    prepare(floor)
-    du, da = edge, s * pitch
-    length = math.hypot(du, da)
-    along = (du / length, da / length)
-    centers = [at(0.44, -s * 0.44), at(0.46, 0.5 - s * 0.46)]
-    bar_level, bar_top, bar_foot = 0.46, 0.018, 0.024
-
-    def bar_height(u: float, a: float) -> float:
-        best = 0.0
-        for cu, ca in centers:
-            off = (a - ca + pitch) % (2 * pitch) - pitch
-            run, cross = (u - cu) * along[0] + off * along[1], (u - cu) * along[1] - off * along[0]
-            if abs(cross) < 0.030:
-                best = max(best, bar_level * min(1.0, max(0.0, (bar_foot - abs(run)) / (bar_foot - bar_top))))
-        return best
-
-    def height(u: float, a: float) -> float:
-        return min(1.0, floor.distance(Point(u, a)) / wall)
-
-    outlines, flats, tops = [floor], floor, Polygon()
+    rings = [Ring(0, 1 - d.drop)]
+    if d.chamfer:
+        rings = [Ring(-d.chamfer, 1.0), replace(rings[0], zone="edge")]
+    if d.foot:
+        rings.append(Ring(wall, d.rise * (1 - d.drop), "wall"))
+    rings.append(Ring(wall + d.foot, 0.0, "foot" if d.foot else "wall"))
+    cells: list[Cell] = []
+    beds = []
+    for part in map(orient, getattr(net, "geoms", [net])):                # the groove on the left of every loop
+        loops = [true_corners(np.array(r.coords)[:-1]) for r in (part.exterior, *part.interiors)]
+        near = [lp for lp in loops if lp[:, 1].max() > -1.5 * pitch and lp[:, 1].min() < 2.5 * pitch]
+        inner = []
+        for loop in near:
+            more, last = loft(loop, rings, depth)
+            cells += more
+            inner.append(last)
+        if inner:
+            beds.append(Polygon(inner[0], inner[1:]))
+    floors = [(unary_union(beds), 0.0)]
+    bars: list[Cell] = []
     if d.bars:
-        def block(reach: float) -> BaseGeometry:
-            shapes = [LineString([(cu - reach * along[0], ca - reach * along[1]), (cu + reach * along[0], ca + reach * along[1])])
-                      .buffer(0.030, cap_style="flat") for cu, ca in centers]
-            return repeat(shapes, 2 * pitch, range(-2, 4))
-        feet = block(bar_foot) & floor
-        tops = block(bar_top) & floor.buffer((bar_level - d.rise) / (1 - d.rise) * wall, join_style="mitre", mitre_limit=2)
-        outlines += [feet, tops]
-        flats = (floor - block(bar_foot)) | tops
-    return Layout(pitch, mouth, height, outlines, flats, d.chamfer, d.drop, floor, d.foot, d.rise, bar_height if d.bars else lambda u, a: 0.0, tops)
+        bars = wear_bars([at(0.44, -s * 0.44), at(0.46, 0.5 - s * 0.46)], (edge, s * pitch), pitch, d, wall, floor_half, depth)
+    lugs = [Polygon(r) for part in getattr(net, "geoms", [net]) for r in part.interiors]
+    return Layout(pitch, cells, floors, bars, [g for g in lugs if g.bounds[2] < u_end])
+
+
+def wear_bars(centers: list[tuple[float, float]], arm: tuple[float, float], pitch: float, d: Detail, wall: float, floor_half: float, depth: float) -> list[Cell]:
+    """Low bridges from wall to wall across the long valleys. Each level is as wide as the valley is at that height."""
+    along = np.array(arm) / math.hypot(*arm)
+    across = left(along)
+    lip = d.rise * (1 - d.drop)
+
+    def reach(h: float) -> float:
+        return floor_half - d.foot * (1 - h / lip) if h < lip else floor_half + wall * (h - lip) / (1 - d.drop - lip)
+
+    levels = [(0.0, 0.0240), (lip, 0.0215), (0.38, 0.0185), (0.46, 0.0158)]             # height, half length along the valley
+    cells = []
+    for c in centers:
+        here = []
+        for way in (1, -1):
+            t, n = way * along, way * across
+            for (h0, r0), (h1, r1) in zip(levels, levels[1:]):
+                quad = np.array([c + r0 * t - reach(h0) * n, c + r0 * t + reach(h0) * n, c + r1 * t + reach(h1) * n, c + r1 * t - reach(h1) * n])
+                wide = r0 - r1
+                here.append(Cell(quad, "edge" if h1 == 0.46 else "wall", quad[0], n, -t, h0, (h1 - h0) / wide, math.hypot(wide, (h1 - h0) * depth) / wide))
+        r, w = levels[-1][1], reach(0.46)
+        here.append(flat_cell(np.array([c - r * along - w * across, c + r * along - w * across, c + r * along + w * across, c - r * along + w * across]), 0.46))
+        cells += [q for k in range(-2, 4) for q in shifted(here, 2 * k * pitch)]
+    return cells
+
+
+def true_corners(loop: Array) -> Array:
+    """The loop without points that sit on a straight edge (simplify keeps the one it starts at)."""
+    while True:
+        before, after = np.roll(loop, 1, 0), np.roll(loop, -1, 0)
+        d = after - before
+        off = np.abs(d[:, 0] * (loop - before)[:, 1] - d[:, 1] * (loop - before)[:, 0]) / np.maximum(np.linalg.norm(d, axis=1), 1e-9)
+        if off.min() > 0.0006:
+            return loop
+        loop = np.delete(loop, int(off.argmin()), 0)
+
+
+def tidy(net: BaseGeometry) -> BaseGeometry:
+    """Groove loops without the slivers and near-double points that joining the valleys leaves."""
+    gap = 0.004
+    net = net.buffer(gap, join_style="mitre", mitre_limit=5).buffer(-gap, join_style="mitre", mitre_limit=5)
+    net = net.buffer(-gap, join_style="mitre", mitre_limit=5).buffer(gap, join_style="mitre", mitre_limit=5)
+    return net.simplify(0.0006)
 
 
 @dataclass
@@ -382,6 +478,8 @@ class Patch:
     lug: list[float]
     faces: list[tuple[int, ...]]
     zones: list[str]
+    cells: list[Cell | None]        # the facet each face lies on, for its texture
+    lug_centers: list[tuple[float, float] | None]       # the free-standing lug whose top each face is part of
 
 
 def join_flats(pts: list[tuple[float, float]], faces: list[tuple[int, ...]], groups: list[tuple[str, int, int]]) -> tuple[list[tuple[int, ...]], list[str]]:
@@ -437,8 +535,8 @@ def triangulate(layout: Layout, facets: Facets, d: Detail) -> Patch:
         verts.extend(Vector(q) for q in path)
         edges.extend((start + i, start + i + 1) for i in range(len(path) - 1))
 
-    for shape in layout.outlines:
-        cut = shape.boundary & tile
+    if layout.cells:
+        cut = layout.lines() & box(0, lo, facets.u_lug_end, hi)
         for part in getattr(cut, "geoms", [cut]):
             if part.geom_type == "LineString" and part.length > 1e-6:
                 line(list(part.coords))
@@ -457,7 +555,7 @@ def triangulate(layout: Layout, facets: Facets, d: Detail) -> Patch:
                    - (pts[f[2]][0] - pts[f[0]][0]) * (pts[f[1]][1] - pts[f[0]][1]))
         if area > 1e-9 and tile.contains(Point(cu, ca)):
             keep.append(tuple(f))
-            zones.append("side" if cu > facets.u_lug_end else layout.zone(cu, ca))
+            zones.append("side" if cu > facets.u_lug_end else layout.zone(cu, ca)[0])
     groups = []
     for f, zone in zip(keep, zones):
         cu, ca = (sum(pts[i][k] for i in f) / 3 for k in (0, 1))
@@ -465,4 +563,8 @@ def triangulate(layout: Layout, facets: Facets, d: Detail) -> Patch:
         whole = zone in ("wall", "edge", "foot")                                # these bend, so they stay triangles
         groups.append((zone, len(groups) if whole else int(np.searchsorted(facets.u, cu)), int((ca - lo) / p * splits)))
     joined, names = join_flats(pts, keep, groups)
-    return Patch(pts, [layout.lug(*q) for q in pts], joined, names)
+    spots = [Polygon([pts[i] for i in f]).representative_point() for f in joined]
+    facet = ("wall", "edge", "foot", "bar")
+    return Patch(pts, [layout.lug(*q) for q in pts], joined, names,
+                 [layout.cell(np.array([q.x, q.y]), 1e-6) if name in facet else None for q, name in zip(spots, names)],
+                 [layout.lug_center(q) if name == "top" else None for q, name in zip(spots, names)])
