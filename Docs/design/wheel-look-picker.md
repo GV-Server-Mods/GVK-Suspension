@@ -45,7 +45,7 @@ Both mods listen to the same wheel event, and each would put its own model back 
 
 1. **The track wins.** The script asks the Tank Tracks API whether the wheel belongs to a track (`GetTrackIdFromBlockId`, which covers both the suspension and the wheel [HARD, `Roller.cs:543-547`, `Track.cs:460-473`]). If it does, the script never shows a pick. On the API's track-removed callback (`RegisterTrackRemoved`), which Tank Tracks sends after it has let go of the wheels [HARD, `TrackHandler.cs:203-212`], it applies the player's choice again.
 2. **Only replace the stock model.** Tank Tracks swaps each wheel in the track's constructor, before it lists the wheel as part of a track [HARD, `Track.cs:316-320` runs before `SaveToBlock` at `TrackHandler.cs:112`], so rule 1 alone misses that first swap. The script acts only when the wheel shows its default model (`CalculateCurrentModel`) or a look this script put there. Any other model means another mod changed it, so the script leaves it alone. When a track is removed, Tank Tracks puts the default model back [HARD, `Roller.cs:107-118`], and rule 2 lets the script apply the choice again.
-3. **A loop guard per wheel.** The script skips the event its own swap fires, keyed by the wheel's entity ID. Tank Tracks v1.1.6 guards its own swaps the same way (`Roller.cs:63`).
+3. **A loop guard per wheel.** The script skips the event its own swap fires. Tank Tracks v1.1.6 guards its own swaps the same way (`Roller.cs:63`).
 4. **Built wheels only** (see "Under construction" above), so the script never fights the game over build-stage models.
 5. **Stock under a track that keeps the tires.** On the track-created callback the script puts the stock tire back if a look still shows, so a pick never shows on a track.
 
