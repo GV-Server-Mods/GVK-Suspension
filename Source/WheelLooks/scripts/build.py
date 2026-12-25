@@ -11,7 +11,7 @@ import argparse
 import math
 import sys
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import partial
 from pathlib import Path
 
@@ -32,13 +32,13 @@ from shapely import Point, Polygon, box  # noqa: E402
 
 from lettering import text  # noqa: E402
 from mecanum import LODS, RollerLod, mecanum_mesh  # noqa: E402
-from parts import (DARK, EDGE, MOUNT, PAINT, RUBBER, STEEL, TAU, UV_PER_M, V3, WALL, WHITE, Lod, Mesh, Profile, Size, add_lathe, add_stud,  # noqa: E402
+from parts import (BEVEL, DARK, EDGE, MOUNT, PAINT, RUBBER, STEEL, TAU, UV_PER_M, V3, WALL, WHITE, Lod, Mesh, Profile, Size, add_lathe, add_stud,  # noqa: E402
                    planar_uv, simplify)
 from tire import Detail, Facets, Layout, Section, SectionSpec, Shoulder, baserunner_layout, join_flats, lav_layout, triangulate  # noqa: E402
 
 CONTENT = Path(__file__).resolve().parents[3] / "Content"
 MATERIALS = r"C:\SE_Assets\Materials\Materials.blend"
-ZONE_MATERIAL = {"top": RUBBER, "side": RUBBER, "floor": RUBBER, "wall": WALL, "edge": EDGE}
+ZONE_MATERIAL = {"top": RUBBER, "side": RUBBER, "floor": RUBBER, "wall": WALL, "edge": EDGE, "foot": WALL}
 SIZES = [Size("3x3", 3.85, 1.588, 0.8765, -1.711, 0.659, 3.4)]
 
 
@@ -53,6 +53,12 @@ class Style:
     lods: list[Lod]
     ridges: tuple[float, ...]
     alternate_sides: bool
+    wider: float            # tire width, share of the stock tire's
+
+    def fit(self, size: Size) -> Size:
+        """All the extra width goes outward: the side toward the suspension stays where Keen's is."""
+        extra = size.half_width * (self.wider - 1)
+        return replace(size, half_width=size.half_width + extra, middle=size.middle + extra)
 
 
 def spec(style: Style, size: Size) -> SectionSpec:
@@ -102,7 +108,7 @@ def add_tire(m: Mesh, style: Style, size: Size, sec: Section, lod: Lod, turn: in
                     pts, uvs, normals = pts[::-1], uvs[::-1], normals[::-1]
                 if zone == "wall":
                     uvs = planar_uv(pts)
-                m.face(pts, ZONE_MATERIAL[zone], uvs, normals, 60.0 if zone == "edge" else 6.0)
+                m.face(pts, ZONE_MATERIAL[zone], uvs, normals, BEVEL if zone in ("edge", "foot") else 6.0)
 
 
 # ---- lettering ------------------------------------------------------------
@@ -164,12 +170,21 @@ def add_letters(m: Mesh, w: Words, size: Size, facets: Facets, mode: str) -> Non
         p = np.array([q for q, _ in at])
         return float(np.cross(p - p[0], np.roll(p, -1, 0) - p[0]).sum(0) @ np.array(at[0][1])) > 0
 
+    def bent(ring: list[tuple[float, float]]) -> list[tuple[float, float]]:
+        """The outline with a point at every strip line it crosses, so the walls bend where the letter's face does."""
+        out = [ring[0]]
+        for p, q in zip(ring, ring[1:]):
+            cuts = sorted((y - p[1]) / (q[1] - p[1]) for y in rows if min(p[1], q[1]) + 1e-5 < y < max(p[1], q[1]) - 1e-5)
+            out += [(p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])) for t in cuts] + [q]
+        return out
+
     def walls(ring: list[tuple[float, float]], deg: float, low: float, high: float) -> None:
-        """Side faces under one closed outline, facing right of the walking direction (shapely outlines run clockwise)."""
+        """Side faces under one closed outline, facing left of the walking direction: outlines run clockwise and x turns over."""
+        ring = bent(ring)
         for p, q in zip(ring, ring[1:]):
             a, b = put(*p, deg, high)[0], put(*q, deg, high)[0]
             c, d = put(*q, deg, low)[0], put(*p, deg, low)[0]
-            m.face([a, d, c, b], w.material, planar_uv([a, d, c, b]), None, 2.0)
+            m.face([a, b, c, d], w.material, planar_uv([a, b, c, d]), None, 2.0)
 
     sink = -0.004
     for deg in w.angles:
@@ -293,20 +308,20 @@ BASERUNNER = Style(
     "Baserunner", 32,
     SectionSpec(0.478, 0.58, Shoulder(0.045, 0.030, 0.102), Shoulder(0.034, 0.028, 0.105), 0.031, 0.848, 0.034, 0),
     baserunner_layout,
-    [Lod(Detail(0.0026, 2, 2, "all", True, 0.0074, 0.24), 64, 0.0, "full", "outline", 0, True),
-     Lod(Detail(0.0080, 1, 1, "all", True, 0.0), 32, 0.003, "plain", "none", 10),
+    [Lod(Detail(0.0026, 2, 2, "all", True, 0.0080, 0.26, 0.0070, 0.22), 64, 0.0, "full", "outline", 0, True),
+     Lod(Detail(0.0080, 1, 1, "all", True, 0.0080, 0.26), 32, 0.003, "plain", "none", 10),
      Lod(Detail(0.020, 1, 1, "main", False, 0.0), 20, 0.010, "none", "none", 45),
      Lod(Detail(0.030, 1, 1, "none", False, 0.0), 12, 0.025, "none", "none", 110)],
-    (0.775, 0.555), True)
+    (0.775, 0.555), True, 1.12)
 LAV = Style(
-    "LAV", 22,
-    SectionSpec(0.592, 0.67, Shoulder(0.055, 0.022, 0.080), Shoulder(0.044, 0.020, 0.089), 0.032, 0.880, 0.026, 0),
+    "LAV", 20,
+    SectionSpec(0.592, 0.67, Shoulder(0.055, 0.022, 0.080), Shoulder(0.044, 0.020, 0.089), 0.025, 0.880, 0.026, 0),
     lav_layout,
-    [Lod(Detail(0.0030, 2, 4, "all", True, 0.0070, 0.22), 64, 0.0, "full", "solid", 0, True),
-     Lod(Detail(0.0080, 1, 2, "all", False, 0.0), 32, 0.003, "plain", "flat", 10),
+    [Lod(Detail(0.0030, 2, 4, "all", True, 0.0070, 0.28, 0.0050, 0.20), 64, 0.0, "full", "solid", 0, True),
+     Lod(Detail(0.0080, 1, 2, "all", False, 0.0070, 0.28), 32, 0.003, "plain", "flat", 10),
      Lod(Detail(0.020, 1, 2, "main", False, 0.0), 20, 0.010, "none", "flat", 45),
      Lod(Detail(0.030, 1, 1, "none", False, 0.0), 12, 0.025, "none", "none", 110)],
-    (0.62,), False)
+    (0.62,), False, 1.12)
 WORDS = {"Baserunner": Words("TERRA-TRACK HD", 0.102, 1.0, 0.20, 0.22, 0.665, (90, -90), 0.010, RUBBER),
          "LAV": Words("TERRA-TRACK AT", 0.078, 0.95, 0.20, 0.20, 0.755, (143, -37), 0.004, WHITE)}
 METAL = {"Baserunner": baserunner_metal, "LAV": lav_metal}
@@ -322,7 +337,8 @@ def smooth_normals(m: Mesh) -> np.ndarray:
     p, ends = np.array(m.corners), m.starts[1:] + [len(m.corners)]
     face = np.array([np.cross(p[s:e] - p[s], np.roll(p[s:e], -1, 0) - p[s]).sum(0) for s, e in zip(m.starts, ends)])
     owner = np.repeat(np.arange(len(m.starts)), np.array(ends) - np.array(m.starts))
-    walls = np.array(m.materials) == WALL
+    bevel = np.array(m.limits) == BEVEL
+    walls = (np.array(m.materials) == WALL) & ~bevel
     area = np.linalg.norm(face, axis=1)
     unit = face / np.maximum(area, 1e-12)[:, None]
     at: dict[tuple[int, int, int], list[int]] = {}
@@ -335,7 +351,7 @@ def smooth_normals(m: Mesh) -> np.ndarray:
             near = np.array(at[tuple(round(v * 5000) for v in c)])
             f = owner[i]
             near = near[unit[near] @ unit[f] > cos[f]]
-            if m.materials[f] == EDGE and walls[near].any():            # a bevel takes the bigger face's light, as Keen's do
+            if bevel[f] and walls[near].any():            # a bevel takes the bigger face's light, as Keen's do
                 near = near[walls[near]]
             s = (unit[near] * area[near][:, None]).sum(0)
             out[i] = s / max(np.linalg.norm(s), 1e-12)
@@ -387,6 +403,7 @@ def to_object(m: Mesh, name: str) -> bpy.types.Object:
 
 
 def tire_mesh(style: Style, size: Size, lod: Lod, turn: int) -> Mesh:
+    size = style.fit(size)
     m, sec = Mesh(), Section(spec(style, size))
     add_tire(m, style, size, sec, lod, turn)
     add_letters(m, WORDS[style.name], size, skin(style, sec, lod), lod.letters)

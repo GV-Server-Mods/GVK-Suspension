@@ -14,6 +14,7 @@ TAU = math.tau
 UV_PER_M = 0.40                         # Keen's tile scale on the stock tires (measured 0.39 to 0.42)
 # Keen's own split on its tires: smooth rubber on the lug tops, dry rubber on the groove walls, scratched on the bevels
 RUBBER, WALL, EDGE = "RubberWheels", "RubberDry", "RubberWheelsScratched"
+BEVEL = 60.0                            # smoothing angle that marks a bevel: it takes the light of the bigger face beside it
 PAINT, STEEL, DARK, MOUNT, WHITE = "PaintedMetal_Colorable", "Metal_Dull", "PaintedMetal_VeryDark", "PaintedMetal_Darker", "PlasticWhite"
 V3 = tuple[float, float, float]
 Profile = list[tuple[float, float]]     # (radius, distance out along the axle from the tire's middle), in tire radii

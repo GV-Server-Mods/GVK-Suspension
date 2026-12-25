@@ -153,6 +153,7 @@ class Facets:
             wide = np.hypot(d[:, 0], d[:, 1])
             longer = np.where((np.append(wide[:1], wide) > np.append(wide, wide[-1:]))[:, None], before, after)
             narrow = np.minimum(np.append(wide[:1], wide), np.append(wide, wide[-1:])) < 0.0100
+            narrow &= np.maximum(np.append(wide[:1], wide), np.append(wide, wide[-1:])) >= 0.0100      # a ring's crest is lit by both flanks
             hard = narrow & ((before * after).sum(1) < math.cos(math.radians(28)))     # at a ring's foot the wide strip keeps its light
             joint = np.where(hard[:, None], longer, before + after)
             out.append(joint / np.linalg.norm(joint, axis=1)[:, None])
@@ -182,11 +183,18 @@ class Layout:
     flats: BaseGeometry = field(default_factory=Polygon)        # groove floors and the tops of bars in them
     chamfer: float = 0.0    # width of the 45-degree bevel on the lug edges
     drop: float = 0.0       # its share of the lug height
+    floor: BaseGeometry = field(default_factory=Polygon)        # whole groove floors, bars or not
+    foot: float = 0.0       # width of the bevel where the lugs meet the groove floor
+    rise: float = 0.0       # its share of the lug height
+    bars: Callable[[float, float], float] = lambda u, a: 0.0    # height of bars across the grooves, wall to wall
+    bar_tops: BaseGeometry = field(default_factory=Polygon)
 
     def __post_init__(self) -> None:
         self.edge = self.mouth.buffer(self.chamfer, join_style="mitre", mitre_limit=2) if self.chamfer else self.mouth
         self.outlines = self.outlines + [self.mouth] + ([self.edge] if self.chamfer else [])
-        for shape in (self.mouth, self.edge, self.flats):
+        self.bed = self.floor.buffer(-self.foot, join_style="mitre", mitre_limit=2) if self.foot else self.floor
+        self.outlines = self.outlines + ([self.bed] if self.foot else [])
+        for shape in (self.mouth, self.edge, self.flats, self.floor, self.bed, self.bar_tops):
             prepare(shape)
 
     def lug(self, u: float, a: float) -> float:
@@ -195,10 +203,15 @@ class Layout:
         off = self.mouth.distance(p)
         if off > 1e-7:
             return 1 - drop * (1 - min(off / self.chamfer, 1)) if self.chamfer else 1.0
-        return (1 - drop) * min(1.0, max(0.0, self.height(u, a)))
+        level = min(1.0, max(0.0, self.height(u, a)))
+        if self.foot:
+            level += self.rise * (1 - level) * min(1.0, self.bed.distance(p) / self.foot)
+        return (1 - drop) * max(level, self.bars(u, a))
 
     def zone(self, u: float, a: float) -> str:
         p = Point(u, a)
+        if self.foot and self.floor.contains(p) and not self.bed.contains(p) and not self.bar_tops.contains(p):
+            return "foot"
         if self.flats.contains(p):
             return "floor"
         if self.mouth.contains(p):
@@ -216,6 +229,8 @@ class Detail:
     bars: bool
     chamfer: float          # width of the lug edge bevel
     drop: float = 0.0       # bevel height, share of the lug height
+    foot: float = 0.0       # width of the bevel at the lug's foot
+    rise: float = 0.0       # its height, share of the lug height
 
 
 def repeat(shapes: list[BaseGeometry], pitch: float, count: range) -> BaseGeometry:
@@ -225,15 +240,11 @@ def repeat(shapes: list[BaseGeometry], pitch: float, count: range) -> BaseGeomet
 
 def baserunner_layout(pitch: float, u_end: float, odd: int, d: Detail) -> Layout:
     """Owner's markup (2026-12-25): square outer grooves with a tear-duct point, and a V of slots per pitch."""
-    tread, half, w, run = 0.268, 0.25 * pitch, 0.0055, 0.038
+    half, w, run = 0.25 * pitch, 0.0055, 0.038
     if d.grooves == "none":
         return Layout(pitch, Polygon(), lambda u, a: 1.0)
-    duct = 0.33 * pitch
-
-    def inner(a: float) -> float:
-        return 0.53 * tread - 0.175 * tread * (half - a) / (2 * half + duct)
-
-    top, tip = (inner(half), half), (inner(-half - duct), -half - duct)
+    duct = 0.22 * pitch
+    top, tip = (0.172, half), (0.142, -half - duct)                     # the point stops short of the middle slots
     length = math.hypot(tip[0] - top[0], tip[1] - top[1])
     nu, na = (top[1] - tip[1]) / length, (tip[0] - top[0]) / length
     foot_u = top[0] + (run - (-half - top[1]) * na) / nu
@@ -267,11 +278,10 @@ def baserunner_layout(pitch: float, u_end: float, odd: int, d: Detail) -> Layout
                 & beyond((0, half - wall), (0, -1)) & box(0, -big, u_end, big))
 
     mouth, core, floor = groove(0, -w), groove(0, w), groove(run, w)
-    bar_u, bar_half, slope = (0.188, 0.285), 0.0135, 0.0035
+    bar_u, bar_half, slope = (0.226, 0.334), 0.0135, 0.0035
     bar_top = box(bar_u[0] + slope, -bar_half + slope, bar_u[1] - slope, bar_half - slope)
     bar_foot = box(bar_u[0] - slope, -bar_half - slope, bar_u[1] + slope, bar_half + slope)
-    slot_line = LineString([(0.028 + 0.040 * (0.36 - 0.29) / 0.72, -0.29 * pitch),
-                            (0.028 + 0.040 * (0.36 + 0.29) / 0.72, 0.29 * pitch)])
+    slot_line = LineString([(0.034, -0.29 * pitch), (0.072, 0.29 * pitch)])
     slot_mouth, slot_floor, slot_half = 0.0180, 0.0070, 0.5
     slots = d.grooves == "all"
     round_ = 2 if d.chamfer else 1
@@ -289,26 +299,26 @@ def baserunner_layout(pitch: float, u_end: float, odd: int, d: Detail) -> Layout
 
     grooves = range(-2, 4)
     outlines = [repeat([core], pitch, grooves), repeat([floor], pitch, grooves)]
-    flats = outlines[1]
+    flats = floors = outlines[1]
     mouths = repeat([mouth], pitch, grooves)
     if slots:
         mouths = mouths | repeat([slot_line.buffer(slot_mouth, quad_segs=round_)], pitch, grooves)
         slot_floors = repeat([slot_line.buffer(slot_floor, quad_segs=round_)], pitch, grooves)
         outlines.append(slot_floors)
-        flats = flats | slot_floors
+        flats = floors = flats | slot_floors
     if d.bars:
         rows = range(odd - 2, 5, 2)
         feet, tops = repeat([bar_foot], pitch, rows), repeat([bar_top], pitch, rows)
         outlines += [feet, tops]
         flats = (flats - feet) | tops
-    return Layout(pitch, mouths, height, outlines, flats, d.chamfer, d.drop)
+    return Layout(pitch, mouths, height, outlines, flats, d.chamfer, d.drop, floors, d.foot, d.rise)
 
 
 def lav_layout(pitch: float, u_end: float, odd: int, d: Detail) -> Layout:
     """Owner's markup (2026-12-25): x is a fraction of the tread's half width, y runs in pitches up the V's arms."""
     if d.grooves == "none":
         return Layout(pitch, Polygon(), lambda u, a: 1.0)
-    edge, s = 0.326, 1.27
+    edge, s = 0.385, 1.364
 
     def at(x: float, y: float) -> tuple[float, float]:
         return x * edge, -y * pitch
@@ -316,10 +326,9 @@ def lav_layout(pitch: float, u_end: float, odd: int, d: Detail) -> Layout:
     lines = [[at(0, 0), at(1, -s), at(1.6, -s)]]                 # V arm and its run down the side
     if d.grooves == "all":
         lines += [[at(0, 0), at(0, 0.15)],                                          # link down from the point
-                  [at(0, 0.15), at(0.335, 1 - s * 0.335)],                          # diamond roof
-                  [at(0, 0.61), at(0.145, 1 - s * 0.145)],                          # small diamond above the next point
-                  [at(0.14, 0.5 - s * 0.14), at(0.895, 0.5 - s * 0.895)],           # second valley between two arms
-                  [at(1, 1 - s), at(0.78, -s * 0.78)]]                              # shoulder cut
+                  [at(0, 0.15), at(0.284, 1 - s * 0.284)],                          # diamond roof
+                  [at(0, 0.61), at(0.123, 1 - s * 0.123)],                          # small diamond above the next point
+                  [at(0.119, 0.5 - s * 0.119), at(1, 0.5 - s), at(0.86, -s * 0.86)]]    # second valley, then back round a small shoulder lug
     floor_half, mouth_half = (0.0105, 0.0235) if d.grooves == "all" else (0.012, 0.030)
     wall = mouth_half - floor_half
 
@@ -338,7 +347,7 @@ def lav_layout(pitch: float, u_end: float, odd: int, d: Detail) -> Layout:
     du, da = edge, s * pitch
     length = math.hypot(du, da)
     along = (du / length, da / length)
-    centers = [at(0.50, -s * 0.50), at(0.52, 0.5 - s * 0.52)]
+    centers = [at(0.44, -s * 0.44), at(0.46, 0.5 - s * 0.46)]
     bar_level, bar_top, bar_foot = 0.46, 0.018, 0.024
 
     def bar_height(u: float, a: float) -> float:
@@ -351,20 +360,19 @@ def lav_layout(pitch: float, u_end: float, odd: int, d: Detail) -> Layout:
         return best
 
     def height(u: float, a: float) -> float:
-        rise = min(1.0, floor.distance(Point(u, a)) / wall)
-        return max(rise, bar_height(u, a)) if d.bars else rise
+        return min(1.0, floor.distance(Point(u, a)) / wall)
 
-    outlines, flats = [floor], floor
+    outlines, flats, tops = [floor], floor, Polygon()
     if d.bars:
         def block(reach: float) -> BaseGeometry:
             shapes = [LineString([(cu - reach * along[0], ca - reach * along[1]), (cu + reach * along[0], ca + reach * along[1])])
                       .buffer(0.030, cap_style="flat") for cu, ca in centers]
             return repeat(shapes, 2 * pitch, range(-2, 4))
         feet = block(bar_foot) & floor
-        tops = block(bar_top) & floor.buffer(bar_level * wall, join_style="mitre", mitre_limit=2)
+        tops = block(bar_top) & floor.buffer((bar_level - d.rise) / (1 - d.rise) * wall, join_style="mitre", mitre_limit=2)
         outlines += [feet, tops]
         flats = (floor - block(bar_foot)) | tops
-    return Layout(pitch, mouth, height, outlines, flats, d.chamfer, d.drop)
+    return Layout(pitch, mouth, height, outlines, flats, d.chamfer, d.drop, floor, d.foot, d.rise, bar_height if d.bars else lambda u, a: 0.0, tops)
 
 
 @dataclass
@@ -454,7 +462,7 @@ def triangulate(layout: Layout, facets: Facets, d: Detail) -> Patch:
     for f, zone in zip(keep, zones):
         cu, ca = (sum(pts[i][k] for i in f) / 3 for k in (0, 1))
         splits = d.side_splits if zone == "side" else d.splits
-        whole = zone in ("wall", "edge")                                # these bend, so they stay triangles
+        whole = zone in ("wall", "edge", "foot")                                # these bend, so they stay triangles
         groups.append((zone, len(groups) if whole else int(np.searchsorted(facets.u, cu)), int((ca - lo) / p * splits)))
     joined, names = join_flats(pts, keep, groups)
     return Patch(pts, [layout.lug(*q) for q in pts], joined, names)

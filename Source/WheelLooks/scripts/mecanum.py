@@ -192,7 +192,7 @@ def add_hub(m: Mesh, size: Size, lod: RollerLod, turn: int) -> None:
 
 def add_foot(m: Mesh, frame: Frame, size: Size) -> None:
     """The arm from the hub's flat up into the cradle."""
-    side = np.cross(frame.start, frame.axis)
+    side = np.cross(frame.axis, frame.start)                           # outlines run counter-clockwise seen from outside
     flat = HUB_CORNER * math.cos(math.pi / COUNT)
 
     def ring(r: float, wide: float, thick: float) -> list[Array]:
