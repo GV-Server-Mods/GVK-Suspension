@@ -24,7 +24,7 @@ NOSE = 0.010                        # how much the rounded end takes off the rad
 HUB_CORNER, HUB_HALF, HUB_CHAMFER = 0.575, 0.185, 0.040
 CAP_FRONT = 0.400
 CAP_WALL = 0.440                    # radius of the cap's rim, where the slots sit
-CAP_SEAM = 0.385                    # radius of the seam line on the cap's face
+CAP_SEAM, SIDE_SEAM = 0.385, 0.366      # the cap's seam lines: radius of the one on its face, height of the one round the corner
 LIFT = 0.0015                       # metres a decal floats over its surface
 SEAM_HALF = 0.0095                  # half the width of the seam decal
 
@@ -274,7 +274,7 @@ def add_foot(m: Mesh, frame: Frame, size: Size) -> None:
 
 
 def add_cap(m: Mesh, size: Size, lod: RollerLod) -> None:
-    """The big round cap on the outer face: a flat face with one bevel. The seam, two bolts and eight slots are decals."""
+    """The big round cap on the outer face: a flat face with one bevel. The two seams, two bolts and eight slots are decals."""
     f = CAP_FRONT
     if lod.shape == "full":
         prof = [(0.0, f), (CAP_WALL - 0.022, f), (CAP_WALL - 0.0065, f - 0.0065), (CAP_WALL, f - 0.022), (CAP_WALL, HUB_HALF - 0.01)]
@@ -283,7 +283,7 @@ def add_cap(m: Mesh, size: Size, lod: RollerLod) -> None:
     add_lathe(m, prof[::-1], PAINT, lod.turn, size)
     if lod.shape == "bare":
         return
-    add_cap_seam(m, lod.turn, size)
+    add_cap_seams(m, lod.turn, size)
     for k in (0, 1):
         a = math.radians(CAP_BOLT_ANGLE + 180 * k)
         out = np.array([math.cos(a), math.sin(a), 0.0])
@@ -293,17 +293,21 @@ def add_cap(m: Mesh, size: Size, lod: RollerLod) -> None:
             add_slot(m, (k + 0.5) / 8, lod.turn, size)
 
 
-def add_cap_seam(m: Mesh, sides: int, size: Size) -> None:
-    """A painted V-groove decal in a ring on the cap's face."""
+def add_cap_seams(m: Mesh, sides: int, size: Size) -> None:
+    """Two painted V-groove decals in rings, one on the cap's face and one on its side just round the corner."""
     (v0, v1), shape = GROOVE
-    tiles = 4
-    half = TAU * CAP_SEAM * shape / tiles / 2
-    z = CAP_FRONT + LIFT / size.radius
-    for s in range(sides):
-        a0, a1 = TAU * s / sides, TAU * (s + 1) / sides
-        corners = [(CAP_SEAM - half, a0, v0), (CAP_SEAM + half, a0, v1), (CAP_SEAM + half, a1, v1), (CAP_SEAM - half, a1, v0)]
-        pts = [to_metres(np.array([r * math.cos(a), r * math.sin(a), z]), size) for r, a, _ in corners]
-        m.face(pts, PAINT_GROOVE, [(-a / TAU * tiles, v) for _, a, v in corners])
+    lift = LIFT / size.radius
+    wall = CAP_WALL + lift / math.cos(math.pi / sides)
+    face_half, side_half = (TAU * r * shape / tiles / 2 for r, tiles in ((CAP_SEAM, 4), (CAP_WALL, 5)))
+    face = [(CAP_SEAM - face_half, CAP_FRONT + lift), (CAP_SEAM + face_half, CAP_FRONT + lift)]
+    side = [(wall, SIDE_SEAM + side_half), (wall, SIDE_SEAM - side_half)]
+    for (inner, outer), tiles, on_face in ((face, 4, True), (side, 5, False)):
+        for s in range(sides):
+            a0, a1 = TAU * s / sides, TAU * (s + 1) / sides
+            corners = [(inner, a0, v0), (outer, a0, v1), (outer, a1, v1), (inner, a1, v0)]
+            pts = [to_metres(np.array([r * math.cos(a), r * math.sin(a), z]), size) for (r, z), a, _ in corners]
+            light = [(0.0, 0.0, 1.0) if on_face else (math.cos(a), math.sin(a), 0.0) for _, a, _ in corners]
+            m.face(pts, PAINT_GROOVE, [(-a / TAU * tiles, v) for _, a, v in corners], light)
 
 
 def add_slot(m: Mesh, share: float, turn: int, size: Size) -> None:
