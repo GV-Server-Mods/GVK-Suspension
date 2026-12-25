@@ -1,7 +1,7 @@
 """Tire skins of the wheel looks: cross-section, tread layout and the low-poly triangles for one side of a tile.
 
 Units: tire radius 1. u = arc length across the tire from the center line, a = angle round it (radians). A tile is
-two pitches long, because the rock ejectors and wear bars sit in every other groove. Layout and its reasons:
+two pitches long, because the LAV's wear bars sit in every other row. Layout and its reasons:
 Docs/design/wheel-look-picker.md. Needs shapely.
 """
 import math
@@ -363,7 +363,7 @@ def line_offsets(points: list[Array]) -> tuple[Array, Array]:
     return d, left(d)
 
 
-def baserunner_layout(pitch: float, u_end: float, odd: int, d: Detail, depth: float) -> Layout:
+def baserunner_layout(pitch: float, u_end: float, d: Detail, depth: float) -> Layout:
     """Owner's markup (2026-12-25): square outer grooves with a tear-duct point, and a V of slots per pitch."""
     if d.grooves == "none":
         return Layout(pitch)
@@ -405,15 +405,7 @@ def baserunner_layout(pitch: float, u_end: float, odd: int, d: Detail, depth: fl
             rings = [Ring(-0.0060, 1.0), replace(rings[0], zone="edge")] + rings[1:]
         more = repeat(*loft(capsule, rings, depth), 0.38, offsets)
         cells, floors = cells + more[0], floors + more[1]
-    bars: list[Cell] = []
-    if d.bars:
-        u0, u1, wide = 0.2560, 0.3810, 0.0145
-        rect = np.array([[u0, -wide], [u1, -wide], [u1, wide], [u0, wide]])
-        rings = [Ring(-0.0030, 0.0), Ring(0, 0.09, "foot"), Ring(0.0045, 0.41, "wall"), Ring(0.0075, 0.50, "edge")] if d.foot else [Ring(0, 0.0), Ring(0.0060, 0.50, "wall")]
-        sides, lid = loft(rect, rings, depth, 0.4 * d.cut)
-        sides.append(flat_cell(lid, 0.50))
-        bars = [c for k in range(odd - 2, 5, 2) for c in shifted(sides, k * pitch)]
-    return Layout(pitch, cells, floors, bars)
+    return Layout(pitch, cells, floors)
 
 
 def flat_cell(corners: Array, height: float) -> Cell:
@@ -433,7 +425,7 @@ def slope_cell(low: list[Array], high: list[Array], heights: tuple[float, float]
     return Cell(np.array([a, b, c, d]), zone, a, t, left(t), heights[0], rise / wide, math.hypot(wide, rise * depth) / wide)
 
 
-def lav_layout(pitch: float, u_end: float, odd: int, d: Detail, depth: float) -> Layout:
+def lav_layout(pitch: float, u_end: float, d: Detail, depth: float) -> Layout:
     """Owner's markup (2026-12-25): x is a fraction of the tread's half width, y runs in pitches up the V's arms."""
     if d.grooves == "none":
         return Layout(pitch)

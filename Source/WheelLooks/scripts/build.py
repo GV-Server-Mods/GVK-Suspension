@@ -32,7 +32,7 @@ from shapely import LineString, Point, Polygon, box  # noqa: E402
 from shapely.affinity import scale, translate  # noqa: E402
 
 from mecanum import LODS, RollerLod, mecanum_mesh  # noqa: E402
-from parts import (BEVEL, DARK, EDGE, MOUNT, PAINT, RUBBER, STEEL, TAU, UV_PER_M, V3, WALL, WHITE, Lod, Mesh, Profile, Size, add_lathe, add_stud,  # noqa: E402
+from parts import (BEVEL, DARK, EDGE, MOUNT, PAINT, RUBBER, STEEL, TAU, UV_PER_M, V3, WALL, WHITE, Lod, Mesh, Profile, Size, add_bolt, add_lathe, add_stud,  # noqa: E402
                    planar_uv, simplify)
 from tire import Detail, Facets, Layout, Section, SectionSpec, Shoulder, baserunner_layout, join_flats, lav_layout, triangulate  # noqa: E402
 
@@ -52,7 +52,6 @@ class Style:
     layout: object
     lods: list[Lod]
     ridges: tuple[float, ...]
-    alternate_sides: bool
     wider: float            # tire width, share of the stock tire's
 
     def fit(self, size: Size) -> Size:
@@ -80,8 +79,7 @@ def add_tire(m: Mesh, style: Style, size: Size, sec: Section, lod: Lod, turn: in
     uv_turn = round(TAU * size.radius * UV_PER_M) / TAU                 # whole tiles round the tire, so the UVs close
     for side in (1, -1):                                                # 1 = outer face
         facets = skin(style, sec, lod) if side == 1 else Facets(sec, lod.detail.tolerance, [])
-        odd = 1 if side == 1 or not style.alternate_sides else 0
-        layout: Layout = style.layout(pitch, sec.u_lug_end, odd, lod.detail, sec.spec.lug_height)
+        layout: Layout = style.layout(pitch, sec.u_lug_end, lod.detail, sec.spec.lug_height)
         patch = triangulate(layout, facets, lod.detail)
         spot: list[tuple[float, float, float]] = []
         for (u, a), lug in zip(patch.points, patch.lug):
@@ -241,7 +239,7 @@ def baserunner_metal(m: Mesh, size: Size, lod: Lod) -> None:
 
     lip = [(0.470, f - 0.050), (0.482, f - 0.022), (0.499, f - 0.006), (0.506, f + 0.006), (0.503, f + 0.017), (0.493, f + 0.022),
            (0.482, f + 0.018), (0.475, f + 0.006), (0.471, f - 0.012), (0.462, f - 0.030)]
-    disc = [(0.448, f - 0.150), (0.425, f - 0.172), (0.375, f - 0.180), (0.325, f - 0.168), (0.300, f - 0.125), (0.262, f - 0.108),
+    disc = [(0.448, f - 0.150), (0.432, f - 0.176), (0.318, f - 0.176), (0.300, f - 0.125), (0.262, f - 0.108),
             (0.176, f - 0.108), (0.172, f - 0.108)]
     add_lathe(m, sized(lip + disc), PAINT, lod.turn, size)
     n = max(12, lod.turn // 2)
@@ -249,13 +247,11 @@ def baserunner_metal(m: Mesh, size: Size, lod: Lod) -> None:
         add_lathe(m, sized([(0.176, f - 0.120), (0.170, f - 0.075), (0.148, f - 0.070), (0.143, f - 0.110), (0.115, f - 0.112)]), DARK, n, size)
     add_lathe(m, sized([(0.176, f - 0.112), (0.120, f - 0.112), (0.116, f - 0.010), (0.096, f + 0.012), (0.050, f + 0.022), (0.0, f + 0.024)]), STEEL, n, size)
     if lod.bolts != "none":
-        full = lod.bolts == "full"
-        for r, y, washer, head in ((0.376, f - 0.181, 0.043, 0.034), (0.221, f - 0.110, 0.037, 0.030)):
+        for r, y, wide in ((0.376, f - 0.176, 0.040), (0.221, f - 0.108, 0.034)):
             for i in range(12):
                 th = TAU * i / 12
-                if full:
-                    add_stud(m, r * k, th, y, washer * k, 0.011, 14, 0, STEEL, size)
-                add_stud(m, r * k, th, y, head * k, 0.044, 6, 0.005 if full else 0, STEEL, size)
+                turn = 0.618 * i % 1 * TAU / 6                          # each one stopped at its own angle
+                add_bolt(m, (r * k * math.cos(th), r * k * math.sin(th)), y, wide * k, 0.026, turn, lod.bolts == "full", size)
     barrel = [(0.462, -f + 0.030), (0.471, -f + 0.012), (0.482, -f - 0.018), (0.493, -f - 0.022), (0.503, -f - 0.017), (0.506, -f - 0.006), (0.499, -f + 0.006), (0.470, -f + 0.050)]
     add_mount(m, [(r * k, y) for r, y in barrel], f, lod, size)
 
@@ -337,11 +333,11 @@ BASERUNNER = Style(
     "Baserunner", 32,
     SectionSpec(0.507, 0.60, Shoulder(0.045, 0.030, 0.051), Shoulder(0.034, 0.028, 0.054), 0.031, 0.848, 0.034, 0, 0.533),
     baserunner_layout,
-    [Lod(Detail(0.0040, 2, 2, "all", True, 0.0080, 0.26, 0.0070, 0.22, 0.0100), 64, 0.0015, "full", "raised", 0, True),
-     Lod(Detail(0.0080, 1, 1, "all", True, 0.0080, 0.26), 32, 0.003, "plain", "flat", 10),
+    [Lod(Detail(0.0040, 2, 2, "all", False, 0.0080, 0.26, 0.0070, 0.22, 0.0100), 64, 0.0015, "full", "raised", 0, True),
+     Lod(Detail(0.0080, 1, 1, "all", False, 0.0080, 0.26), 32, 0.003, "plain", "flat", 10),
      Lod(Detail(0.020, 1, 1, "main", False, 0.0), 20, 0.010, "none", "flat", 45),
      Lod(Detail(0.030, 1, 1, "none", False, 0.0), 12, 0.025, "none", "big", 110)],
-    (), True, 1.12)
+    (), 1.12)
 LAV = Style(
     "LAV", 20,
     SectionSpec(0.592, 0.67, Shoulder(0.055, 0.022, 0.080), Shoulder(0.044, 0.020, 0.089), 0.025, 0.880, 0.026, 0),
@@ -350,7 +346,7 @@ LAV = Style(
      Lod(Detail(0.0080, 1, 2, "all", False, 0.0070, 0.28, 0.0, 0.0, 0.0090), 32, 0.003, "plain", "flat", 10),
      Lod(Detail(0.020, 1, 2, "main", False, 0.0), 20, 0.010, "none", "flat", 45),
      Lod(Detail(0.030, 1, 1, "none", False, 0.0), 12, 0.025, "none", "none", 110)],
-    (0.62,), False, 1.12)
+    (0.62,), 1.12)
 # 2/5 of the way from the rim to the lugs' ends (owner, 2026-12-25)
 SIGNS = {"Baserunner": Signs(0.661, stripes(0.661) + triangles(1.0, -0.0185, 28), 0.004, WHITE),
          "LAV": Signs(0.707, triangles(0.75, 0.0, 0), 0.004, WHITE)}        # level with the middle, between the cover's notches
