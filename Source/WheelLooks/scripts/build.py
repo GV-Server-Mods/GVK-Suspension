@@ -251,7 +251,7 @@ def baserunner_metal(m: Mesh, size: Size, lod: Lod) -> None:
             for i in range(12):
                 th = TAU * i / 12
                 turn = 0.618 * i % 1 * TAU / 6                          # each one stopped at its own angle
-                add_bolt(m, (r * k * math.cos(th), r * k * math.sin(th)), y, wide * k, 0.009, turn, 12 if lod.bolts == "full" else 8, size)
+                add_bolt(m, (r * k * math.cos(th), r * k * math.sin(th)), y, wide * k, 0.007, turn, 12 if lod.bolts == "full" else 8, size)
     barrel = [(0.462, -f + 0.030), (0.471, -f + 0.012), (0.482, -f - 0.018), (0.493, -f - 0.022), (0.503, -f - 0.017), (0.506, -f - 0.006), (0.499, -f + 0.006), (0.470, -f + 0.050)]
     add_mount(m, [(r * k, y) for r, y in barrel], f, lod, size)
 

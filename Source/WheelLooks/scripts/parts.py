@@ -20,7 +20,7 @@ V3 = tuple[float, float, float]
 Profile = list[tuple[float, float]]     # (radius, distance out along the axle from the tire's middle), in tire radii
 
 
-WASHER_NUT = (0.3279, 0.98435, 0.0147)  # Decals_Atlas_A_01 piece 11, a hex nut on a round washer: middle and radius in the sheet
+WASHER_NUT = (0.3279, 0.98435, 0.0138)  # Decals_Atlas_A_01 piece 11, a hex nut on a round washer: middle and the radius it is solid to
 
 
 @dataclass
@@ -128,7 +128,7 @@ def add_stud(m: Mesh, r: float, th: float, base: float, size_: float, height: fl
 
 
 def add_bolt(m: Mesh, at: tuple[float, float], base: float, radius: float, height: float, turn: float, sides: int, size: Size) -> None:
-    """A thin round washer on the outer face, with a vanilla nut decal on its top."""
+    """A thin round washer on the outer face. A vanilla nut decal covers its top to the edge, so no bare rim shows round it."""
     def ring(rad: float, y: float) -> list[V3]:
         return [((at[0] + rad * math.cos(turn + TAU * i / sides)) * size.radius, (at[1] + rad * math.sin(turn + TAU * i / sides)) * size.radius,
                  size.middle + y * size.radius) for i in range(sides)]
@@ -137,4 +137,4 @@ def add_bolt(m: Mesh, at: tuple[float, float], base: float, radius: float, heigh
         m.face(pts, STEEL, planar_uv(pts))
     u, v, r = WASHER_NUT
     lift = 0.0015 / size.radius
-    m.face(ring(0.97 * radius, base + height + lift), DECALS, [(u + r * math.cos(TAU * i / sides), v + r * math.sin(TAU * i / sides)) for i in range(sides)])
+    m.face(ring(radius, base + height + lift), DECALS, [(u + r * math.cos(TAU * i / sides), v + r * math.sin(TAU * i / sides)) for i in range(sides)])
