@@ -217,26 +217,30 @@ def add_letters(m: Mesh, w: Words, size: Size, facets: Facets, mode: str) -> Non
 
 def baserunner_metal(m: Mesh, size: Size, lod: Lod) -> None:
     f = size.half_width / size.radius - 0.034                           # the sidewall's face at the bead
-    t = lod.rim_tolerance
+    k, t = 1.06, lod.rim_tolerance                                      # k: the whole rim's size, bolts and hub included
+
+    def sized(prof: Profile) -> Profile:
+        return simplify([(r * k, y) for r, y in prof], t)
+
     lip = [(0.470, f - 0.050), (0.482, f - 0.022), (0.499, f - 0.006), (0.506, f + 0.006), (0.503, f + 0.017), (0.493, f + 0.022),
            (0.482, f + 0.018), (0.475, f + 0.006), (0.471, f - 0.012), (0.462, f - 0.030)]
     disc = [(0.448, f - 0.150), (0.425, f - 0.172), (0.375, f - 0.180), (0.325, f - 0.168), (0.300, f - 0.125), (0.262, f - 0.108),
             (0.176, f - 0.108), (0.172, f - 0.108)]
-    add_lathe(m, simplify(lip + disc, t), PAINT, lod.turn, size)
+    add_lathe(m, sized(lip + disc), PAINT, lod.turn, size)
     n = max(12, lod.turn // 2)
     if lod.bolts != "none":
-        add_lathe(m, simplify([(0.176, f - 0.120), (0.170, f - 0.075), (0.148, f - 0.070), (0.143, f - 0.110), (0.115, f - 0.112)], t), DARK, n, size)
-    add_lathe(m, simplify([(0.176, f - 0.112), (0.120, f - 0.112), (0.116, f - 0.010), (0.096, f + 0.012), (0.050, f + 0.022), (0.0, f + 0.024)], t), STEEL, n, size)
+        add_lathe(m, sized([(0.176, f - 0.120), (0.170, f - 0.075), (0.148, f - 0.070), (0.143, f - 0.110), (0.115, f - 0.112)]), DARK, n, size)
+    add_lathe(m, sized([(0.176, f - 0.112), (0.120, f - 0.112), (0.116, f - 0.010), (0.096, f + 0.012), (0.050, f + 0.022), (0.0, f + 0.024)]), STEEL, n, size)
     if lod.bolts != "none":
         full = lod.bolts == "full"
         for r, y, washer, head in ((0.376, f - 0.181, 0.043, 0.034), (0.221, f - 0.110, 0.037, 0.030)):
             for i in range(12):
                 th = TAU * i / 12
                 if full:
-                    add_stud(m, r, th, y, washer, 0.011, 14, 0, STEEL, size)
-                add_stud(m, r, th, y, head, 0.044, 6, 0.005 if full else 0, STEEL, size)
+                    add_stud(m, r * k, th, y, washer * k, 0.011, 14, 0, STEEL, size)
+                add_stud(m, r * k, th, y, head * k, 0.044, 6, 0.005 if full else 0, STEEL, size)
     barrel = [(0.462, -f + 0.030), (0.471, -f + 0.012), (0.482, -f - 0.018), (0.493, -f - 0.022), (0.503, -f - 0.017), (0.506, -f - 0.006), (0.499, -f + 0.006), (0.470, -f + 0.050)]
-    add_mount(m, barrel, f, lod, size)
+    add_mount(m, [(r * k, y) for r, y in barrel], f, lod, size)
 
 
 def lav_metal(m: Mesh, size: Size, lod: Lod) -> None:
@@ -314,13 +318,13 @@ def add_mount(m: Mesh, lip: Profile, f: float, lod: Lod, size: Size) -> None:
 
 BASERUNNER = Style(
     "Baserunner", 32,
-    SectionSpec(0.478, 0.58, Shoulder(0.045, 0.030, 0.051), Shoulder(0.034, 0.028, 0.054), 0.031, 0.848, 0.034, 0),
+    SectionSpec(0.507, 0.60, Shoulder(0.045, 0.030, 0.051), Shoulder(0.034, 0.028, 0.054), 0.031, 0.848, 0.034, 0),
     baserunner_layout,
     [Lod(Detail(0.0026, 2, 2, "all", True, 0.0080, 0.26, 0.0070, 0.22, 0.0100), 64, 0.0, "full", "outline", 0, True),
-     Lod(Detail(0.0080, 1, 1, "all", True, 0.0080, 0.26, 0.0070, 0.22, 0.0100), 32, 0.003, "plain", "none", 10),
+     Lod(Detail(0.0080, 1, 1, "all", True, 0.0080, 0.26, 0.0070, 0.22, 0.0100), 32, 0.003, "plain", "outline", 10),
      Lod(Detail(0.020, 1, 1, "main", False, 0.0), 20, 0.010, "none", "none", 45),
      Lod(Detail(0.030, 1, 1, "none", False, 0.0), 12, 0.025, "none", "none", 110)],
-    (0.775, 0.555), True, 1.12)
+    (0.775, 0.575), True, 1.12)
 LAV = Style(
     "LAV", 20,
     SectionSpec(0.592, 0.67, Shoulder(0.055, 0.022, 0.080), Shoulder(0.044, 0.020, 0.089), 0.025, 0.880, 0.026, 0),
@@ -330,7 +334,7 @@ LAV = Style(
      Lod(Detail(0.020, 1, 2, "main", False, 0.0), 20, 0.010, "none", "flat", 45),
      Lod(Detail(0.030, 1, 1, "none", False, 0.0), 12, 0.025, "none", "none", 110)],
     (0.62,), False, 1.12)
-WORDS = {"Baserunner": Words("TERRA-TRACK HD", 0.102, 1.0, 0.20, 0.22, 0.665, (90, -90), 0.010, RUBBER),
+WORDS = {"Baserunner": Words("TERRA-TRACK HD", 0.102, 1.0, 0.20, 0.22, 0.675, (90, -90), 0.010, RUBBER),
          "LAV": Words("TERRA-TRACK AT", 0.078, 0.95, 0.20, 0.20, 0.755, (143, -37), 0.004, WHITE)}
 METAL = {"Baserunner": baserunner_metal, "LAV": lav_metal}
 # Blender names are unique in a file, so each model numbers its attach point the way Keen's mirrored tire does (wheel001)
