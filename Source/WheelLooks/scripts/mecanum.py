@@ -25,6 +25,7 @@ HUB_CORNER, HUB_HALF, HUB_CHAMFER = 0.575, 0.185, 0.040
 CAP_FRONT = 0.400
 CAP_WALL = 0.440                    # radius of the cap's rim, where the slots sit
 CAP_SEAM, SIDE_SEAM = 0.385, 0.366      # the cap's seam lines: radius of the one on its face, height of the one round the corner
+SLOT_HEIGHT, SLOT_HALF = 0.271, 0.040   # the slots sit midway between the side seam and the hub; half their length
 LIFT = 0.0015                       # metres a decal floats over its surface
 SEAM_HALF = 0.0095                  # half the width of the seam decal
 
@@ -205,15 +206,20 @@ def add_block(m: Mesh, rings: list[list[Array]], mat: str, size: Size) -> None:
 
 
 def add_rounded(m: Mesh, profile: Profile, chamfer: float, ease: float, mat: str, size: Size) -> None:
-    """Both halves of the hub from its middle out. Each corner takes the light halfway between the faces beside it, both ways, so it bends evenly."""
+    """Both halves of the hub from its middle out: a wall, a narrow edge strip, the bevel, another strip and the front.
+
+    The light bends evenly round the seven corners. Wall, bevel and front are each lit flat from edge to edge, so all the
+    turning happens in the strips and the two edges read as crisp lines.
+    """
     rings = [hub_outline(i, z, chamfer * (1 - 0.3 * min(1.0, i / profile[-1][0])), ease) for i, z in profile]
     base = np.array(rings[0])
     ahead = np.roll(base, -1, 0) - base
     across = np.stack([ahead[:, 1], -ahead[:, 0], 0 * ahead[:, 0]], 1) / np.linalg.norm(ahead, axis=1)[:, None]
     across = across + np.roll(across, 1, 0)
     across /= np.linalg.norm(across, axis=1)[:, None]
-    slopes = [math.atan2(i1 - i0, z1 - z0) for (i0, z0), (i1, z1) in zip(profile, profile[1:])] + [math.pi / 2]
-    rises = [0.0] + [(a + b) / 2 for a, b in zip(slopes, slopes[1:])]
+    (i0, z0), (i1, z1) = profile[2:4]
+    slope = math.atan2(i1 - i0, z1 - z0)
+    rises = [0.0, 0.0, slope, slope, math.pi / 2]
     up = np.array([0.0, 0.0, 1.0])
     light = [math.cos(r) * across + math.sin(r) * up for r in rises]
     count = len(base)
@@ -240,7 +246,7 @@ def hub_outline(inset: float, z: float, chamfer: float, ease: float = 0.0) -> li
 
 
 def add_hub(m: Mesh, size: Size, lod: RollerLod, turn: int) -> None:
-    inset, bevel = 0.066, 0.048         # the block's slope ends at the cap, so no lip shows
+    inset, bevel = 0.060, 0.060         # leaves a narrow front face round the cap, so the bevel's inner edge shows
     z = HUB_HALF
     if lod.shape == "bare":
         rings = [hub_outline(0, 0, HUB_CHAMFER), hub_outline(0, z, HUB_CHAMFER)]
@@ -248,10 +254,10 @@ def add_hub(m: Mesh, size: Size, lod: RollerLod, turn: int) -> None:
         add_block(m, [[p * np.array([1, 1, -1]) for p in ring[::-1]] for ring in rings], PAINT, size)
     else:
         slope = math.hypot(inset, bevel)
-        ease = 0.015                                                    # half the width of the strips that round the edges off
-        across, up = ease * inset / slope, ease * bevel / slope
-        profile = [(0.0, 0.0), (0.0, z - bevel - ease), (across, z - bevel + up), (inset - across, z - up), (inset + ease, z)]
-        add_rounded(m, profile, HUB_CHAMFER, ease, PAINT, size)
+        edge, corner = 0.003, 0.015                                     # half the width of the strips on the bevel's edges and the seven corners
+        across, up = edge * inset / slope, edge * bevel / slope
+        profile = [(0.0, 0.0), (0.0, z - bevel - edge), (across, z - bevel + up), (inset - across, z - up), (inset + edge, z)]
+        add_rounded(m, profile, HUB_CHAMFER, corner, PAINT, size)
         for i in range(COUNT):
             add_foot(m, roller_frame(i, turn), size)
     add_cap(m, size, lod)
@@ -288,9 +294,8 @@ def add_cap(m: Mesh, size: Size, lod: RollerLod) -> None:
         a = math.radians(CAP_BOLT_ANGLE + 180 * k)
         out = np.array([math.cos(a), math.sin(a), 0.0])
         add_disc(m, Frame(0.278 * out, np.array([0.0, 0.0, 1.0]), out), f, 0.064, "", 24 if lod.shape == "full" else 12, size, CAP_BOLT)
-    if lod.shape == "full":
-        for k in range(8):
-            add_slot(m, (k + 0.5) / 8, lod.turn, size)
+    for k in range(8):
+        add_slot(m, (k + 0.5) / 8, lod.turn, size)
 
 
 def add_cap_seams(m: Mesh, sides: int, size: Size) -> None:
@@ -311,15 +316,17 @@ def add_cap_seams(m: Mesh, sides: int, size: Size) -> None:
 
 
 def add_slot(m: Mesh, share: float, turn: int, size: Size) -> None:
-    """A slot decal on the flat facet of the cap's rim nearest to this share of the way round."""
-    angle = (math.floor(share * turn) + 0.5) * TAU / turn
-    out, along = np.array([math.cos(angle), math.sin(angle), 0.0]), np.array([-math.sin(angle), math.cos(angle), 0.0])
-    r, (mat, (u0, v0, u1, v1)) = CAP_WALL * math.cos(math.pi / turn) + LIFT / size.radius, SLOT
-    half = 0.0200
-    tall = half * (v1 - v0) / (u1 - u0)
-    corners = [(-1, -1, u0, v0), (1, -1, u1, v0), (1, 1, u1, v1), (-1, 1, u0, v1)]
-    pts = [to_metres(r * out + x * half * along + np.array([0.0, 0.0, CAP_FRONT - 0.0735 + y * tall]), size) for x, y, _, _ in corners]
-    m.face(pts, mat, [(u, v) for _, _, u, v in corners])
+    """A slot decal on the cap's rim, folded at the edge between two facets this share of the way round."""
+    mat, (u0, v0, u1, v1) = SLOT
+    middle, reach_a, facet = share * TAU, SLOT_HALF / CAP_WALL, math.pi / turn
+    flat = CAP_WALL * math.cos(facet) + LIFT / size.radius
+    tall = SLOT_HALF * (v1 - v0) / (u1 - u0)
+    half_way = (u0 + u1) / 2
+    for (a0, ua), (a1, ub) in (((-reach_a, u0), (0.0, half_way)), ((0.0, half_way), (reach_a, u1))):
+        corners = [(a0, -tall, ua, v0), (a1, -tall, ub, v0), (a1, tall, ub, v1), (a0, tall, ua, v1)]
+        spots = [(middle + a, flat / math.cos(facet - abs(a)), SLOT_HEIGHT + z) for a, z, _, _ in corners]
+        pts = [to_metres(np.array([r * math.cos(a), r * math.sin(a), z]), size) for a, r, z in spots]
+        m.face(pts, mat, [(u, v) for _, _, u, v in corners], [(math.cos(a), math.sin(a), 0.0) for a, _, _ in spots])
 
 
 CAP_BOLT_ANGLE = -64.0              # against the first roller
