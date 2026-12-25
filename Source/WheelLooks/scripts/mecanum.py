@@ -9,7 +9,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from parts import DECALS, MOUNT, PAINT, STEEL, TAU, UV_PER_M, Mesh, Profile, Size, add_lathe, add_stud, planar_uv, simplify
+from parts import DECALS, MOUNT, PAINT, STEEL, TAU, UV_PER_M, WASHER_NUT, Mesh, Profile, Size, add_lathe, add_stud, planar_uv, simplify
 
 Array = np.ndarray
 ROLLER, CRADLE = "Rubber", "BlackMetal"      # the art's rollers are smooth, plain and dark
@@ -38,7 +38,7 @@ class Disc:
 
 
 END_CAP = Disc("Atlas3_Darker", 0.0930, 0.9060, 0.0815)         # Atlas3 piece 4, hub cap
-CROSS_CAP = Disc("Atlas3_Colorable", 0.3130, 0.75025, 0.0565)   # Atlas3 piece 17, cross-head cap in a black ring
+CAP_BOLT = Disc(DECALS, *WASHER_NUT)
 SOCKET = Disc(DECALS, 0.2654, 0.98435, 0.0138)                  # Decals piece 9, hex socket head
 SLOT = ("Atlas3_Colorable", (0.6274, 0.1274, 0.8726, 0.2476))   # Atlas3 piece 38, framed black slot
 GROOVE = ("Atlas4_VeryDark", (0.4834, 0.5166), 34 / 1024)       # Atlas4 piece 3, V groove: its V range and height over length
@@ -287,7 +287,7 @@ def add_cap(m: Mesh, size: Size, lod: RollerLod) -> None:
     for k in (0, 1):
         a = math.radians(CAP_BOLT_ANGLE + 180 * k)
         out = np.array([math.cos(a), math.sin(a), 0.0])
-        add_disc(m, Frame(0.278 * out, np.array([0.0, 0.0, 1.0]), out), f, 0.064, "", 24 if lod.shape == "full" else 12, size, CROSS_CAP)
+        add_disc(m, Frame(0.278 * out, np.array([0.0, 0.0, 1.0]), out), f, 0.064, "", 24 if lod.shape == "full" else 12, size, CAP_BOLT)
     if lod.shape == "full":
         for k in range(8):
             add_slot(m, (k + 0.5) / 8, lod.turn, size)
