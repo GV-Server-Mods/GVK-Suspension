@@ -51,7 +51,7 @@ Both mods listen to the same wheel event, and each would put its own model back 
 
 A destroyed track (rather than a removed one) leaves Tank Tracks' wheels showing [HARD, `Roller.cs:113`]. The removed callback fires for it too [HARD, `TrackHandler.cs:541-544`], so there the script puts back the player's choice, or the stock model. This is the one exception to rule 2. Digi's client API class keeps both track callbacks private, so `TankTracksLink.cs` reads the three calls the script needs from the framework's message itself.
 
-**Track size:** Tank Tracks picks a track's main wheel by width plus radius and reads the width from the model on screen [HARD, `Roller.cs:519-522`, `Track.cs:166-190`]. `TankTracks.ini` already fixes every tire's `Radius`; the 3x3 tires also have a fixed `Width`, their stock 4.605 m (offroad 4.799 m), so a look can't give players and the server different main wheels. On screen the looks measure 4.76 to 5.12 m. The 2x2 and 5x5 tires need the same line when their looks are made.
+**Track size:** Tank Tracks picks a track's main wheel by width plus radius and reads the width from the model on screen [HARD, `Roller.cs:519-522`, `Track.cs:166-190`]. `TankTracks.ini` already fixes every tire's `Radius`; the 3x3 tires also have a fixed `Width`, their stock 4.605 m (offroad 4.799 m), so a look can't give players and the server different main wheels. On screen the looks measure 4.69 to 5.10 m. The 2x2 and 5x5 tires need the same line when their looks are made.
 
 ## Looks
 
