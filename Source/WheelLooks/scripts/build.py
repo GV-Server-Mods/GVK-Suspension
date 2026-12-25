@@ -4,7 +4,7 @@
 
 Blender keeps the add-ons on (no --factory-startup): SEUT makes the scenes. The wheel's axle is Blender Z, its outer
 face +Z, as in Keen's tires. The plain model is the right-hand wheel (Keen's "Wheel Suspension 3x3 Right"); the
-mirrored one turns the tread round but not the lettering. shapely: `<blender's python> -m pip install --target
+mirrored one turns the tread round but not the marks on the sidewall. shapely: `<blender's python> -m pip install --target
 <folder> --no-deps shapely`. Export afterwards with se-dev-blender's scripts/export_scenes.py.
 """
 import argparse
@@ -29,9 +29,8 @@ sys.path[:0] = [p for p in (str(Path(__file__).parent), OPT.shapely) if p]
 from mathutils import Matrix, Vector  # noqa: E402
 from mathutils.geometry import delaunay_2d_cdt  # noqa: E402
 from shapely import LineString, Point, Polygon, box  # noqa: E402
-from shapely.affinity import scale  # noqa: E402
+from shapely.affinity import scale, translate  # noqa: E402
 
-from lettering import text  # noqa: E402
 from mecanum import LODS, RollerLod, mecanum_mesh  # noqa: E402
 from parts import (BEVEL, DARK, EDGE, MOUNT, PAINT, RUBBER, STEEL, TAU, UV_PER_M, V3, WALL, WHITE, Lod, Mesh, Profile, Size, add_lathe, add_stud,  # noqa: E402
                    planar_uv, simplify)
@@ -80,8 +79,6 @@ def add_tire(m: Mesh, style: Style, size: Size, sec: Section, lod: Lod, turn: in
     pitch = TAU / style.pitches
     uv_turn = round(TAU * size.radius * UV_PER_M) / TAU                 # whole tiles round the tire, so the UVs close
     for side in (1, -1):                                                # 1 = outer face
-        if side == -1:                                                  # no bead shoulder there: it would reach toward the suspension
-            sec = Section(replace(sec.spec, bead=0.0))
         facets = skin(style, sec, lod) if side == 1 else Facets(sec, lod.detail.tolerance, [])
         odd = 1 if side == 1 or not style.alternate_sides else 0
         layout: Layout = style.layout(pitch, sec.u_lug_end, odd, lod.detail, sec.spec.lug_height)
@@ -136,23 +133,27 @@ class Signs:
     material: str
 
 
-def stripes_and_triangles() -> list[tuple[float, list[Polygon]]]:
-    """Owner's reference (2026-12-25): four double stripes in two pairs, and a pair of hollow triangles with a line in each wide gap."""
-    radius, wide = 0.705, 0.705 * math.radians(53) / 2
-    stripes = [box(-wide, -0.029, wide, 0.007), box(-wide, 0.016, wide, 0.029)]        # thick inside, thin outside
+def stripes() -> list[tuple[float, list[Polygon]]]:
+    """Owner's reference (2026-12-25): four double stripes in two pairs, for a radius of 0.705."""
+    wide = 0.705 * math.radians(53) / 2
+    pair = [box(-wide, -0.029, wide, 0.007), box(-wide, 0.016, wide, 0.029)]            # thick inside, thin outside
+    return [(deg, pair) for deg in (87, 149, 267, 329)]
+
+
+def triangles(size: float, shift: float, deg: float) -> list[tuple[float, list[Polygon]]]:
+    """Owner's reference (2026-12-25): two hollow triangles with a line along their outer side, and the mirror image opposite."""
     base, tall, stroke, gap = 0.072, 0.097, 0.0100, 0.012
-    low, end = -0.077, 1.5 * base + gap
+    end, high = 1.5 * base + gap, tall + 0.010 + stroke
 
     def hollow(points: list[tuple[float, float]]) -> Polygon:
-        whole = Polygon([(x - end / 2, low + y) for x, y in points])
+        whole = Polygon(points)
         return whole - whole.buffer(-stroke, join_style="mitre", mitre_limit=9)
 
     up = hollow([(0, 0), (base, 0), (base / 2, tall)])
     down = hollow([(base / 2 + gap, tall), (end, tall), (base + gap, 0)])
-    line = box(0.25 * base - end / 2, low + tall + 0.010, end / 2, low + tall + 0.010 + stroke)
-    mark = [up, down, line]
-    mirrored = [scale(shape, -1, 1, origin=(0, 0)) for shape in mark]
-    return [(deg, stripes) for deg in (87, 149, 267, 329)] + [(28, mark), (208, mirrored)]
+    line = box(0.25 * base, high - stroke, end, high)
+    mark = [translate(scale(translate(g, -end / 2, -high / 2), size, size, origin=(0, 0)), 0, shift) for g in (up, down, line)]
+    return [(deg, mark), (deg + 180, [scale(g, -1, 1, origin=(0, 0)) for g in mark])]
 
 
 def cdt(shape: Polygon, rows: list[float], cols: list[float]) -> tuple[list[tuple[float, float]], list[tuple[int, ...]]]:
@@ -334,7 +335,7 @@ def add_mount(m: Mesh, lip: Profile, f: float, lod: Lod, size: Size) -> None:
 
 BASERUNNER = Style(
     "Baserunner", 32,
-    SectionSpec(0.507, 0.60, Shoulder(0.045, 0.030, 0.051), Shoulder(0.034, 0.028, 0.054), 0.031, 0.848, 0.034, 0, 0.020),
+    SectionSpec(0.507, 0.60, Shoulder(0.045, 0.030, 0.051), Shoulder(0.034, 0.028, 0.054), 0.031, 0.848, 0.034, 0, 0.533),
     baserunner_layout,
     [Lod(Detail(0.0040, 2, 2, "all", True, 0.0080, 0.26, 0.0070, 0.22, 0.0100), 64, 0.0015, "full", "raised", 0, True),
      Lod(Detail(0.0080, 1, 1, "all", True, 0.0080, 0.26), 32, 0.003, "plain", "flat", 10),
@@ -350,8 +351,8 @@ LAV = Style(
      Lod(Detail(0.020, 1, 2, "main", False, 0.0), 20, 0.010, "none", "flat", 45),
      Lod(Detail(0.030, 1, 1, "none", False, 0.0), 12, 0.025, "none", "none", 110)],
     (0.62,), False, 1.12)
-AT = text("TERRA-TRACK AT", 0.078, 0.20, 0.20, 0.95)
-SIGNS = {"Baserunner": Signs(0.705, stripes_and_triangles(), 0.004, WHITE), "LAV": Signs(0.755, [(143, AT), (-37, AT)], 0.004, WHITE)}
+SIGNS = {"Baserunner": Signs(0.705, stripes() + triangles(1.0, -0.0185, 28), 0.004, WHITE),
+         "LAV": Signs(0.750, triangles(0.75, 0.0, 0), 0.004, WHITE)}        # level with the middle, between the cover's notches
 METAL = {"Baserunner": baserunner_metal, "LAV": lav_metal}
 # Blender names are unique in a file, so each model numbers its attach point the way Keen's mirrored tire does (wheel001)
 DUMMY_NAMES = {"WheelBaserunner3x3": "wheel", "WheelBaserunner3x3mirrored": "wheel001", "WheelLAV3x3": "wheel002", "WheelLAV3x3mirrored": "wheel003",

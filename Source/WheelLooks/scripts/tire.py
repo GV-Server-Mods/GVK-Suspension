@@ -42,7 +42,7 @@ class SectionSpec:
     lug_end: float          # radius where the lugs have run out into the sidewall
     tuck: float             # how far the bead sits inside the widest point
     half_width: float
-    bead: float = 0.0       # how far the rounded shoulder beside the rim's lip stands out
+    lip: float = 0.0        # radius where a small shoulder turns the tire in behind the rim's lip, inside the lip's edge so no gap shows; 0: it rounds straight into the rim
 
 
 class Section:
@@ -55,11 +55,8 @@ class Section:
         share = along_lug / along_lug[-1] * along_body[-1]
         body = np.stack([np.interp(share, along_body, body[:, i]) for i in range(2)], 1)
         body = lug + smoothstep((lug[:, 0] - spec.lug_end) / 0.075)[:, None] * (body - lug)
-        side = self._sidewall()
+        side, turn = self._turned_in() if spec.lip else (self._sidewall(), [])
         curves = np.hstack([np.vstack([lug, side]), np.vstack([body, side])])
-        edge = spec.widest                                              # flat band by the lip, then bevel, step and foot down to the sidewall
-        shoulder = np.array([(spec.rim + 0.029, 0), (spec.rim + 0.034, 0.6), (spec.rim + 0.042, 1), (edge - 0.004, 1), (edge + 0.001, 0.85), (edge + 0.006, 0.12), (edge + 0.012, 0)])
-        curves[:, [1, 3]] += spec.bead * np.interp(curves[:, 0], *shoulder.T)[:, None]
         length = self._arc(curves[:, :2])
         self.u = np.linspace(0, length[-1], 4000)
         self.curves = np.stack([np.interp(self.u, length, curves[:, i]) for i in range(4)], 1)
@@ -67,7 +64,7 @@ class Section:
         ended = self.curves[:, 0] <= spec.lug_end
         self.u_lug_end = float(self.u[np.argmax(ended)])
         self.u_max = float(self.u[-1])
-        self.creases = [int(np.argmax(self.curves[:, 0] <= r)) for r in shoulder[:, 0]]
+        self.creases = [int(np.searchsorted(self.u, length[len(lug) + i])) for i in turn]
 
     @staticmethod
     def _arc(c: Array) -> Array:
@@ -93,6 +90,23 @@ class Section:
         yi = np.linspace(yb[-1], yb[-1] - 0.04, 30)[1:]
         return np.stack([np.concatenate([r, rb, np.full(29, p.rim)]), np.concatenate([y, yb, yi])], 1)
 
+    def _turned_in(self) -> tuple[Array, list[int]]:
+        """Sidewall in one curve up to the rim's lip, then a small tight shoulder and in behind the lip (owner, 2026-12-25).
+        Also the points where the shoulder starts, bends and ends, and where the tire goes under the lip."""
+        p, radius, tuck = self.spec, 0.010, 0.006
+        start = p.lip + radius
+        for _ in range(20):                                             # the shoulder starts in the sidewall's own direction
+            lean = math.atan(1.9 * tuck / (p.widest - start))
+            start = p.lip + radius * (1 - math.sin(lean))
+        t = np.linspace(0, 1, 900)[1:]
+        wall = np.stack([p.widest - t * (p.widest - start), p.half_width - tuck * t ** 1.9], 1)
+        g = np.linspace(lean, math.pi / 2, 121)[1:]
+        bend = np.stack([start - radius * (np.sin(g) - math.sin(lean)), p.half_width - tuck - radius * (math.cos(lean) - np.cos(g))], 1)
+        under, end = np.array([p.lip, p.half_width - p.tuck - 0.002]), np.array([p.rim - 0.017, p.half_width - p.tuck - 0.048])      # into the lip's root, so no gap shows
+        s = np.linspace(0, 1, 60)[1:, None]
+        n = len(wall)
+        return np.vstack([wall, bend, bend[-1] + s * (under - bend[-1]), under + s * (end - under)]), [n - 1, n + 59, n + 119, n + 178]
+
     def _smooth(self) -> None:
         """One flowing curve: no crease where crown, shoulder and sidewall join (owner, 2026-12-25)."""
         step, raw = self.u[1], self.curves.copy()
@@ -109,7 +123,7 @@ class Section:
 
     def stations(self, tolerance: float) -> list[float]:
         """Fewest u positions that keep both curves within the tolerance, by repeated splitting."""
-        creases = self.creases if self.spec.bead > 2 * tolerance else []
+        creases = self.creases if tolerance < 0.01 else []
         fixed = sorted({0, int(np.searchsorted(self.u, self.u_lug_end)), len(self.u) - 1, *creases})
         keep = set(fixed)
         spans = list(zip(fixed, fixed[1:]))
@@ -138,7 +152,7 @@ class Facets:
         reach = 0.006
         extra = {u + d for u, _ in rings for d in (-reach, 0.0, reach)}
         self.u_lug_end, self.u_max = section.u_lug_end, section.u_max
-        self.u_round = float(section.u[section.creases[-1]]) if section.spec.bead else section.u_lug_end      # rounder from here in
+        self.u_round = float(section.u[section.creases[0]]) if section.creases else section.u_lug_end      # rounder from here in
         depth = np.hypot(section.curves[:, 0] - section.curves[:, 2], section.curves[:, 1] - section.curves[:, 3])
         fading = float(section.u[np.max(np.nonzero(depth > 0.22 * section.spec.lug_height))])   # grooves run out in a short last strip
         self.u = np.array(sorted(set(section.stations(tolerance)) | extra | {fading}))
@@ -324,7 +338,7 @@ class Detail:
     """What one LOD keeps."""
     tolerance: float
     splits: int             # cuts per pitch across lug tops and groove floors; the slopes get one
-    side_splits: int        # cuts per pitch on the smooth sidewall, or only on the bead shoulder if there is one
+    side_splits: int        # cuts per pitch on the smooth sidewall, or only from the shoulder at the rim's lip if there is one
     grooves: str            # "all", "main" or "none"
     bars: bool
     chamfer: float          # width of the lug edge bevel
