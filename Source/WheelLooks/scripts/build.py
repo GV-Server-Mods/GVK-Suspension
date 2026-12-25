@@ -252,11 +252,11 @@ def baserunner_metal(m: Mesh, size: Size, lod: Lod) -> None:
     cap = [(0.176, f - 0.112), (0.120, f - 0.112), (0.116, f - 0.010), (0.096, f + 0.012), (0.050, f + 0.022), (0.0, f + 0.024)]
     add_lathe(m, sized(cap[1:] if near else cap), STEEL, n, size)
     if near:
-        for r, y, wide in ((0.376, f - 0.176, 0.043), (0.221, f - 0.108, 0.037)):
+        for r, y, wide in ((0.376, f - 0.176, 0.0345), (0.221, f - 0.108, 0.0295)):
             for i in range(12):
                 th = TAU * i / 12
                 turn = 0.618 * i % 1 * TAU / 6                          # each one stopped at its own angle
-                add_bolt(m, (r * k * math.cos(th), r * k * math.sin(th)), y, wide * k, 0.007, turn, 12 if lod.bolts == "full" else 8, size)
+                add_bolt(m, (r * k * math.cos(th), r * k * math.sin(th)), y, wide * k, 0.006, turn, 12 if lod.bolts == "full" else 8, size)
     barrel = [(0.462, -f + 0.030), (0.471, -f + 0.012), (0.482, -f - 0.018), (0.493, -f - 0.022), (0.503, -f - 0.017), (0.506, -f - 0.006)]
     add_mount(m, [(r * k, y) for r, y in barrel], f, lod, size)
 
