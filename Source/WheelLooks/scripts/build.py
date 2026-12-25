@@ -133,9 +133,9 @@ class Signs:
     material: str
 
 
-def stripes() -> list[tuple[float, list[Polygon]]]:
-    """Owner's reference (2026-12-25): four double stripes in two pairs, for a radius of 0.705."""
-    wide = 0.705 * math.radians(53) / 2
+def stripes(radius: float) -> list[tuple[float, list[Polygon]]]:
+    """Owner's reference (2026-12-25): four double stripes in two pairs."""
+    wide = radius * math.radians(53) / 2
     pair = [box(-wide, -0.029, wide, 0.007), box(-wide, 0.016, wide, 0.029)]            # thick inside, thin outside
     return [(deg, pair) for deg in (87, 149, 267, 329)]
 
@@ -351,8 +351,9 @@ LAV = Style(
      Lod(Detail(0.020, 1, 2, "main", False, 0.0), 20, 0.010, "none", "flat", 45),
      Lod(Detail(0.030, 1, 1, "none", False, 0.0), 12, 0.025, "none", "none", 110)],
     (0.62,), False, 1.12)
-SIGNS = {"Baserunner": Signs(0.705, stripes() + triangles(1.0, -0.0185, 28), 0.004, WHITE),
-         "LAV": Signs(0.750, triangles(0.75, 0.0, 0), 0.004, WHITE)}        # level with the middle, between the cover's notches
+# 2/5 of the way from the rim to the lugs' ends (owner, 2026-12-25)
+SIGNS = {"Baserunner": Signs(0.661, stripes(0.661) + triangles(1.0, -0.0185, 28), 0.004, WHITE),
+         "LAV": Signs(0.707, triangles(0.75, 0.0, 0), 0.004, WHITE)}        # level with the middle, between the cover's notches
 METAL = {"Baserunner": baserunner_metal, "LAV": lav_metal}
 # Blender names are unique in a file, so each model numbers its attach point the way Keen's mirrored tire does (wheel001)
 DUMMY_NAMES = {"WheelBaserunner3x3": "wheel", "WheelBaserunner3x3mirrored": "wheel001", "WheelLAV3x3": "wheel002", "WheelLAV3x3mirrored": "wheel003",
