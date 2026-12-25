@@ -181,6 +181,14 @@ class Facets:
             out.append(joint / np.linalg.norm(joint, axis=1)[:, None])
         return out
 
+    def end_before(self, strips: int) -> float:
+        """Leave out the last strips, which the rim hides: the last one drawn keeps its own light. Returns where it ends."""
+        i = len(self.u) - 1 - strips
+        for level in (0, 1):
+            dr, dy = self.points[i, 2 * level:2 * level + 2] - self.points[i - 1, 2 * level:2 * level + 2]
+            self.normals[level][i] = np.array([dy, -dr]) / math.hypot(dr, dy)
+        return float(self.u[i])
+
     def at(self, u: float) -> Array:
         return np.array([np.interp(u, self.u, self.points[:, i]) for i in range(4)])
 

@@ -32,7 +32,7 @@ from shapely import LineString, Point, Polygon, box  # noqa: E402
 from shapely.affinity import scale, translate  # noqa: E402
 
 from mecanum import LODS, RollerLod, mecanum_mesh  # noqa: E402
-from parts import (BEVEL, DARK, EDGE, MOUNT, PAINT, RUBBER, STEEL, TAU, UV_PER_M, V3, WALL, WHITE, Lod, Mesh, Profile, Size, add_bolt, add_face_seam, add_lathe, add_stud,  # noqa: E402
+from parts import (BEVEL, DARK, EDGE, MOUNT, PAINT, RUBBER, STEEL, TAU, UV_PER_M, V3, WALL, WHITE, Lod, Mesh, Profile, Size, add_bolt, add_face_seam, add_back_nut, add_lathe,  # noqa: E402
                    planar_uv, simplify)
 from tire import Detail, Facets, Layout, Section, SectionSpec, Shoulder, baserunner_layout, join_flats, lav_layout, triangulate  # noqa: E402
 
@@ -86,10 +86,13 @@ def add_tire(m: Mesh, style: Style, size: Size, sec: Section, lod: Lod, turn: in
             c = facets.at(u)
             r, y = c[2] + lug * (c[0] - c[2]), c[3] + lug * (c[1] - c[3])
             spot.append((r * size.radius, y * size.radius, a))
+        shown = facets.end_before(lod.buried) - 1e-6 if lod.buried else math.inf
         level = {"top": 0, "side": 0, "floor": 1}
         scale = size.radius * UV_PER_M
         for k in range(style.pitches // 2):
             for t, zone, cell, lug in zip(patch.faces, patch.zones, patch.cells, patch.lug_centers):
+                if all(patch.points[i][0] > shown for i in t):
+                    continue
                 pts, uvs, normals = [], [], []
                 for i in t:
                     r, y, a = spot[i]
@@ -237,36 +240,38 @@ def baserunner_metal(m: Mesh, size: Size, lod: Lod) -> None:
     def sized(prof: Profile) -> Profile:
         return simplify([(r * k, y) for r, y in prof], t)
 
-    lip = [(0.470, f - 0.050), (0.482, f - 0.022), (0.499, f - 0.006), (0.506, f + 0.006), (0.503, f + 0.017), (0.493, f + 0.022),
+    lip = [(0.506, f + 0.006), (0.503, f + 0.017), (0.493, f + 0.022),
            (0.482, f + 0.018), (0.475, f + 0.006), (0.471, f - 0.012), (0.462, f - 0.030)]
     disc = [(0.448, f - 0.150), (0.432, f - 0.176), (0.318, f - 0.176), (0.300, f - 0.125), (0.262, f - 0.108),
             (0.176, f - 0.108), (0.172, f - 0.108)]
-    add_lathe(m, sized(lip + disc), PAINT, lod.turn, size)
+    near = lod.bolts != "none"
+    add_lathe(m, sized(lip + disc), PAINT, lod.turn, size)      # from the lip's widest point: the tire hides the rest
     n = max(12, lod.turn // 2)
-    if lod.bolts != "none":
+    if near:
         add_lathe(m, sized([(0.176, f - 0.120), (0.170, f - 0.075), (0.148, f - 0.070), (0.143, f - 0.110), (0.115, f - 0.112)]), DARK, n, size)
-    add_lathe(m, sized([(0.176, f - 0.112), (0.120, f - 0.112), (0.116, f - 0.010), (0.096, f + 0.012), (0.050, f + 0.022), (0.0, f + 0.024)]), STEEL, n, size)
-    if lod.bolts != "none":
+    cap = [(0.176, f - 0.112), (0.120, f - 0.112), (0.116, f - 0.010), (0.096, f + 0.012), (0.050, f + 0.022), (0.0, f + 0.024)]
+    add_lathe(m, sized(cap[1:] if near else cap), STEEL, n, size)
+    if near:
         for r, y, wide in ((0.376, f - 0.176, 0.043), (0.221, f - 0.108, 0.037)):
             for i in range(12):
                 th = TAU * i / 12
                 turn = 0.618 * i % 1 * TAU / 6                          # each one stopped at its own angle
                 add_bolt(m, (r * k * math.cos(th), r * k * math.sin(th)), y, wide * k, 0.007, turn, 12 if lod.bolts == "full" else 8, size)
-    barrel = [(0.462, -f + 0.030), (0.471, -f + 0.012), (0.482, -f - 0.018), (0.493, -f - 0.022), (0.503, -f - 0.017), (0.506, -f - 0.006), (0.499, -f + 0.006), (0.470, -f + 0.050)]
+    barrel = [(0.462, -f + 0.030), (0.471, -f + 0.012), (0.482, -f - 0.018), (0.493, -f - 0.022), (0.503, -f - 0.017), (0.506, -f - 0.006)]
     add_mount(m, [(r * k, y) for r, y in barrel], f, lod, size)
 
 
 def lav_metal(m: Mesh, size: Size, lod: Lod) -> None:
     f = size.half_width / size.radius - 0.030
-    k, t = 0.89, lod.rim_tolerance
-    add_lathe(m, simplify([(0.590, f - 0.050), (0.601, f - 0.012), (0.597, f - 0.003), (0.588, f - 0.001), (0.580, f - 0.006), (0.574, f - 0.016), (0.440, f - 0.018)], t),
+    k, t, near = 0.89, lod.rim_tolerance, lod.bolts != "none"           # close up, what the tire or cover hides is left out
+    add_lathe(m, simplify(([] if near else [(0.590, f - 0.050)]) + [(0.601, f - 0.012), (0.597, f - 0.003), (0.588, f - 0.001), (0.580, f - 0.006), (0.574, f - 0.016), (0.440, f - 0.018)], t),
               DARK, lod.turn, size)
-    notch = Notch(0.665 * k, 0.872, 0.215, 0.290) if lod.bolts != "none" else None
-    cover = [(0.665, f - 0.040), (0.665, f - 0.030), (0.615, f + 0.030), (0.0, f + 0.030)]
+    notch = Notch(0.665 * k, 0.872, 0.215, 0.290) if near else None
+    cover = ([] if near else [(0.665, f - 0.040)]) + [(0.665, f - 0.030), (0.615, f + 0.030), (0.0, f + 0.030)]
     add_lathe(m, [(r * k, y) for r, y in cover], PAINT, lod.turn, size, notch)
-    if lod.bolts != "none":
+    if near:
         add_face_seam(m, 0.297 * k, f + 0.030, 3, lod.turn, size)
-    barrel = [(0.574, -f + 0.016), (0.580, -f + 0.006), (0.588, -f + 0.001), (0.597, -f + 0.003), (0.601, -f + 0.012), (0.590, -f + 0.050)]
+    barrel = [(0.574, -f + 0.016), (0.580, -f + 0.006), (0.588, -f + 0.001), (0.597, -f + 0.003), (0.601, -f + 0.012)] + ([] if near else [(0.590, -f + 0.050)])
     add_mount(m, barrel, f, lod, size)
 
 
@@ -319,12 +324,11 @@ def add_mount(m: Mesh, lip: Profile, f: float, lod: Lod, size: Size) -> None:
     axle = [metres(*p) for p in ((0.0, -2.24), (0.27, -2.24), (0.31, -2.20), (0.31, -1.77), (0.50, -1.77), (0.55, -1.72), (0.55, -1.08), (0.60, -1.00))]
     flange = [(0.205 * k, face - 0.050), (0.238 * k, face - 0.050), (0.246 * k, face - 0.042), (0.246 * k, face - 0.004)]
     drum = [(0.250 * k, face), (0.338 * k, face), (0.352 * k, face + 0.014), (0.352 * k, floor)]
-    add_lathe(m, simplify(axle + flange + drum, t), MOUNT, lod.turn, size)
-    add_lathe(m, simplify([(0.352 * k, floor), (0.440 * k, floor), (0.462 * k, floor - 0.018)] + lip, t), PAINT, lod.turn, size)
+    add_lathe(m, simplify(axle + flange + drum, t), MOUNT, min(32, lod.turn), size)
+    add_lathe(m, simplify([(0.348 * k, floor), (0.440 * k, floor), (0.462 * k, floor - 0.018)] + lip, t), PAINT, lod.turn, size)
     if lod.bolts != "none":
-        full = lod.bolts == "full"
         for i in range(10):
-            add_stud(m, 0.293 * k, TAU * i / 10, face, 0.024 * k, 0.026, 6, 0.004 if full else 0, STEEL, size, -1)
+            add_back_nut(m, 0.293 * k, TAU * i / 10, face, 0.030 * k, size)
 
 
 # ---- styles ---------------------------------------------------------------
@@ -333,8 +337,8 @@ BASERUNNER = Style(
     "Baserunner", 32,
     SectionSpec(0.507, 0.60, Shoulder(0.045, 0.030, 0.051), Shoulder(0.034, 0.028, 0.054), 0.031, 0.848, 0.034, 0, 0.533),
     baserunner_layout,
-    [Lod(Detail(0.0040, 2, 2, "all", False, 0.0080, 0.26, 0.0070, 0.22, 0.0100), 64, 0.0015, "full", "raised", 0, True),
-     Lod(Detail(0.0080, 1, 1, "all", False, 0.0080, 0.26), 32, 0.003, "plain", "flat", 10),
+    [Lod(Detail(0.0040, 2, 2, "all", False, 0.0080, 0.26, 0.0070, 0.22, 0.0100), 64, 0.0015, "full", "raised", 0, True, buried=1),
+     Lod(Detail(0.0080, 1, 1, "all", False, 0.0080, 0.26), 32, 0.003, "plain", "flat", 10, buried=1),
      Lod(Detail(0.020, 1, 1, "main", False, 0.0), 20, 0.010, "none", "flat", 45),
      Lod(Detail(0.030, 1, 1, "none", False, 0.0), 12, 0.025, "none", "big", 110)],
     (), 1.12)
@@ -342,8 +346,8 @@ LAV = Style(
     "LAV", 20,
     SectionSpec(0.592, 0.67, Shoulder(0.055, 0.022, 0.080), Shoulder(0.044, 0.020, 0.089), 0.025, 0.880, 0.026, 0),
     lav_layout,
-    [Lod(Detail(0.0040, 1, 2, "all", True, 0.0070, 0.28, 0.0050, 0.20, 0.0090), 64, 0.0015, "full", "raised", 0, True),
-     Lod(Detail(0.0080, 1, 2, "all", False, 0.0070, 0.28, 0.0, 0.0, 0.0090), 32, 0.003, "plain", "flat", 10),
+    [Lod(Detail(0.0040, 1, 2, "all", True, 0.0070, 0.28, 0.0050, 0.20, 0.0090), 64, 0.0015, "full", "raised", 0, True, buried=1),
+     Lod(Detail(0.0080, 1, 2, "all", False, 0.0070, 0.28), 32, 0.003, "plain", "flat", 10, buried=1),
      Lod(Detail(0.020, 1, 2, "main", False, 0.0), 20, 0.010, "none", "flat", 45),
      Lod(Detail(0.030, 1, 1, "none", False, 0.0), 12, 0.025, "none", "none", 110)],
     (0.62,), 1.12)

@@ -9,7 +9,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from parts import DECALS, GROOVE, LIFT, MOUNT, PAINT, PAINT_GROOVE, STEEL, TAU, UV_PER_M, Mesh, Profile, Size, add_face_seam, add_lathe, add_stud, planar_uv, simplify
+from parts import DECALS, GROOVE, LIFT, MOUNT, PAINT, PAINT_GROOVE, TAU, UV_PER_M, Mesh, Profile, Size, add_back_nut, add_face_seam, add_lathe, planar_uv, simplify
 
 Array = np.ndarray
 ROLLER, CRADLE = "Rubber", "BlackMetal"      # the art's rollers are smooth, plain and dark
@@ -20,6 +20,7 @@ HALF_LENGTH = 0.487
 GAP = 0.062                         # half the space between the two rubber halves
 SEAM = 0.69                         # where the end piece starts, share of the half length
 WAIST, BELLY = 0.230, 0.85          # radius at the middle, and how much of the round-outline taper the rubber follows
+COLLAR = WAIST - 0.012              # radius of the collar between the halves
 NOSE = 0.010                        # how much the rounded end takes off the radius
 HUB_CORNER, HUB_HALF, HUB_CHAMFER = 0.575, 0.185, 0.040
 CAP_FRONT = 0.400
@@ -31,16 +32,21 @@ SEAM_HALF = 0.0095                  # half the width of the seam decal
 
 @dataclass
 class Disc:
-    """A round vanilla decal: its material, middle and the radius it is solid to, in the sheet's UVs."""
+    """A round vanilla decal: its material, middle and the radius it is solid to, in the sheet's UVs.
+
+    The sheet is clear just past that radius, so a shape with few sides carries it: sides, and how far their middles stand
+    past the radius, as a factor."""
     material: str
     u: float
     v: float
     radius: float
+    sides: int
+    pad: float
 
 
-END_CAP = Disc("Atlas3_Darker", 0.0930, 0.9060, 0.0815)         # Atlas3 piece 4, hub cap
-CAP_BOLT = Disc("Atlas3_Colorable", 0.96945, 0.78125, 0.0280) # Atlas3 piece 14, a domed head sunk in a ring
-SOCKET = Disc(DECALS, 0.2654, 0.98435, 0.0138)                  # Decals piece 9, hex socket head
+END_CAP = Disc("Atlas3_Darker", 0.0930, 0.9060, 0.0815, 12, 1.04)         # Atlas3 piece 4, hub cap
+CAP_BOLT = Disc("Atlas3_Colorable", 0.96945, 0.78125, 0.0280, 4, 1.08) # Atlas3 piece 14, a domed head sunk in a ring
+SOCKET = Disc(DECALS, 0.2654, 0.98435, 0.0138, 4, 1.10)                  # Decals piece 9, hex socket head
 SLOT = ("Atlas3_Colorable", (0.6274, 0.1274, 0.8726, 0.2476))   # Atlas3 piece 38, framed black slot
 RUBBER_GROOVE = "Atlas4_VeryDark"
 
@@ -118,16 +124,14 @@ def add_spun(m: Mesh, prof: Profile, mat: str, sides: int, frame: Frame, size: S
 
 
 def rubber_profile(shape: str) -> Profile:
-    """One rubber half, from the collar to the edge of its end face."""
-    h, seam, tip = HALF_LENGTH, SEAM * HALF_LENGTH, reach(HALF_LENGTH) - NOSE
+    """One rubber half, from the collar to the edge of its end face. It starts inside the collar, so no air shows between them."""
+    h, seam, tip, start = HALF_LENGTH, SEAM * HALF_LENGTH, reach(HALF_LENGTH) - NOSE, COLLAR - 0.004
     if shape == "bare":
-        return [(GAP, 0.10), (GAP, reach(0)), (0.5 * h, reach(0.5 * h)), (h - 0.03, reach(h - 0.03)), (h, tip - 0.012)]
+        return [(GAP, start), (GAP, reach(0)), (0.5 * h, reach(0.5 * h)), (h - 0.03, reach(h - 0.03)), (h, tip - 0.012)]
     end = [(h - 0.040, reach(h - 0.040) - 0.006), (h - 0.018, tip + 0.008), (h - 0.005, tip), (h, tip - 0.012)]
     band = [(t, reach(t)) for t in (seam - SEAM_HALF, seam + SEAM_HALF)]        # the seam decal lies flat on this strip
-    if shape == "plain":
-        return [(GAP, 0.10), (GAP, reach(0) - 0.010), (GAP + 0.012, reach(0)), (0.40 * h, reach(0.40 * h))] + band + [end[0], end[-1]]
-    body = [(t, reach(t)) for t in (0.24 * h, 0.40 * h, 0.55 * h)]
-    return [(GAP, 0.10), (GAP, reach(0) - 0.012), (GAP + 0.004, reach(0) - 0.004), (GAP + 0.014, reach(0))] + body + band + [(0.5 * (seam + h), reach(0.5 * (seam + h)) - 0.002)] + end
+    body = [(GAP - 0.004, start), (GAP + 0.012, reach(0)), (0.40 * h, reach(0.40 * h))]
+    return body + band + (end if shape == "full" else [end[0], end[-1]])
 
 
 def add_seam(m: Mesh, frame: Frame, size: Size, sides: int) -> None:
@@ -142,14 +146,18 @@ def add_seam(m: Mesh, frame: Frame, size: Size, sides: int) -> None:
                [tuple(float(c) for c in frame.around(a)) for _, a, _ in corners])
 
 
-def add_disc(m: Mesh, frame: Frame, along: float, radius: float, mat: str, sides: int, size: Size, decal: Disc | None = None) -> None:
-    """A flat round face across the frame's axis, or a decal just over one."""
-    angles = [TAU * i / sides for i in range(sides)]
-    pts = [to_metres(frame.point(along + (LIFT / size.radius if decal else 0.0), radius, a), size) for a in angles]
-    if decal:
-        m.face(pts, decal.material, [(decal.u + decal.radius * math.cos(a), decal.v + decal.radius * math.sin(a)) for a in angles])
-    else:
-        m.face(pts, mat, planar_uv(pts))
+def add_disc(m: Mesh, frame: Frame, along: float, radius: float, mat: str, sides: int, size: Size) -> None:
+    """A flat round face across the frame's axis."""
+    pts = [to_metres(frame.point(along, radius, TAU * i / sides), size) for i in range(sides)]
+    m.face(pts, mat, planar_uv(pts))
+
+
+def add_round_decal(m: Mesh, frame: Frame, along: float, radius: float, decal: Disc, size: Size) -> None:
+    """A round decal just over a flat face across the frame's axis. radius: where its solid part ends."""
+    corner = decal.pad / math.cos(math.pi / decal.sides)
+    angles = [TAU * (i + 0.5) / decal.sides for i in range(decal.sides)]
+    pts = [to_metres(frame.point(along + LIFT / size.radius, radius * corner, a), size) for a in angles]
+    m.face(pts, decal.material, [(decal.u + decal.radius * corner * math.cos(a), decal.v + decal.radius * corner * math.sin(a)) for a in angles])
 
 
 def add_roller(m: Mesh, i: int, size: Size, lod: RollerLod, turn: int) -> None:
@@ -159,7 +167,7 @@ def add_roller(m: Mesh, i: int, size: Size, lod: RollerLod, turn: int) -> None:
         add_spun(m, rubber_profile(lod.shape), ROLLER, lod.sides, end, size)
         add_disc(m, end, h, tip, ROLLER, lod.sides, size)
         if lod.distance < 110:
-            add_disc(m, end, h, 0.92 * tip, "", lod.sides, size, END_CAP)
+            add_round_decal(m, end, h, 0.92 * tip, END_CAP, size)
         if lod.shape != "bare":
             add_seam(m, end, size, lod.sides)
     add_collar(m, frame, size, lod)
@@ -169,27 +177,23 @@ def add_collar(m: Mesh, frame: Frame, size: Size, lod: RollerLod) -> None:
     """The ring between the rubber halves, and the cradle that holds it from the hub's side by two pins.
 
     The cradle stands proud of the rubber, so it stops at the pins and leaves the side that meets the ground clear."""
-    r = reach(0) - 0.012
+    r = COLLAR
     if lod.shape == "bare":
         add_spun(m, [(-GAP, r), (GAP, r)], CRADLE, lod.sides, frame, size)
         return
-    w, edge = GAP - 0.004, 0.007
-    add_spun(m, [(-w, 0.10), (-w, r), (edge - w, r)], MOUNT, lod.sides, frame, size)
-    add_spun(m, [(edge - w, r), (w - edge, r)], CRADLE, lod.sides, frame, size)
-    add_spun(m, [(w - edge, r), (w, r), (w, 0.10)], MOUNT, lod.sides, frame, size)
+    edge = GAP - 0.009
+    for t0, t1, mat in ((-GAP, -edge, MOUNT), (-edge, edge, CRADLE), (edge, GAP, MOUNT)):
+        add_spun(m, [(t0, r), (t1, r)], mat, lod.sides, frame, size)
     half, top, over = 0.042, reach(0) + 0.016, math.radians(8)         # the strap ends under the round bosses
     arc = (math.pi / 2 - over, 1.5 * math.pi + over)
     prof = [(-half, r - 0.01), (-half, top - 0.008), (0.008 - half, top), (half - 0.008, top), (half, top - 0.008), (half, r - 0.01)]
     add_spun(m, prof, CRADLE, max(4, lod.sides * 5 // 8), frame, size, arc)
-    for angle, order in ((arc[0], 1), (arc[1], -1)):
-        pts = [to_metres(frame.point(t, q, angle), size) for t, q in prof[::order]]
-        m.face(pts, CRADLE, planar_uv(pts), None, 20.0)
+    sides = 16 if lod.shape == "full" else 8
     for angle in (math.pi / 2, 1.5 * math.pi):
         pin = Frame(frame.origin, frame.around(angle), frame.axis)
-        add_spun(m, [(top - 0.040, 0.058), (top + 0.006, 0.058), (top + 0.012, 0.052), (top + 0.012, 0.034)], CRADLE, max(8, lod.sides // 2), pin, size)
-        add_spun(m, [(top + 0.012, 0.034), (top + 0.022, 0.034)], STEEL, max(8, lod.sides // 2), pin, size)
-        add_disc(m, pin, top + 0.022, 0.034, STEEL, max(8, lod.sides // 2), size)
-        add_disc(m, pin, top + 0.022, 0.034, "", max(8, lod.sides // 2), size, SOCKET)
+        add_spun(m, [(top - 0.040, 0.058), (top + 0.006, 0.058), (top + 0.012, 0.052)], CRADLE, sides, pin, size)
+        add_disc(m, pin, top + 0.012, 0.052, CRADLE, sides, size)
+        add_round_decal(m, pin, top + 0.012, 0.033, SOCKET, size)
 
 
 def add_block(m: Mesh, rings: list[list[Array]], mat: str, size: Size) -> None:
@@ -274,7 +278,6 @@ def add_foot(m: Mesh, frame: Frame, size: Size) -> None:
 
     under = AXIS_RADIUS - reach(0)                                     # the rubber's lowest point
     add_block(m, [ring(flat - 0.03, 0.116, 0.070), ring(under - 0.010, 0.116, 0.070), ring(under - 0.004, 0.109, 0.063)], PAINT, size)
-    add_block(m, [ring(flat, 0.096, 0.040), ring(under + 0.030, 0.096, 0.040)], PAINT, size)
 
 
 def add_cap(m: Mesh, size: Size, lod: RollerLod) -> None:
@@ -291,7 +294,7 @@ def add_cap(m: Mesh, size: Size, lod: RollerLod) -> None:
     for k in (0, 1):
         a = math.radians(CAP_BOLT_ANGLE + 180 * k)
         out = np.array([math.cos(a), math.sin(a), 0.0])
-        add_disc(m, Frame(0.278 * out, np.array([0.0, 0.0, 1.0]), out), f, 0.064, "", 24 if lod.shape == "full" else 12, size, CAP_BOLT)
+        add_round_decal(m, Frame(0.278 * out, np.array([0.0, 0.0, 1.0]), out), f, 0.064, CAP_BOLT, size)
     for k in range(8):
         add_slot(m, (k + 0.5) / 8, lod.turn, size)
 
@@ -333,10 +336,10 @@ def add_back(m: Mesh, size: Size, lod: RollerLod) -> None:
 
     axle = [metres(*p) for p in ((0.0, -2.24), (0.27, -2.24), (0.31, -2.20), (0.31, -1.77), (0.50, -1.77), (0.55, -1.72), (0.55, -1.08), (0.60, -1.00))]
     plate = [(0.215, -0.350), (0.255, -0.332), (0.262, -0.300), (0.400, -0.300), (0.414, -0.286), (0.414, -HUB_HALF)]
-    add_lathe(m, simplify(axle + plate, 0.0 if lod.shape == "full" else 0.01), MOUNT, lod.turn, size)
+    add_lathe(m, simplify(axle + plate, 0.0 if lod.shape == "full" else 0.01), MOUNT, min(32, lod.turn), size)
     if lod.shape != "bare":
         for i in range(10):
-            add_stud(m, 0.330, TAU * i / 10, -0.300, 0.026, 0.028, 6, 0.004 if lod.shape == "full" else 0, STEEL, size, -1)
+            add_back_nut(m, 0.330, TAU * i / 10, -0.300, 0.032, size)
 
 
 def mecanum_mesh(size: Size, lod: RollerLod, turn: int) -> Mesh:

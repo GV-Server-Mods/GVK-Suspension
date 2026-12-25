@@ -1,4 +1,4 @@
-"""Shared mesh building of the wheel looks: loose faces with UVs and light, spun metal and studs.
+"""Shared mesh building of the wheel looks: loose faces with UVs and light, spun metal and bolts.
 
 Lengths in tire radii unless a name says metres. The wheel's axle is Z, its outer face +Z.
 """
@@ -46,6 +46,7 @@ class Lod:
     signs: str              # stripes and triangles on the sidewall: "raised", "flat", "big" (flat, long ones only) or "none"
     distance: int           # metres where this LOD takes over
     ridges: bool = False
+    buried: int = 0         # strips at the tire's inner edge that the rim hides, left out
 
 
 @dataclass
@@ -119,25 +120,15 @@ def add_face_seam(m: Mesh, radius: float, height: float, tiles: int, sides: int,
         m.face(pts, PAINT_GROOVE, [(-a / TAU * tiles, v) for _, a, v in corners], [(0.0, 0.0, 1.0)] * 4)
 
 
-def add_stud(m: Mesh, r: float, th: float, base: float, size_: float, height: float, sides: int, bevel: float, mat: str, size: Size,
-             out: int = 1) -> None:
-    """A many-sided stud standing along the axle, out (1) or toward the suspension (-1), with a bevelled top edge."""
-    def put(pts: list[V3]) -> None:
-        pts = pts[::out]
-        m.face(pts, mat, planar_uv(pts))
-
-    c = (r * math.cos(th), r * math.sin(th))
-    def ring(rad: float, y: float) -> list[V3]:
-        return [((c[0] + rad * math.cos(th + TAU * i / sides)) * size.radius, (c[1] + rad * math.sin(th + TAU * i / sides)) * size.radius,
-                 size.middle + y * size.radius) for i in range(sides)]
-    rings = [ring(size_, base), ring(size_, base + out * (height - bevel))]
-    if bevel:
-        rings.append(ring(size_ - bevel, base + out * height))
-    for a, b in zip(rings, rings[1:]):
-        for i in range(sides):
-            j = (i + 1) % sides
-            put([a[i], a[j], b[j], b[i]])
-    put(rings[-1])
+def add_back_nut(m: Mesh, r: float, th: float, height: float, radius: float, size: Size) -> None:
+    """A nut decal lying flat on the suspension side. The sheet is clear round the washer, so one square carries it."""
+    u, v, solid = WASHER_NUT
+    pad = 1.10
+    corners = [(-1, -1), (-1, 1), (1, 1), (1, -1)]
+    cos, sin = math.cos(th), math.sin(th)
+    pts = [((r * cos + radius * pad * (x * cos - y * sin)) * size.radius, (r * sin + radius * pad * (x * sin + y * cos)) * size.radius,
+            size.middle + height * size.radius - LIFT) for x, y in corners]
+    m.face(pts, DECALS, [(u + solid * pad * x, v + solid * pad * y) for x, y in corners])
 
 
 def add_bolt(m: Mesh, at: tuple[float, float], base: float, radius: float, height: float, turn: float, sides: int, size: Size) -> None:
@@ -149,5 +140,5 @@ def add_bolt(m: Mesh, at: tuple[float, float], base: float, radius: float, heigh
     for pts in [[low[i - 1], low[i], top[i], top[i - 1]] for i in range(sides)] + [top]:
         m.face(pts, STEEL, planar_uv(pts))
     u, v, r = WASHER_NUT
-    lift = 0.0015 / size.radius
+    lift = LIFT / size.radius
     m.face(ring(radius, base + height + lift), DECALS, [(u + r * math.cos(TAU * i / sides), v + r * math.sin(TAU * i / sides)) for i in range(sides)])
