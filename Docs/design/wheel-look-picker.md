@@ -1,7 +1,7 @@
 ---
 title: Wheel look picker (players choose a wheel's look on the suspension)
 covers:
-  - Content/Data/Scripts/WheelLook/*.cs
+  - ModScripts/WheelLook/*.cs
   - Content/Data/EntityComponents_WheelLook.sbc
   - Source/WheelLooks/scripts/*.py
   - Content/Models/WheelBaserunner*.mwm
@@ -11,7 +11,7 @@ covers:
 
 # Wheel look picker: design
 
-Status 2026-12-25: **large 3x3 models of all three wheels built, for the owner to look at; other sizes and the script not started** (hub [#922](https://github.com/GV-Server-Mods/GVK-Settings/issues/922)). Checked against Tank Tracks v1.1.6 (Workshop 3208995513, `Data/Scripts/TankTracks`) and the decompiled game code, 1.211.019. None of it has been tested in game. [HARD] = read in source, [SOFT] = inferred.
+Status 2026-12-25: **the list works for the large 3x3 wheels, with all three looks; the 1x1, 2x2, 5x5 and small-grid models are not started** (hub [#922](https://github.com/GV-Server-Mods/GVK-Settings/issues/922)). Checked against Tank Tracks v1.1.6 (Workshop 3208995513, `Data/Scripts/TankTracks`) and the decompiled game code, 1.211.019. [HARD] = read in source, [SOFT] = inferred.
 
 ## Goal
 
@@ -22,9 +22,9 @@ Status 2026-12-25: **large 3x3 models of all three wheels built, for the owner t
 
 ## What the player sees
 
-- **Terminal:** a "Wheel look" dropdown on every 1x1 to 5x5 suspension, Keen's included, on both grid sizes: "Stock" first, then "Baserunner", "LAV" and "Mecanum". The game doesn't tell a mod which block a list is drawn for (`IMyTerminalControlCombobox.ComboBoxContent`) [HARD], so every style must exist in every size. The tooltip says that a track overrides the choice.
+- **Terminal:** a "Wheel look" dropdown, last in the suspension's settings: "Stock" first, then "Baserunner", "LAV" and "Mecanum". It shows only on suspensions whose wheel has looks: today every large 3x3 one, regular and offroad, Keen's included; the goal is every 1x1 to 5x5 on both grid sizes. The game doesn't tell a mod which block a list is drawn for (`IMyTerminalControlCombobox.ComboBoxContent`) [HARD], so a size gets the list once all three styles exist in it. Several suspensions can be set at once. The tooltip says that a track hides the choice.
 - **Stock** is the wheel the suspension block builds. The offroad tire (Wasteland DLC) is never a choice on another block (owner, 2026-12-25: "I dont want to allow players that dont own the wasteland DLC to be able to pick those wheels on vanilla-style suspension blocks").
-- **On a track:** the track's wheels show whatever is picked. A choice made while the track is on is saved, and shows when the track comes off (owner, 2026-12-25: "if you add a suspension track then that needs to override anything set in this selector").
+- **On a track:** the track's wheels show whatever is picked. A track that keeps the tires (Digi's over-the-tire design) shows the stock tires. A choice made while the track is on is saved, and shows when the track comes off (owner, 2026-12-25: "if you add a suspension track then that needs to override anything set in this selector").
 - **Saved on the suspension:** the choice belongs to the suspension, not the wheel, so it stays when a wheel is swapped or destroyed.
 - **Who can change it:** whoever can open the suspension's terminal (owner and faction share), the same as any other terminal setting.
 - **Under construction:** a wheel that is not fully built shows its stock build-stage model. The chosen look appears when the wheel is finished.
@@ -33,26 +33,30 @@ Status 2026-12-25: **large 3x3 models of all three wheels built, for the owner t
 
 - **The swap** is the call Tank Tracks makes [HARD, `Roller.cs:126-145`]: `RefreshModels(newModel, currentColliderPath)` on the wheel, then re-adding its render objects. Passing the wheel's current collision file keeps the physics untouched.
 - **Players only.** The swap runs on each player's game; the dedicated server never swaps (Tank Tracks does the same: `IsPlayer = !IsDS`, `TankTracksMod.cs:81`).
-- **Sync:** the client sends the choice to the server, and the server saves it in the suspension's mod storage and sends it to every player. A player who joins later gets it with the grid [SOFT: mod storage travels in the block's object builder; Tank Tracks relies on the same thing for saved tracks]. Mod storage needs its GUID declared in an EntityComponents SBC file, or it is not saved.
+- **Sync:** the client sends the choice to the server, and the server checks that the player may use the suspension, saves the choice in its mod storage and sends it to every player. A refused player gets the old choice back. A player who joins later gets it with the grid, because mod storage travels in the block's object builder. Mod storage needs its GUID declared in an EntityComponents SBC file, or it is not saved.
 - **Staying applied:** the game rebuilds the wheel's model on painting, build stages, merging and grid changes, and fires `OnModelRefresh` each time [HARD, `MyEntity.cs:2118-2192`]. The script listens on each wheel and applies the look again. It also listens to the suspension's attach event so a new wheel gets the look.
+- **No updates:** the script runs on events only, so an idle suspension costs nothing.
+- **When the list is added:** not before the first suspension exists. If a mod adds a control to a block type earlier, the game takes that type's controls as made and leaves out all of its own [HARD, `MyTerminalControlFactory.AreControlsCreated`; seen in setk].
 - **Whitelist:** all of it is allowed in mods [HARD]: `IMyEntity.RefreshModels`, `MyEntity.OnModelRefresh`, `IMySlimBlock.CalculateCurrentModel`, terminal combobox controls on `IMyMotorSuspension`, and `MyAPIGateway.Multiplayer` secure messages. Tank Tracks uses each of them.
 
 ## Working with Tank Tracks
 
-Both mods listen to the same wheel event, and each would put its own model back when the other changes it. Two mods that both insist can bounce off each other until the stack overflows, which crashes the game with nothing in the log (the failure behind hub #345). Four rules keep the two mods from fighting:
+Both mods listen to the same wheel event, and each would put its own model back when the other changes it. Two mods that both insist can bounce off each other until the stack overflows, which crashes the game with nothing in the log (the failure behind hub #345). Five rules keep the two mods from fighting:
 
-1. **The track wins.** The script asks the Tank Tracks API whether the wheel belongs to a track (`GetTrackIdFromBlockId`, which covers both the suspension and the wheel [HARD, `Roller.cs:543-547`, `Track.cs:460-473`]). If it does, it does nothing. On the API's track-removed callback (`RegisterTrackRemoved`), which Tank Tracks sends after it has let go of the wheels [HARD, `TrackHandler.cs:203-212`], it applies the player's choice again.
+1. **The track wins.** The script asks the Tank Tracks API whether the wheel belongs to a track (`GetTrackIdFromBlockId`, which covers both the suspension and the wheel [HARD, `Roller.cs:543-547`, `Track.cs:460-473`]). If it does, the script never shows a pick. On the API's track-removed callback (`RegisterTrackRemoved`), which Tank Tracks sends after it has let go of the wheels [HARD, `TrackHandler.cs:203-212`], it applies the player's choice again.
 2. **Only replace the stock model.** Tank Tracks swaps each wheel in the track's constructor, before it lists the wheel as part of a track [HARD, `Track.cs:316-320` runs before `SaveToBlock` at `TrackHandler.cs:112`], so rule 1 alone misses that first swap. The script acts only when the wheel shows its default model (`CalculateCurrentModel`) or a look this script put there. Any other model means another mod changed it, so the script leaves it alone. When a track is removed, Tank Tracks puts the default model back [HARD, `Roller.cs:107-118`], and rule 2 lets the script apply the choice again.
 3. **A loop guard per wheel.** The script skips the event its own swap fires, keyed by the wheel's entity ID. Tank Tracks v1.1.6 guards its own swaps the same way (`Roller.cs:63`).
 4. **Built wheels only** (see "Under construction" above), so the script never fights the game over build-stage models.
+5. **Stock under a track that keeps the tires.** On the track-created callback the script puts the stock tire back if a look still shows, so a pick never shows on a track.
 
-A destroyed track (rather than a removed one) leaves Tank Tracks' wheels showing [HARD, `Roller.cs:113`]. The removed callback fires for it too [HARD, `TrackHandler.cs:541-544`], so there the script puts back the player's choice, or the stock model. This is the one exception to rule 2.
+A destroyed track (rather than a removed one) leaves Tank Tracks' wheels showing [HARD, `Roller.cs:113`]. The removed callback fires for it too [HARD, `TrackHandler.cs:541-544`], so there the script puts back the player's choice, or the stock model. This is the one exception to rule 2. Digi's client API class keeps both track callbacks private, so `TankTracksLink.cs` reads the three calls the script needs from the framework's message itself.
 
-**Track size:** Tank Tracks picks a track's main wheel by width plus radius and reads the width from the model on screen [HARD, `Roller.cs:519-522`, `Track.cs:166-190`]. `TankTracks.ini` already fixes every tire's `Radius`; the build adds a fixed `Width` for the 2x2, 3x3 and 5x5 tires, so a look can't give players and the server different main wheels.
+**Track size:** Tank Tracks picks a track's main wheel by width plus radius and reads the width from the model on screen [HARD, `Roller.cs:519-522`, `Track.cs:166-190`]. `TankTracks.ini` already fixes every tire's `Radius`; the 3x3 tires also have a fixed `Width`, their stock 4.605 m (offroad 4.799 m), so a look can't give players and the server different main wheels. On screen the looks measure 4.71 to 4.76 m. The 2x2 and 5x5 tires need the same line when their looks are made.
 
 ## Looks
 
-- A table in the script lists the new looks for each wheel subtype, with one model path per look (plus a mirrored path where the wheel has a mirrored variant).
+- `WheelLookTable.cs` lists the looks and the wheel subtypes that have them. A look's model is `Models\Wheel<look><size>.mwm`, so a new size needs its models, one line per wheel in that table, and a `Width` in `TankTracks.ini`.
+- A look is saved by its place in the list, so new looks go at the end and none is ever removed or moved.
 - **Every look must match the stock tire's size** (diameter and width). A look that is too big or too small floats or sinks visibly.
 - **Not a look: the GVK track wheels.** They are drawn smaller than the tires to fit under the treads and hover 0.24 to 0.51 m with no track ([gvk-treads.md](gvk-treads.md)); the owner left them out (2026-12-25).
 - Every look is a new model in Blender, with LODs and a mirrored copy where its tread has a direction. Build-stage models are not needed (rule 4).
@@ -128,20 +132,15 @@ Lettering ships on both wheels, and both were signed off to model (owner, 2026-1
 
 Settled by the owner on 2026-12-25: three new styles (Baserunner, LAV and Mecanum), no offroad tire in the list, no hovering track wheel, a track always wins.
 
-## Build and test
+## Tests
 
-1. Script (`Content/Data/Scripts/WheelLook/`): the terminal control, the look table, the swap with rules 1 to 4, network messages, and mod storage. Tank Tracks API files copied in per its `API/for modders.txt`.
-2. `EntityComponents_WheelLook.sbc` declaring the mod storage GUID.
-3. A fixed `Width` for the 2x2, 3x3 and 5x5 tires in `TankTracks.ini`.
-4. MDK2 build, then check the deployed copy.
-5. setk scenarios, using the test helper's `track` and `untrack` commands, on a joined player's game as well as the server:
-   - Pick a look, build a track: the track's wheel shows. Remove the track: the picked look is back, with no relog.
-   - Change the pick while the track is on: the track's wheel stays, and the new pick shows after the track is removed.
-   - Destroy a track instead of removing it: the picked look comes back.
-   - The pick survives a save and reload and a projection; wheel collision doesn't change.
-6. In game, on a dedicated server with two players:
-   - Pick a look on one player; the other sees it at once, and a player who joins later sees it too.
-   - Paint the wheel, grind it to a build stage and weld it back: the look stays, and the game does not crash.
-   - Build a track over picked wheels: the track's look shows. Remove the track: the picked look comes back.
-   - Speed and ride height are the same for every look.
-   - Restart the server: the choice is still there.
+`setk test <name>` runs these in the game's engine; the track ones use the test helper's `track` and `untrack` commands.
+
+| Scenario | What it proves |
+|---|---|
+| `wheel-look` | The list shows on 3x3 suspensions only, beside all of Keen's own settings; every look shows, left and right, with the stock collision; it stays through paint, grinding and welding, a save and reload, and a new wheel; Stock brings the stock wheel back |
+| `wheel-look-tracks` | A track's wheels, or the stock tires under an over-the-tire track, hide the pick; a pick made on a track waits; the pick returns when the track is removed or breaks, also after a reload |
+| `wheel-look-players`, `wheel-look-players-dedicated` | A pick reaches the other player both ways, a player who joins later sees it, and a player without access can't change it |
+| `wheel-look-projector` | A suspension welded from a projection keeps its look |
+
+In game (the season test runbook in the GVK wiki has the steps): how the wheels look on a rover, and the list in the terminal.

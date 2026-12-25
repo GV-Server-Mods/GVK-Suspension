@@ -1,0 +1,12 @@
+# A suspension welded from a projection keeps the wheel look of the blueprint (hub #922)
+clear
+set world GameMode=Creative
+build src LargeBlockArmorBlock@0,0,0 LargeBlockBatteryBlock@0,1,0 Suspension3x3@1,0,0:Right,Up at=space station noplate
+until src/Suspension attached=true within=20
+set src/Suspension GVK_WheelLook=2
+build p LargeBlockBatteryBlock@0,0,0 LargeProjector@1,0,0 at=src+0,40,0 station noplate
+until p/Projector working=true within=5
+project p/Projector src offset=0,1,0
+until p/Projector buildable>0 within=10
+project p/Projector build instant
+until p/Suspension GVK_WheelLook=2 within=5

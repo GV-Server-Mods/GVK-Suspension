@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <EntityComponents>
+    <!-- Mod storage key for the "Wheel look" list: the look a player picked, saved on the suspension (ModScripts/WheelLook/WheelLookBlock.cs). -->
+    <EntityComponent xsi:type="MyObjectBuilder_ModStorageComponentDefinition">
+      <Id>
+        <TypeId>ModStorageComponent</TypeId>
+        <SubtypeId>GVK_WheelLook</SubtypeId>
+      </Id>
+      <RegisteredStorageGuids>
+        <guid>1BF12DA5-C732-4FD8-907C-85446D067C0B</guid>
+      </RegisteredStorageGuids>
+    </EntityComponent>
+  </EntityComponents>
+</Definitions>

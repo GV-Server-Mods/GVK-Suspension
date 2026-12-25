@@ -6,7 +6,7 @@ The suspensions, wheels and tank tracks of the **GV: Deserts of Kharak (GVK)** s
 - **Vanilla suspension models stay untouched.** Track wheels are shown by swapping the wheel model per track style, never by editing a suspension block.
 - **One track, one tread line.** Every GVK wheel size reports a radius that lets one tread drop fit a mixed track.
 - **Visual swaps keep the original tire.** A swapped wheel keeps its tire's collision, grip and radius, so a swap never changes how a vehicle drives.
-- **Few blocks, many looks.** The track look is picked in the Tank Tracks builder, not with extra suspension blocks.
+- **Few blocks, many looks.** The track look is picked in the Tank Tracks builder and the wheel look in the suspension's terminal, not with extra suspension blocks.
 
 ## Requirements
 - Digi's Tank Tracks: Framework & API (3208995513) and Builder (3209005014), both set as required items on the Workshop page. The wheel swap needs the Framework's swap crash fix ([gvk-treads.md](Docs/design/gvk-treads.md)).
@@ -24,6 +24,7 @@ The suspensions, wheels and tank tracks of the **GV: Deserts of Kharak (GVK)** s
 | `Content/Data/` | Block, category, variant group, Home tab position and icon SBCs, and `TankTracks.ini` |
 | `Content/Models/` | Suspension, wheel, track wheel and tread models |
 | `Content/Textures/` | Block and track design icons |
+| `ModScripts/WheelLook/` | The "Wheel look" list's script |
 | `Docs/design/` | Design docs |
 | `Source/` | Blender sources and review renders (not tracked) |
 
@@ -35,7 +36,7 @@ The suspensions, wheels and tank tracks of the **GV: Deserts of Kharak (GVK)** s
 | --- | --- |
 | [gvk-treads.md](Docs/design/gvk-treads.md) | The Kharak Tread, Kharak Double Tread and Rubber Track, their wheels and every Tank Tracks value |
 | [track-wheel-swap.md](Docs/design/track-wheel-swap.md) | Track wheels shown by swapping the wheel model, and the suspension blocks that swap |
-| [wheel-look-picker.md](Docs/design/wheel-look-picker.md) | Plan for a terminal list that changes how a suspension's wheel looks (not built) |
+| [wheel-look-picker.md](Docs/design/wheel-look-picker.md) | The "Wheel look" list in the suspension's terminal, its script and its wheel models (large 3x3 so far) |
 | [icons.md](Docs/design/icons.md) | The full-color block icons and how they are rendered with SEUT |
 
 ## Quick links

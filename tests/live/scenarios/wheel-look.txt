@@ -1,0 +1,51 @@
+# The "Wheel look" list on 3x3 suspensions (hub #922): every look shows on the wheel, and stays through paint, grinding, a new wheel and a reload
+clear
+build r LargeBlockArmorBlock@0,0,0 LargeBlockArmorBlock@0,0,1 LargeBlockArmorBlock@0,0,2 LargeBlockArmorBlock@0,0,3 LargeBlockArmorBlock@0,0,4 LargeBlockBatteryBlock@0,1,0 Suspension3x3@1,0,0:Right,Up Suspension3x3mirrored@-1,0,0:Left,Up OffroadSuspension3x3@1,0,4:Right,Up Suspension1x1mirrored@-1,0,4:Left,Up at=space ship noplate
+until r/Suspension attached=true within=20
+# The suspension's own controls are all still there: a control added too early makes the game leave them out
+expect r/Suspension controls~Strength controls~Height controls~GVK_WheelLook
+expect "r/=Wheel Suspension 3x3 Right" GVK_WheelLook=0 looklist=true
+expect "r/=Offroad Wheel Suspension 3x3 Right" looklist=true
+expect "r/=Wheel Suspension 1x1 Left" looklist=false
+expect */=RealWheel model~WheelSuspension3x3.mwm collisionmodel~WheelSuspension3x3.mwm
+set r/Suspension GVK_WheelLook=1
+expect */=RealWheel model~WheelBaserunner3x3.mwm collisionmodel~WheelSuspension3x3.mwm
+expect */=RealWheelmirrored model~WheelBaserunner3x3mirrored.mwm
+expect */=OffroadRealWheel model~WheelBaserunner3x3.mwm collisionmodel~WheelSuspension3x3_Racing.mwm
+expect */=RealWheel1x1mirrored model~WheelSuspension1x1mirrored.mwm
+expect "r/=Wheel Suspension 1x1 Left" GVK_WheelLook=0
+set r/Suspension GVK_WheelLook=2
+expect */=RealWheel model~WheelLAV3x3.mwm
+expect */=RealWheelmirrored model~WheelLAV3x3mirrored.mwm
+set r/Suspension GVK_WheelLook=3
+expect */=RealWheel model~WheelMecanum3x3.mwm
+expect */=RealWheelmirrored model~WheelMecanum3x3mirrored.mwm
+# a number that is no look changes nothing
+set "r/=Wheel Suspension 3x3 Right" GVK_WheelLook=1
+expect */=RealWheel model~WheelBaserunner3x3.mwm
+# paint puts the stock model back inside the game, and the look returns with it
+set */=RealWheel color=0.5,0.2,-0.1
+until */=RealWheel color=0.5,0.2,-0.1 within=3
+expect */=RealWheel model~WheelBaserunner3x3.mwm
+# a wheel ground down to a build stage shows the stage, and the look when it is welded up
+construct */=RealWheel grind amount=2000
+until */=RealWheel model~WheelSuspension3x3Construction_1.mwm within=3
+construct */=RealWheel weld amount=100000
+until */=RealWheel model~WheelBaserunner3x3.mwm within=3
+save
+reload
+until r/Suspension attached=true within=20
+expect "r/=Wheel Suspension 3x3 Right" GVK_WheelLook=1
+expect "r/=Wheel Suspension 3x3 Left" GVK_WheelLook=3
+until */=RealWheel model~WheelBaserunner3x3.mwm within=5
+until */=RealWheelmirrored model~WheelMecanum3x3mirrored.mwm within=5
+# a new wheel on the same suspension takes its look
+remove */=RealWheel
+until "r/=Wheel Suspension 3x3 Right" attached=false within=5
+press "r/=Wheel Suspension 3x3 Right" "Add Top Part"
+until "r/=Wheel Suspension 3x3 Right" attached=true within=10
+construct */=RealWheel weld amount=100000
+expect */=RealWheel model~WheelBaserunner3x3.mwm
+set r/Suspension GVK_WheelLook=0
+expect */=RealWheel model~WheelSuspension3x3.mwm
+expect */=RealWheelmirrored model~WheelSuspension3x3mirrored.mwm
