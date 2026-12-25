@@ -324,7 +324,7 @@ BASERUNNER = Style(
      Lod(Detail(0.0080, 1, 1, "all", True, 0.0080, 0.26, 0.0070, 0.22, 0.0100), 32, 0.003, "plain", "outline", 10),
      Lod(Detail(0.020, 1, 1, "main", False, 0.0), 20, 0.010, "none", "none", 45),
      Lod(Detail(0.030, 1, 1, "none", False, 0.0), 12, 0.025, "none", "none", 110)],
-    (0.775, 0.575), True, 1.12)
+    (0.805, 0.605), True, 1.12)
 LAV = Style(
     "LAV", 20,
     SectionSpec(0.592, 0.67, Shoulder(0.055, 0.022, 0.080), Shoulder(0.044, 0.020, 0.089), 0.025, 0.880, 0.026, 0),
@@ -334,7 +334,7 @@ LAV = Style(
      Lod(Detail(0.020, 1, 2, "main", False, 0.0), 20, 0.010, "none", "flat", 45),
      Lod(Detail(0.030, 1, 1, "none", False, 0.0), 12, 0.025, "none", "none", 110)],
     (0.62,), False, 1.12)
-WORDS = {"Baserunner": Words("TERRA-TRACK HD", 0.102, 1.0, 0.20, 0.22, 0.675, (90, -90), 0.010, RUBBER),
+WORDS = {"Baserunner": Words("TERRA-TRACK HD", 0.102, 1.0, 0.20, 0.22, 0.705, (90, -90), 0.010, RUBBER),
          "LAV": Words("TERRA-TRACK AT", 0.078, 0.95, 0.20, 0.20, 0.755, (143, -37), 0.004, WHITE)}
 METAL = {"Baserunner": baserunner_metal, "LAV": lav_metal}
 # Blender names are unique in a file, so each model numbers its attach point the way Keen's mirrored tire does (wheel001)
