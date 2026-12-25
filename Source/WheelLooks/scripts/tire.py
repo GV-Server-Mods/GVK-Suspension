@@ -11,7 +11,7 @@ import numpy as np
 from mathutils import Vector
 from mathutils.geometry import delaunay_2d_cdt
 from shapely import LineString, Point, Polygon, box, prepare
-from shapely.affinity import translate
+from shapely.affinity import scale, translate
 from shapely.geometry.base import BaseGeometry
 from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
@@ -303,6 +303,20 @@ class Layout:
             self._point = size[..., 0] < 1e-7                           # two corners in one place say nothing
             self._quads, self._in = quads, np.stack([-side[..., 1], side[..., 0]], 2) / np.maximum(size, 1e-9)
 
+    def enlarged(self, grow: float) -> "Layout":
+        """The same pattern drawn bigger. Heights are shares of the lug height, so slopes flatten.
+        Rounded, so corners that shared a place still do."""
+        if grow == 1.0:
+            return self
+
+        def cells(old: list[Cell]) -> list[Cell]:
+            return [replace(c, corners=np.round(c.corners * grow, 7), start=c.start * grow, slope=c.slope / grow) for c in old]
+
+        def shape(old: BaseGeometry) -> BaseGeometry:
+            return scale(old, grow, grow, origin=(0, 0))
+
+        return Layout(self.pitch * grow, cells(self.grooves), [(shape(g), h) for g, h in self.floors], cells(self.bars), [shape(g) for g in self.lugs])
+
     def cell(self, p: Array, slack: float) -> Cell | None:
         if not self.cells:
             return None
@@ -371,15 +385,17 @@ def line_offsets(points: list[Array]) -> tuple[Array, Array]:
     return d, left(d)
 
 
-def baserunner_layout(pitch: float, u_end: float, d: Detail, depth: float) -> Layout:
-    """Owner's markup (2026-12-25): square outer grooves with a tear-duct point, and a V of slots per pitch."""
+def baserunner_layout(pitch: float, u_end: float, d: Detail, depth: float, spread: float) -> Layout:
+    """Owner's markup (2026-12-25): square outer grooves with a tear-duct point, and a V of slots per pitch.
+
+    On a wider tire (spread) both reach further out in proportion."""
     if d.grooves == "none":
         return Layout(pitch)
     wall, run, far = 0.011, 0.038, u_end + 0.10
     high_a = 0.236 * pitch                                                             # half the groove's width at the lug tops
     low_a = -high_a
-    slot = np.array([[0.037, -0.29 * pitch], [0.078, 0.29 * pitch]])                   # a middle slot's center line
-    tip = np.array([0.152, low_a - 0.20 * pitch])                                      # the point stops short of the middle slots
+    slot = np.array([[0.037 * spread, -0.29 * pitch], [0.078 * spread, 0.29 * pitch]])                   # a middle slot's center line
+    tip = np.array([0.152 * spread, low_a - 0.20 * pitch])                                      # the point stops short of the middle slots
     lean = (slot[1] - slot[0]) / (slot[1, 1] - slot[0, 1])                             # the inner edge runs parallel to them
     top = tip + lean * (high_a - tip[1])
     _, ramp_in = line_offsets([top, tip])
@@ -433,8 +449,10 @@ def slope_cell(low: list[Array], high: list[Array], heights: tuple[float, float]
     return Cell(np.array([a, b, c, d]), zone, a, t, left(t), heights[0], rise / wide, math.hypot(wide, rise * depth) / wide)
 
 
-def lav_layout(pitch: float, u_end: float, d: Detail, depth: float) -> Layout:
-    """Owner's markup (2026-12-25): x is a fraction of the tread's half width, y runs in pitches up the V's arms."""
+def lav_layout(pitch: float, u_end: float, d: Detail, depth: float, spread: float) -> Layout:
+    """Owner's markup (2026-12-25): x is a fraction of the 3x3 tread's half width, y runs in pitches up the V's arms.
+
+    On a wider tire (spread) the arms get longer at the same angle; the diamonds and shoulder lugs keep their shape."""
     if d.grooves == "none":
         return Layout(pitch)
     edge, s = 0.385, 1.364
@@ -442,13 +460,13 @@ def lav_layout(pitch: float, u_end: float, d: Detail, depth: float) -> Layout:
     def at(x: float, y: float) -> tuple[float, float]:
         return x * edge, -y * pitch
 
-    lines = [[at(0, 0), at(1, -s), at(1.6, -s)]]                 # V arm and its run down the side
+    lines = [[at(0, 0), at(spread, -s * spread), at(spread + 0.6, -s * spread)]]                 # V arm and its run down the side
     if d.grooves == "all":
         lines += [[at(0, 0), at(0, 0.15)],                                          # link down from the point
                   [at(0, 0.15), at(0.284, 1 - s * 0.284)],                          # diamond roof
                   [at(0, 0.61), at(0.123, 1 - s * 0.123)],                          # small diamond above the next point
-                  [at(0.119, 0.5 - s * 0.119), at(1, 0.5 - s), at(0.86, -s * 0.86)],    # second valley, then back round a small shoulder lug
-                  [at(1, 0.5 - s), at(1.6, 0.5 - s)]]                               # and on down the side
+                  [at(0.119, 0.5 - s * 0.119), at(spread, 0.5 - s * spread), at(spread - 0.14, -s * (spread - 0.14))],    # second valley, then back round a small shoulder lug
+                  [at(spread, 0.5 - s * spread), at(spread + 0.6, 0.5 - s * spread)]]                               # and on down the side
     floor_half, mouth_half = (0.0105, 0.0235) if d.grooves == "all" else (0.012, 0.030)
     wall = mouth_half - floor_half
     one = []
@@ -457,7 +475,7 @@ def lav_layout(pitch: float, u_end: float, d: Detail, depth: float) -> Layout:
             one.append(ln.buffer(mouth_half, cap_style="flat", join_style="mitre", mitre_limit=4))
         if path[0][0] == 0 and path[1][0] != 0:                                                         # square the joint on the center line
             one.append(LineString([(-path[1][0], path[1][1])] + path).buffer(mouth_half, cap_style="flat", join_style="mitre", mitre_limit=4))
-    net = tidy(unary_union([translate(g, 0, k * pitch) for g in one for k in range(-4, 7)]))
+    net = tidy(unary_union([translate(g, 0, k * pitch) for g in one for k in range(-4, 6 + math.ceil(s * (spread - 0.4)))]))
 
     rings = [Ring(0, 1 - d.drop)]
     if d.chamfer:
@@ -480,7 +498,7 @@ def lav_layout(pitch: float, u_end: float, d: Detail, depth: float) -> Layout:
     floors = [(unary_union(beds), 0.0)]
     bars: list[Cell] = []
     if d.bars:
-        bars = wear_bars([at(0.44, -s * 0.44), at(0.46, 0.5 - s * 0.46)], (edge, s * pitch), pitch, d, wall, floor_half, depth)
+        bars = wear_bars([at(0.44 * spread, -s * 0.44 * spread), at(0.46 * spread, 0.5 - s * 0.46 * spread)], (edge, s * pitch), pitch, d, wall, floor_half, depth)
     lugs = [Polygon(r) for part in getattr(net, "geoms", [net]) for r in part.interiors]
     return Layout(pitch, cells, floors, bars, [g for g in lugs if g.bounds[2] < u_end])
 
@@ -609,7 +627,7 @@ def triangulate(layout: Layout, facets: Facets, d: Detail) -> Patch:
         for i in range(2 * splits + 1):
             a = lo + i * p / splits
             line([(start, a), (u_max, a)])
-    slopes = unary_union([Polygon(c.corners) for c in layout.cells])
+    slopes = unary_union([Polygon(c.corners.round(9)) for c in layout.cells])          # else one closing to a point can cross itself
     for i in range(2 * d.splits):
         tops = LineString([(0, lo + i * p / d.splits), (facets.u_lug_end, lo + i * p / d.splits)]) - slopes
         for part in getattr(tops, "geoms", [tops]) if i % d.splits else []:

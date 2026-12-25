@@ -1,6 +1,6 @@
 """Build the wheel look models (Docs/design/wheel-look-picker.md) as SEUT scenes in one .blend.
 
-    blender -b --python build.py -- <out.blend> [--shapely <folder>] [--only Baserunner|LAV|Mecanum]
+    blender -b --python build.py -- <out.blend> [--shapely <folder>] [--only Baserunner|LAV|Mecanum] [--size 1x1|2x2|3x3|5x5]
 
 Blender keeps the add-ons on (no --factory-startup): SEUT makes the scenes. The wheel's axle is Blender Z, its outer
 face +Z, as in Keen's tires. The plain model is the right-hand wheel (Keen's "Wheel Suspension 3x3 Right"); the
@@ -23,6 +23,7 @@ ARGS = argparse.ArgumentParser()
 ARGS.add_argument("out")
 ARGS.add_argument("--shapely", default="")
 ARGS.add_argument("--only", default="")
+ARGS.add_argument("--size", default="3x3")
 OPT = ARGS.parse_args(sys.argv[sys.argv.index("--") + 1:])
 sys.path[:0] = [p for p in (str(Path(__file__).parent), OPT.shapely) if p]
 
@@ -39,7 +40,13 @@ from tire import Detail, Facets, Layout, Section, SectionSpec, Shoulder, baserun
 CONTENT = Path(__file__).resolve().parents[3] / "Content"
 MATERIALS = r"C:\SE_Assets\Materials\Materials.blend"
 ZONE_MATERIAL = {"top": RUBBER, "side": RUBBER, "floor": RUBBER, "wall": WALL, "edge": EDGE, "foot": WALL, "bar": RUBBER, "corner": WALL}
-SIZES = [Size("3x3", 3.85, 1.588, 0.8765, -1.711, 0.659, 3.4)]
+SIZES = {s.name: s for s in (
+    Size("1x1", 1.286, 1.088, 0.091, -1.901, [(0.0, -2.24), (0.12, -2.24), (0.14, -2.215), (0.14, -2.07), (0.235, -2.07), (0.255, -2.05), (0.255, -1.25)], 1.45),
+    Size("2x2", 2.567, 1.059, 0.584, -1.129, [(0.0, -1.49), (0.18, -1.49), (0.207, -1.465), (0.207, -1.18), (0.333, -1.18), (0.367, -1.147), (0.367, -0.72), (0.40, -0.667)]),
+    Size("3x3", 3.85, 1.588, 0.8765, -1.711, [(0.0, -2.24), (0.27, -2.24), (0.31, -2.20), (0.31, -1.77), (0.50, -1.77), (0.55, -1.72), (0.55, -1.08), (0.60, -1.00)]),
+    Size("5x5", 6.335, 3.334, 0.768, -4.071, [(0.0, -5.05), (0.52, -5.05), (0.58, -4.97), (0.58, -4.30), (0.87, -4.30), (0.92, -4.23), (0.92, -3.20), (1.0, -3.05)]))}
+DUMMY_SIZE = 0.659          # Keen's attach point, the same on every wheel
+COLLISION = 0.88312           # the stock collision's radius, share of the tire's
 
 
 # ---- tire -----------------------------------------------------------------
@@ -59,10 +66,14 @@ class Style:
         extra = size.half_width * (self.wider - 1)
         return replace(size, half_width=size.half_width + extra, middle=size.middle + extra)
 
+    def count(self, size: Size) -> int:
+        """Pitches round the tire, an even number since two make a tile."""
+        return 2 * round(self.pitches / size.grow / 2)
+
 
 def spec(style: Style, size: Size) -> SectionSpec:
     s = style.section
-    return replace(s, half_width=size.half_width / size.radius)
+    return replace(s, half_width=size.half_width / size.radius, lug_height=s.lug_height * style.pitches / style.count(size))
 
 
 def skin(style: Style, sec: Section, lod: Lod) -> Facets:
@@ -75,11 +86,13 @@ def add_tire(m: Mesh, style: Style, size: Size, sec: Section, lod: Lod, turn: in
     """turn: 1 for the right-hand wheel, -1 mirrored.
 
     The rubber textures show a line where they repeat, so no repeat runs down the middle or across a free-standing lug."""
-    pitch = TAU / style.pitches
+    count = style.count(size)
+    pitch, grow = TAU / count, style.pitches / count
     uv_turn = round(TAU * size.radius * UV_PER_M) / TAU                 # whole tiles round the tire, so the UVs close
+    tread = 1 + 1.2 * (size.spread / style.wider - 1)                   # its width against the 3x3's: the shoulders take the same share
     for side in (1, -1):                                                # 1 = outer face
         facets = skin(style, sec, lod) if side == 1 else Facets(sec, lod.detail.tolerance, [])
-        layout: Layout = style.layout(pitch, sec.u_lug_end, lod.detail, sec.spec.lug_height)
+        layout: Layout = style.layout(pitch / grow, sec.u_lug_end / grow, lod.detail, sec.spec.lug_height / grow, tread / grow).enlarged(grow)
         patch = triangulate(layout, facets, lod.detail)
         spot: list[tuple[float, float, float]] = []
         for (u, a), lug in zip(patch.points, patch.lug):
@@ -89,7 +102,7 @@ def add_tire(m: Mesh, style: Style, size: Size, sec: Section, lod: Lod, turn: in
         shown = facets.end_before(lod.buried) - 1e-6 if lod.buried else math.inf
         level = {"top": 0, "side": 0, "floor": 1}
         scale = size.radius * UV_PER_M
-        for k in range(style.pitches // 2):
+        for k in range(count // 2):
             for t, zone, cell, lug in zip(patch.faces, patch.zones, patch.cells, patch.lug_centers):
                 if all(patch.points[i][0] > shown for i in t):
                     continue
@@ -103,7 +116,7 @@ def add_tire(m: Mesh, style: Style, size: Size, sec: Section, lod: Lod, turn: in
                         along, inward = cell.uv(np.array(patch.points[i]))
                         uvs.append((along * scale + 0.05 + 5 * cell.start[0] % 0.3, inward * scale + 0.05))
                     elif lug:
-                        row = round(lug[1] / pitch + 2 * k) % style.pitches
+                        row = round(lug[1] / pitch + 2 * k) % count
                         uvs.append(((a - lug[1]) * scale + 0.4 + 0.2 * (0.618 * row % 1), side * (u - lug[0]) * scale + 0.4 + 0.2 * (0.382 * row % 1)))
                     else:
                         uvs.append(((a + 2 * k * pitch) * uv_turn, 0.5 + side * u * scale))
@@ -318,13 +331,9 @@ def add_mount(m: Mesh, lip: Profile, f: float, lod: Lod, size: Size) -> None:
     t, k = lod.rim_tolerance, lip[0][0] / 0.462
     face, floor = -f + 0.125, -f + 0.260
 
-    def metres(r: float, y: float) -> tuple[float, float]:
-        return r / 3.85, (y * size.radius / 3.85 - size.middle) / size.radius
-
-    axle = [metres(*p) for p in ((0.0, -2.24), (0.27, -2.24), (0.31, -2.20), (0.31, -1.77), (0.50, -1.77), (0.55, -1.72), (0.55, -1.08), (0.60, -1.00))]
     flange = [(0.205 * k, face - 0.050), (0.238 * k, face - 0.050), (0.246 * k, face - 0.042), (0.246 * k, face - 0.004)]
     drum = [(0.250 * k, face), (0.338 * k, face), (0.352 * k, face + 0.014), (0.352 * k, floor)]
-    add_lathe(m, simplify(axle + flange + drum, t), MOUNT, min(32, lod.turn), size)
+    add_lathe(m, simplify(size.axle_profile() + flange + drum, t), MOUNT, min(32, lod.turn), size)
     add_lathe(m, simplify([(0.348 * k, floor), (0.440 * k, floor), (0.462 * k, floor - 0.018)] + lip, t), PAINT, lod.turn, size)
     if lod.bolts != "none":
         for i in range(10):
@@ -355,9 +364,6 @@ LAV = Style(
 SIGNS = {"Baserunner": Signs(0.661, stripes(0.661) + triangles(1.0, -0.0185, 28), 0.004, WHITE),
          "LAV": Signs(0.707, triangles(0.75, 0.0, 0), 0.004, WHITE)}        # level with the middle, between the cover's notches
 METAL = {"Baserunner": baserunner_metal, "LAV": lav_metal}
-# Blender names are unique in a file, so each model numbers its attach point the way Keen's mirrored tire does (wheel001)
-DUMMY_NAMES = {"WheelBaserunner3x3": "wheel", "WheelBaserunner3x3mirrored": "wheel001", "WheelLAV3x3": "wheel002", "WheelLAV3x3mirrored": "wheel003",
-               "WheelMecanum3x3": "wheel004", "WheelMecanum3x3mirrored": "wheel005"}
 
 
 # ---- Blender --------------------------------------------------------------
@@ -457,7 +463,7 @@ LOOKS = [Look(s.name, s.lods, partial(tire_mesh, s)) for s in (BASERUNNER, LAV)]
 def add_collision(s: bpy.types.Scene, col: bpy.types.Collection, size: Size, name: str) -> None:
     """A sphere the size of the stock tire's. A swap keeps the wheel's own collision; without one here the game makes a box."""
     bm = bmesh.new()
-    bmesh.ops.create_icosphere(bm, subdivisions=3, radius=size.collision, matrix=Matrix.Translation((0, 0, size.middle)))
+    bmesh.ops.create_icosphere(bm, subdivisions=3, radius=COLLISION * size.radius, matrix=Matrix.Translation((0, 0, size.middle)))
     me = bpy.data.meshes.new(name + "_collision")
     bm.to_mesh(me)
     bm.free()
@@ -470,6 +476,12 @@ def add_collision(s: bpy.types.Scene, col: bpy.types.Collection, size: Size, nam
     ob.rigid_body.collision_shape = "SPHERE"
 
 
+def dummy_name(look: Look, turn: int) -> str:
+    """Blender names are unique in a file, so each model numbers its attach point the way Keen's mirrored tire does (wheel001)."""
+    number = 2 * LOOKS.index(look) + (turn < 0)
+    return "wheel%03d" % number if number else "wheel"
+
+
 def make_scene(look: Look, size: Size, turn: int) -> None:
     name = "Wheel%s%s%s" % (look.name, size.name, "" if turn == 1 else "mirrored")
     s = bpy.data.scenes.new(name)
@@ -480,7 +492,7 @@ def make_scene(look: Look, size: Size, turn: int) -> None:
     cols = {c.name.split(" (")[0]: c for c in s.collection.children_recursive}
     cell = 2.5
     s.seut.bBox_X = s.seut.bBox_Y = math.ceil(2 * size.radius / cell)
-    s.seut.bBox_Z = 2 * math.ceil((size.middle + size.collision) / cell)
+    s.seut.bBox_Z = 2 * math.ceil((size.middle + COLLISION * size.radius) / cell)
     add_collision(s, cols["Collision - Main"], size, name)
     for i, lod in enumerate(look.lods):
         kind = "Main" if i == 0 else "LOD%d" % i
@@ -488,12 +500,12 @@ def make_scene(look: Look, size: Size, turn: int) -> None:
         ob = to_object(m, name if i == 0 else "%s_%s" % (name, kind))
         cols[kind].objects.link(ob)
         if i:
-            cols[kind].seut.lod_distance = lod.distance
+            cols[kind].seut.lod_distance = round(lod.distance * size.radius / SIZES["3x3"].radius)      # the same size on screen
         print("BUILT", ob.name, sum(len(p.vertices) - 2 for p in ob.data.polygons), "triangles")
         if i == 0:
-            dummy = bpy.data.objects.new(DUMMY_NAMES[name], None)
+            dummy = bpy.data.objects.new(dummy_name(look, turn), None)
             dummy.empty_display_type, dummy.empty_display_size = "CUBE", 1.0
-            dummy.location, dummy.scale = (0, 0, size.dummy), [size.dummy_size] * 3
+            dummy.location, dummy.scale = (0, 0, size.dummy), [DUMMY_SIZE] * 3
             dummy.rotation_euler = (0, 0, math.pi)                      # faces the way Keen's does
             cols[kind].objects.link(dummy)
             dummy.parent = ob
@@ -505,7 +517,7 @@ def main() -> None:
     for look in LOOKS:
         if OPT.only in ("", look.name):
             for turn in (1, -1):
-                make_scene(look, SIZES[0], turn)
+                make_scene(look, SIZES[OPT.size], turn)
     bpy.ops.wm.save_as_mainfile(filepath=OPT.out)
 
 

@@ -33,8 +33,16 @@ class Size:
     half_width: float
     middle: float           # the tire's middle along the axle
     dummy: float            # where the suspension attaches
-    dummy_size: float
-    collision: float
+    axle: Profile           # Keen's axle, which meets the suspension's arm: (radius, place along the axle), metres
+    grow: float = 1.0       # how much bigger the tread pattern is for its height than on the 3x3
+
+    @property
+    def spread(self) -> float:
+        """How much wider the tire is for its height than the stock 3x3, which the treads were drawn for."""
+        return self.half_width / self.radius / (1.588 / 3.85)
+
+    def axle_profile(self) -> Profile:
+        return [(r / self.radius, (y - self.middle) / self.radius) for r, y in self.axle]
 
 
 @dataclass
