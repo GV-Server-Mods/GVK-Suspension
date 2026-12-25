@@ -20,7 +20,7 @@ V3 = tuple[float, float, float]
 Profile = list[tuple[float, float]]     # (radius, distance out along the axle from the tire's middle), in tire radii
 
 
-HEX_NUT = (0.1093, 0.9844, 0.0137)       # Decals_Atlas_A_01 piece 4: middle and radius in the sheet, a corner at angle 0
+WASHER_NUT = (0.3279, 0.98435, 0.0147)  # Decals_Atlas_A_01 piece 11, a hex nut on a round washer: middle and radius in the sheet
 
 
 @dataclass
@@ -127,15 +127,14 @@ def add_stud(m: Mesh, r: float, th: float, base: float, size_: float, height: fl
     put(rings[-1])
 
 
-def add_bolt(m: Mesh, at: tuple[float, float], base: float, radius: float, height: float, turn: float, decal: bool, size: Size) -> None:
-    """A low hex boss on the outer face, with a vanilla hex nut decal on its top."""
+def add_bolt(m: Mesh, at: tuple[float, float], base: float, radius: float, height: float, turn: float, sides: int, size: Size) -> None:
+    """A thin round washer on the outer face, with a vanilla nut decal on its top."""
     def ring(rad: float, y: float) -> list[V3]:
-        return [((at[0] + rad * math.cos(turn + TAU * i / 6)) * size.radius, (at[1] + rad * math.sin(turn + TAU * i / 6)) * size.radius,
-                 size.middle + y * size.radius) for i in range(6)]
+        return [((at[0] + rad * math.cos(turn + TAU * i / sides)) * size.radius, (at[1] + rad * math.sin(turn + TAU * i / sides)) * size.radius,
+                 size.middle + y * size.radius) for i in range(sides)]
     low, top = ring(radius, base), ring(radius, base + height)
-    for pts in [[low[i - 1], low[i], top[i], top[i - 1]] for i in range(6)] + [top]:
+    for pts in [[low[i - 1], low[i], top[i], top[i - 1]] for i in range(sides)] + [top]:
         m.face(pts, STEEL, planar_uv(pts))
-    if decal:
-        u, v, r = HEX_NUT
-        lift = 0.0015 / size.radius
-        m.face(ring(0.92 * radius, base + height + lift), DECALS, [(u + r * math.cos(TAU * i / 6), v + r * math.sin(TAU * i / 6)) for i in range(6)])
+    u, v, r = WASHER_NUT
+    lift = 0.0015 / size.radius
+    m.face(ring(0.97 * radius, base + height + lift), DECALS, [(u + r * math.cos(TAU * i / sides), v + r * math.sin(TAU * i / sides)) for i in range(sides)])
