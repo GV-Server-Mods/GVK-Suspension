@@ -42,6 +42,7 @@ class SectionSpec:
     lug_end: float          # radius where the lugs have run out into the sidewall
     tuck: float             # how far the bead sits inside the widest point
     half_width: float
+    bead: float = 0.0       # how far the rounded shoulder beside the rim's lip stands out
 
 
 class Section:
@@ -56,6 +57,9 @@ class Section:
         body = lug + smoothstep((lug[:, 0] - spec.lug_end) / 0.075)[:, None] * (body - lug)
         side = self._sidewall()
         curves = np.hstack([np.vstack([lug, side]), np.vstack([body, side])])
+        edge = spec.widest                                              # flat band by the lip, then bevel, step and foot down to the sidewall
+        shoulder = np.array([(spec.rim + 0.029, 0), (spec.rim + 0.034, 0.6), (spec.rim + 0.042, 1), (edge - 0.004, 1), (edge + 0.001, 0.85), (edge + 0.006, 0.12), (edge + 0.012, 0)])
+        curves[:, [1, 3]] += spec.bead * np.interp(curves[:, 0], *shoulder.T)[:, None]
         length = self._arc(curves[:, :2])
         self.u = np.linspace(0, length[-1], 4000)
         self.curves = np.stack([np.interp(self.u, length, curves[:, i]) for i in range(4)], 1)
@@ -63,6 +67,7 @@ class Section:
         ended = self.curves[:, 0] <= spec.lug_end
         self.u_lug_end = float(self.u[np.argmax(ended)])
         self.u_max = float(self.u[-1])
+        self.creases = [int(np.argmax(self.curves[:, 0] <= r)) for r in shoulder[:, 0]]
 
     @staticmethod
     def _arc(c: Array) -> Array:
@@ -104,7 +109,8 @@ class Section:
 
     def stations(self, tolerance: float) -> list[float]:
         """Fewest u positions that keep both curves within the tolerance, by repeated splitting."""
-        fixed = sorted({0, int(np.searchsorted(self.u, self.u_lug_end)), len(self.u) - 1})
+        creases = self.creases if self.spec.bead > 2 * tolerance else []
+        fixed = sorted({0, int(np.searchsorted(self.u, self.u_lug_end)), len(self.u) - 1, *creases})
         keep = set(fixed)
         spans = list(zip(fixed, fixed[1:]))
         while spans:
@@ -132,6 +138,7 @@ class Facets:
         reach = 0.006
         extra = {u + d for u, _ in rings for d in (-reach, 0.0, reach)}
         self.u_lug_end, self.u_max = section.u_lug_end, section.u_max
+        self.u_round = float(section.u[section.creases[-1]]) if section.spec.bead else section.u_lug_end      # rounder from here in
         depth = np.hypot(section.curves[:, 0] - section.curves[:, 2], section.curves[:, 1] - section.curves[:, 3])
         fading = float(section.u[np.max(np.nonzero(depth > 0.22 * section.spec.lug_height))])   # grooves run out in a short last strip
         self.u = np.array(sorted(set(section.stations(tolerance)) | extra | {fading}))
@@ -317,7 +324,7 @@ class Detail:
     """What one LOD keeps."""
     tolerance: float
     splits: int             # cuts per pitch across lug tops and groove floors; the slopes get one
-    side_splits: int        # cuts per pitch on the smooth sidewall, for a rounder outline
+    side_splits: int        # cuts per pitch on the smooth sidewall, or only on the bead shoulder if there is one
     grooves: str            # "all", "main" or "none"
     bars: bool
     chamfer: float          # width of the lug edge bevel
@@ -584,7 +591,7 @@ def triangulate(layout: Layout, facets: Facets, d: Detail) -> Patch:
                 line(list(part.coords))
     for u in facets.u:
         line([(u, lo), (u, hi)])
-    for start, splits in ((0.0, 1), (facets.u_lug_end, d.side_splits)):
+    for start, splits in ((0.0, 1), (facets.u_round, d.side_splits)):
         for i in range(2 * splits + 1):
             a = lo + i * p / splits
             line([(start, a), (u_max, a)])
@@ -606,7 +613,7 @@ def triangulate(layout: Layout, facets: Facets, d: Detail) -> Patch:
     groups = []
     for f, zone in zip(keep, zones):
         cu, ca = (sum(pts[i][k] for i in f) / 3 for k in (0, 1))
-        splits = {"side": d.side_splits, "top": d.splits, "floor": d.splits}.get(zone, 1)
+        splits = d.side_splits if cu > facets.u_round else d.splits if zone in ("top", "floor") else 1
         whole = zone in ("wall", "edge", "foot", "corner")                                # these bend, so they stay triangles
         groups.append((zone, len(groups) if whole else int(np.searchsorted(facets.u, cu)), int((ca - lo) / p * splits)))
     joined, names = join_flats(pts, keep, groups)

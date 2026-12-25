@@ -28,7 +28,8 @@ sys.path[:0] = [p for p in (str(Path(__file__).parent), OPT.shapely) if p]
 
 from mathutils import Matrix, Vector  # noqa: E402
 from mathutils.geometry import delaunay_2d_cdt  # noqa: E402
-from shapely import Point, Polygon, box  # noqa: E402
+from shapely import LineString, Point, Polygon, box  # noqa: E402
+from shapely.affinity import scale  # noqa: E402
 
 from lettering import text  # noqa: E402
 from mecanum import LODS, RollerLod, mecanum_mesh  # noqa: E402
@@ -63,7 +64,7 @@ class Style:
 
 def spec(style: Style, size: Size) -> SectionSpec:
     s = style.section
-    return SectionSpec(s.rim, s.widest, s.lug, s.body, s.lug_height, s.lug_end, s.tuck, size.half_width / size.radius)
+    return replace(s, half_width=size.half_width / size.radius)
 
 
 def skin(style: Style, sec: Section, lod: Lod) -> Facets:
@@ -79,6 +80,8 @@ def add_tire(m: Mesh, style: Style, size: Size, sec: Section, lod: Lod, turn: in
     pitch = TAU / style.pitches
     uv_turn = round(TAU * size.radius * UV_PER_M) / TAU                 # whole tiles round the tire, so the UVs close
     for side in (1, -1):                                                # 1 = outer face
+        if side == -1:                                                  # no bead shoulder there: it would reach toward the suspension
+            sec = Section(replace(sec.spec, bead=0.0))
         facets = skin(style, sec, lod) if side == 1 else Facets(sec, lod.detail.tolerance, [])
         odd = 1 if side == 1 or not style.alternate_sides else 0
         layout: Layout = style.layout(pitch, sec.u_lug_end, odd, lod.detail, sec.spec.lug_height)
@@ -122,98 +125,108 @@ def add_tire(m: Mesh, style: Style, size: Size, sec: Section, lod: Lod, turn: in
                 m.face(pts, ZONE_MATERIAL[zone], uvs, normals, BEVEL if zone in ("edge", "foot", "corner") else 30.0)
 
 
-# ---- lettering ------------------------------------------------------------
+# ---- sidewall signs -------------------------------------------------------
 
 @dataclass
-class Words:
-    words: str
-    cap: float
-    stretch: float
-    weight: float
-    spacing: float
-    radius: float           # tire radii, middle of the letters
-    angles: tuple[float, float]
+class Signs:
+    """Flat shapes on the outer sidewall. In a group x runs clockwise round the tire and y outward, both from the group's middle."""
+    radius: float           # tire radii, where y is 0
+    groups: list[tuple[float, list[Polygon]]]       # (degrees round the tire, shapes)
     height: float
     material: str
 
 
-def cdt(shape: Polygon, rows: list[float]) -> tuple[list[tuple[float, float]], list[tuple[int, ...]]]:
+def stripes_and_triangles() -> list[tuple[float, list[Polygon]]]:
+    """Owner's reference (2026-12-25): four double stripes in two pairs, and a pair of hollow triangles with a line in each wide gap."""
+    radius, wide = 0.705, 0.705 * math.radians(53) / 2
+    stripes = [box(-wide, -0.029, wide, 0.007), box(-wide, 0.016, wide, 0.029)]        # thick inside, thin outside
+    base, tall, stroke, gap = 0.072, 0.097, 0.0100, 0.012
+    low, end = -0.077, 1.5 * base + gap
+
+    def hollow(points: list[tuple[float, float]]) -> Polygon:
+        whole = Polygon([(x - end / 2, low + y) for x, y in points])
+        return whole - whole.buffer(-stroke, join_style="mitre", mitre_limit=9)
+
+    up = hollow([(0, 0), (base, 0), (base / 2, tall)])
+    down = hollow([(base / 2 + gap, tall), (end, tall), (base + gap, 0)])
+    line = box(0.25 * base - end / 2, low + tall + 0.010, end / 2, low + tall + 0.010 + stroke)
+    mark = [up, down, line]
+    mirrored = [scale(shape, -1, 1, origin=(0, 0)) for shape in mark]
+    return [(deg, stripes) for deg in (87, 149, 267, 329)] + [(28, mark), (208, mirrored)]
+
+
+def cdt(shape: Polygon, rows: list[float], cols: list[float]) -> tuple[list[tuple[float, float]], list[tuple[int, ...]]]:
+    """The shape in flat pieces, cut along the rows (y) and columns (x)."""
     verts, edges = [], []
-    paths = [list(r.coords) for p in getattr(shape, "geoms", [shape]) for r in (p.exterior, *p.interiors)]
-    x0, _, x1, _ = shape.bounds
-    for y in rows:
-        cut = shape & box(x0 - 1, y, x1 + 1, y + 1)
-        paths += [list(g.coords) for g in getattr(cut.boundary, "geoms", [cut.boundary])]
+    paths = [bent(list(r.coords), rows, cols) for p in getattr(shape, "geoms", [shape]) for r in (p.exterior, *p.interiors)]
+    x0, y0, x1, y1 = shape.bounds
+    cuts = [LineString([(x0 - 1, y), (x1 + 1, y)]) for y in rows] + [LineString([(x, y0 - 1), (x, y1 + 1)]) for x in cols]
+    for cut in cuts:
+        part = shape & cut
+        paths += [list(g.coords) for g in getattr(part, "geoms", [part]) if g.geom_type == "LineString"]
     for path in paths:
         start = len(verts)
-        verts += [Vector(p) for p in path]
+        verts += [Vector(q) for q in path]
         edges += [(start + i, start + i + 1) for i in range(len(path) - 1)]
-    points, _, faces, *_ = delaunay_2d_cdt(verts, edges, [], 0, 1e-5)
-    pts = [(p.x, p.y) for p in points]
-    inside = [tuple(f) for f in faces if shape.contains(Point(sum(pts[i][0] for i in f) / 3, sum(pts[i][1] for i in f) / 3))]
-    strips = [("", int(np.searchsorted(sorted(rows), sum(pts[i][1] for i in f) / 3)), 0) for f in inside]
-    return pts, join_flats(pts, inside, strips)[0]
+    points, _, faces, *_ = delaunay_2d_cdt(verts, edges, [], 0, 1e-6)
+    pts = [(q.x, q.y) for q in points]
+    middle = {tuple(f): (sum(pts[i][0] for i in f) / 3, sum(pts[i][1] for i in f) / 3) for f in faces}
+    inside = [f for f, q in middle.items() if shape.contains(Point(q))]
+    pieces = [("", int(np.searchsorted(rows, middle[f][1])), int(np.searchsorted(cols, middle[f][0]))) for f in inside]
+    return pts, join_flats(pts, inside, pieces)[0]
 
 
-def add_letters(m: Mesh, w: Words, size: Size, facets: Facets, mode: str) -> None:
-    if mode == "none" or (mode == "flat" and w.material != WHITE):
+def bent(ring: list[tuple[float, float]], rows: list[float], cols: list[float]) -> list[tuple[float, float]]:
+    """The outline with a point at every cut it crosses, so the walls bend where the shape's face does."""
+    out = [ring[0]]
+    for p, q in zip(ring, ring[1:]):
+        cuts = [(at - p[k]) / (q[k] - p[k]) for k, lines in ((0, cols), (1, rows)) for at in lines
+                if min(p[k], q[k]) + 1e-5 < at < max(p[k], q[k]) - 1e-5]
+        out += [(p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])) for t in sorted(cuts)] + [q]
+    return out
+
+
+def add_signs(m: Mesh, signs: Signs, size: Size, facets: Facets, lod: Lod) -> None:
+    if lod.signs == "none":
         return
-    side = facets.points[facets.u >= facets.u_lug_end, 0] - w.radius
-    rows = [float(y) for y in side if abs(y) < 0.48 * w.cap]             # bend with the sidewall, strip by strip
+    side = facets.points[facets.u >= facets.u_lug_end, 0] - signs.radius
+    step = TAU * signs.radius / min(64, 2 * lod.turn)                   # white on black: corners show from far away
 
     def put(x: float, y: float, deg: float, h: float) -> tuple[V3, V3]:
-        r = w.radius + y
-        u = facets.u_at(r)
+        u = facets.u_at(signs.radius + y)
         nr, ny = facets.normal(u, 0)
         c = facets.at(u)
-        th = math.radians(deg) - x / w.radius
+        th = math.radians(deg) - x / signs.radius
         rr, yy = (c[0] + h * nr) * size.radius, (c[1] + h * ny) * size.radius
         return ((rr * math.cos(th), rr * math.sin(th), size.middle + yy), (nr * math.cos(th), nr * math.sin(th), ny))
-
-    def face(shape: Polygon, deg: float, h: float) -> None:
-        pts, tris = cdt(shape, rows)
-        for t in tris:
-            at = [put(*pts[i], deg, h) for i in reversed(t)]            # x runs clockwise, so the winding turns over
-            order = at if winding(at) else at[::-1]
-            m.face([p for p, _ in order], w.material, planar_uv([p for p, _ in order]), None, 2.0)
 
     def winding(at: list[tuple[V3, V3]]) -> bool:
         p = np.array([q for q, _ in at])
         return float(np.cross(p - p[0], np.roll(p, -1, 0) - p[0]).sum(0) @ np.array(at[0][1])) > 0
 
-    def bent(ring: list[tuple[float, float]]) -> list[tuple[float, float]]:
-        """The outline with a point at every strip line it crosses, so the walls bend where the letter's face does."""
-        out = [ring[0]]
-        for p, q in zip(ring, ring[1:]):
-            cuts = sorted((y - p[1]) / (q[1] - p[1]) for y in rows if min(p[1], q[1]) + 1e-5 < y < max(p[1], q[1]) - 1e-5)
-            out += [(p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])) for t in cuts] + [q]
-        return out
-
-    def walls(ring: list[tuple[float, float]], deg: float, low: float, high: float) -> None:
+    def walls(ring: list[tuple[float, float]], deg: float) -> None:
         """Side faces under one closed outline, facing left of the walking direction: outlines run clockwise and x turns over."""
-        ring = bent(ring)
         for p, q in zip(ring, ring[1:]):
-            a, b = put(*p, deg, high)[0], put(*q, deg, high)[0]
-            c, d = put(*q, deg, low)[0], put(*p, deg, low)[0]
-            m.face([a, b, c, d], RUBBER, planar_uv([a, b, c, d]), None, 2.0)
+            quad = [put(*p, deg, signs.height)[0], put(*q, deg, signs.height)[0], put(*q, deg, -0.004)[0], put(*p, deg, -0.004)[0]]
+            m.face(quad, RUBBER, planar_uv(quad), None, 2.0)
 
-    sink = -0.004
-    for deg in w.angles:
-        for letter in text(w.words, w.cap, w.weight, w.spacing, w.stretch):
-            letter = letter.normalize()                                 # exterior clockwise, holes the other way
-            loops = [list(letter.exterior.coords)] + [list(r.coords) for r in letter.interiors]
-            inner = letter.buffer(-0.17 * w.weight * w.cap * 1.6, join_style="mitre") if mode == "outline" else Polygon()
-            if inner.is_empty or inner.geom_type != "Polygon":
-                face(letter, deg, w.height)
-            else:
-                inner = inner.normalize()
-                face(letter - inner, deg, w.height)
-                face(inner, deg, 0.35 * w.height)
-                for r in [inner.exterior, *inner.interiors]:
-                    walls(list(r.coords)[::-1], deg, 0.35 * w.height, w.height)
-            if mode != "flat":
-                for loop in loops:
-                    walls(loop, deg, sink, w.height)
+    for deg, shapes in signs.groups:
+        for shape in shapes:
+            shape = shape.normalize()                                   # exterior clockwise, holes the other way
+            x0, y0, x1, y1 = shape.bounds
+            if lod.signs == "big" and (x1 - x0 < 0.2 or y1 - y0 < 0.02):
+                continue
+            rows = sorted(float(y) for y in side if y0 + 0.002 < y < y1 - 0.002)       # bend with the sidewall, strip by strip
+            pieces = math.ceil((x1 - x0) / step) if x1 - x0 > 1.5 * step else 1
+            cols = [x0 + (x1 - x0) * k / pieces for k in range(1, pieces)]
+            pts, faces = cdt(shape, rows, cols)
+            for f in faces:
+                at = [put(*pts[i], deg, signs.height) for i in reversed(f)]     # x runs clockwise, so the winding turns over
+                order = at if winding(at) else at[::-1]
+                m.face([p for p, _ in order], signs.material, planar_uv([p for p, _ in order]), None, 2.0)
+            if lod.signs == "raised":
+                for ring in (shape.exterior, *shape.interiors):
+                    walls(bent(list(ring.coords), rows, cols), deg)
 
 
 # ---- metal ----------------------------------------------------------------
@@ -321,24 +334,24 @@ def add_mount(m: Mesh, lip: Profile, f: float, lod: Lod, size: Size) -> None:
 
 BASERUNNER = Style(
     "Baserunner", 32,
-    SectionSpec(0.507, 0.60, Shoulder(0.045, 0.030, 0.051), Shoulder(0.034, 0.028, 0.054), 0.031, 0.848, 0.034, 0),
+    SectionSpec(0.507, 0.60, Shoulder(0.045, 0.030, 0.051), Shoulder(0.034, 0.028, 0.054), 0.031, 0.848, 0.034, 0, 0.020),
     baserunner_layout,
-    [Lod(Detail(0.0040, 2, 1, "all", True, 0.0080, 0.26, 0.0070, 0.22, 0.0100), 64, 0.0015, "full", "outline", 0, True),
-     Lod(Detail(0.0080, 1, 1, "all", True, 0.0080, 0.26), 32, 0.003, "plain", "outline", 10),
-     Lod(Detail(0.020, 1, 1, "main", False, 0.0), 20, 0.010, "none", "none", 45),
-     Lod(Detail(0.030, 1, 1, "none", False, 0.0), 12, 0.025, "none", "none", 110)],
-    (0.805, 0.605), True, 1.12)
+    [Lod(Detail(0.0040, 2, 2, "all", True, 0.0080, 0.26, 0.0070, 0.22, 0.0100), 64, 0.0015, "full", "raised", 0, True),
+     Lod(Detail(0.0080, 1, 1, "all", True, 0.0080, 0.26), 32, 0.003, "plain", "flat", 10),
+     Lod(Detail(0.020, 1, 1, "main", False, 0.0), 20, 0.010, "none", "flat", 45),
+     Lod(Detail(0.030, 1, 1, "none", False, 0.0), 12, 0.025, "none", "big", 110)],
+    (), True, 1.12)
 LAV = Style(
     "LAV", 20,
     SectionSpec(0.592, 0.67, Shoulder(0.055, 0.022, 0.080), Shoulder(0.044, 0.020, 0.089), 0.025, 0.880, 0.026, 0),
     lav_layout,
-    [Lod(Detail(0.0040, 1, 2, "all", True, 0.0070, 0.28, 0.0050, 0.20, 0.0090), 64, 0.0015, "full", "solid", 0, True),
+    [Lod(Detail(0.0040, 1, 2, "all", True, 0.0070, 0.28, 0.0050, 0.20, 0.0090), 64, 0.0015, "full", "raised", 0, True),
      Lod(Detail(0.0080, 1, 2, "all", False, 0.0070, 0.28, 0.0, 0.0, 0.0090), 32, 0.003, "plain", "flat", 10),
      Lod(Detail(0.020, 1, 2, "main", False, 0.0), 20, 0.010, "none", "flat", 45),
      Lod(Detail(0.030, 1, 1, "none", False, 0.0), 12, 0.025, "none", "none", 110)],
     (0.62,), False, 1.12)
-WORDS = {"Baserunner": Words("TERRA-TRACK HD", 0.102, 1.0, 0.20, 0.22, 0.705, (90, -90), 0.010, RUBBER),
-         "LAV": Words("TERRA-TRACK AT", 0.078, 0.95, 0.20, 0.20, 0.755, (143, -37), 0.004, WHITE)}
+AT = text("TERRA-TRACK AT", 0.078, 0.20, 0.20, 0.95)
+SIGNS = {"Baserunner": Signs(0.705, stripes_and_triangles(), 0.004, WHITE), "LAV": Signs(0.755, [(143, AT), (-37, AT)], 0.004, WHITE)}
 METAL = {"Baserunner": baserunner_metal, "LAV": lav_metal}
 # Blender names are unique in a file, so each model numbers its attach point the way Keen's mirrored tire does (wheel001)
 DUMMY_NAMES = {"WheelBaserunner3x3": "wheel", "WheelBaserunner3x3mirrored": "wheel001", "WheelLAV3x3": "wheel002", "WheelLAV3x3mirrored": "wheel003",
@@ -423,7 +436,7 @@ def tire_mesh(style: Style, size: Size, lod: Lod, turn: int) -> Mesh:
     size = style.fit(size)
     m, sec = Mesh(), Section(spec(style, size))
     add_tire(m, style, size, sec, lod, turn)
-    add_letters(m, WORDS[style.name], size, skin(style, sec, lod), lod.letters)
+    add_signs(m, SIGNS[style.name], size, skin(style, sec, lod), lod)
     METAL[style.name](m, size, lod)
     return m
 

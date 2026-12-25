@@ -38,7 +38,7 @@ class Lod:
     turn: int               # segments round the rim
     rim_tolerance: float
     bolts: str              # "full", "plain" or "none"
-    letters: str            # "outline", "solid", "flat" or "none"
+    signs: str              # letters and stripes on the sidewall: "raised", "flat", "big" (flat, long ones only) or "none"
     distance: int           # metres where this LOD takes over
     ridges: bool = False
 
