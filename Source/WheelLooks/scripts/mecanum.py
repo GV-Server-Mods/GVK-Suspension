@@ -9,7 +9,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from parts import DECALS, MOUNT, PAINT, STEEL, TAU, UV_PER_M, Mesh, Profile, Size, add_lathe, add_stud, planar_uv, simplify
+from parts import DECALS, GROOVE, LIFT, MOUNT, PAINT, PAINT_GROOVE, STEEL, TAU, UV_PER_M, Mesh, Profile, Size, add_face_seam, add_lathe, add_stud, planar_uv, simplify
 
 Array = np.ndarray
 ROLLER, CRADLE = "Rubber", "BlackMetal"      # the art's rollers are smooth, plain and dark
@@ -26,7 +26,6 @@ CAP_FRONT = 0.400
 CAP_WALL = 0.440                    # radius of the cap's rim, where the slots sit
 CAP_SEAM, SIDE_SEAM = 0.385, 0.366      # the cap's seam lines: radius of the one on its face, height of the one round the corner
 SLOT_HEIGHT, SLOT_HALF = 0.271, 0.040   # the slots sit midway between the side seam and the hub; half their length
-LIFT = 0.0015                       # metres a decal floats over its surface
 SEAM_HALF = 0.0095                  # half the width of the seam decal
 
 
@@ -43,8 +42,7 @@ END_CAP = Disc("Atlas3_Darker", 0.0930, 0.9060, 0.0815)         # Atlas3 piece 4
 CAP_BOLT = Disc("Atlas3_Colorable", 0.96945, 0.78125, 0.0280) # Atlas3 piece 14, a domed head sunk in a ring
 SOCKET = Disc(DECALS, 0.2654, 0.98435, 0.0138)                  # Decals piece 9, hex socket head
 SLOT = ("Atlas3_Colorable", (0.6274, 0.1274, 0.8726, 0.2476))   # Atlas3 piece 38, framed black slot
-GROOVE = ((0.4834, 0.5166), 34 / 1024)      # Atlas4 piece 3, V groove: its V range and height over length
-RUBBER_GROOVE, PAINT_GROOVE = "Atlas4_VeryDark", "Atlas4_Colorable"
+RUBBER_GROOVE = "Atlas4_VeryDark"
 
 
 @dataclass
@@ -299,20 +297,16 @@ def add_cap(m: Mesh, size: Size, lod: RollerLod) -> None:
 
 
 def add_cap_seams(m: Mesh, sides: int, size: Size) -> None:
-    """Two painted V-groove decals in rings, one on the cap's face and one on its side just round the corner."""
+    """Two painted panel seam decals in rings, one on the cap's face and one on its side just round the corner."""
+    add_face_seam(m, CAP_SEAM, CAP_FRONT, 4, sides, size)
     (v0, v1), shape = GROOVE
-    lift = LIFT / size.radius
-    wall = CAP_WALL + lift / math.cos(math.pi / sides)
-    face_half, side_half = (TAU * r * shape / tiles / 2 for r, tiles in ((CAP_SEAM, 4), (CAP_WALL, 5)))
-    face = [(CAP_SEAM - face_half, CAP_FRONT + lift), (CAP_SEAM + face_half, CAP_FRONT + lift)]
-    side = [(wall, SIDE_SEAM + side_half), (wall, SIDE_SEAM - side_half)]
-    for (inner, outer), tiles, on_face in ((face, 4, True), (side, 5, False)):
-        for s in range(sides):
-            a0, a1 = TAU * s / sides, TAU * (s + 1) / sides
-            corners = [(inner, a0, v0), (outer, a0, v1), (outer, a1, v1), (inner, a1, v0)]
-            pts = [to_metres(np.array([r * math.cos(a), r * math.sin(a), z]), size) for (r, z), a, _ in corners]
-            light = [(0.0, 0.0, 1.0) if on_face else (math.cos(a), math.sin(a), 0.0) for _, a, _ in corners]
-            m.face(pts, PAINT_GROOVE, [(-a / TAU * tiles, v) for _, a, v in corners], light)
+    tiles = 5
+    wall, half = CAP_WALL + LIFT / size.radius / math.cos(math.pi / sides), TAU * CAP_WALL * shape / tiles / 2
+    for s in range(sides):
+        a0, a1 = TAU * s / sides, TAU * (s + 1) / sides
+        corners = [(half, a0, v0), (-half, a0, v1), (-half, a1, v1), (half, a1, v0)]
+        pts = [to_metres(np.array([wall * math.cos(a), wall * math.sin(a), SIDE_SEAM + z]), size) for z, a, _ in corners]
+        m.face(pts, PAINT_GROOVE, [(-a / TAU * tiles, v) for _, a, v in corners], [(math.cos(a), math.sin(a), 0.0) for _, a, _ in corners])
 
 
 def add_slot(m: Mesh, share: float, turn: int, size: Size) -> None:

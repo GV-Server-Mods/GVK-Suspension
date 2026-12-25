@@ -19,7 +19,9 @@ PAINT, STEEL, DARK, MOUNT, WHITE, DECALS = "PaintedMetal_Colorable", "Metal_Dull
 V3 = tuple[float, float, float]
 Profile = list[tuple[float, float]]     # (radius, distance out along the axle from the tire's middle), in tire radii
 
-
+LIFT = 0.0015                           # metres a decal floats over its surface
+GROOVE = ((0.4834, 0.5166), 34 / 1024)  # Atlas4 piece 3, a V-groove panel seam: its V range and height over length
+PAINT_GROOVE = "Atlas4_Colorable"
 WASHER_NUT = (0.3279, 0.98435, 0.0138)  # Decals_Atlas_A_01 piece 11, a hex nut on a round washer: middle and the radius it is solid to
 
 
@@ -104,6 +106,17 @@ def add_lathe(m: Mesh, prof: Profile, mat: str, n: int, size: Size, shape: objec
             ids = [i for i in range(4) if math.dist(quad[i], quad[i - 1]) > 1e-5]
             pts = [quad[i] for i in ids]
             m.face(pts, mat, planar_uv(pts), None if shape else [lit[i] for i in ids])
+
+
+def add_face_seam(m: Mesh, radius: float, height: float, tiles: int, sides: int, size: Size) -> None:
+    """A painted panel seam decal in a ring on a flat outer face; more tiles round the ring make it slimmer."""
+    (v0, v1), shape = GROOVE
+    half, up = TAU * radius * shape / tiles / 2, size.middle + height * size.radius + LIFT
+    for s in range(sides):
+        a0, a1 = TAU * s / sides, TAU * (s + 1) / sides
+        corners = [(radius - half, a0, v0), (radius + half, a0, v1), (radius + half, a1, v1), (radius - half, a1, v0)]
+        pts = [(r * size.radius * math.cos(a), r * size.radius * math.sin(a), up) for r, a, _ in corners]
+        m.face(pts, PAINT_GROOVE, [(-a / TAU * tiles, v) for _, a, v in corners], [(0.0, 0.0, 1.0)] * 4)
 
 
 def add_stud(m: Mesh, r: float, th: float, base: float, size_: float, height: float, sides: int, bevel: float, mat: str, size: Size,

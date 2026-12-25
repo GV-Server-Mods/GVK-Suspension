@@ -32,7 +32,7 @@ from shapely import LineString, Point, Polygon, box  # noqa: E402
 from shapely.affinity import scale, translate  # noqa: E402
 
 from mecanum import LODS, RollerLod, mecanum_mesh  # noqa: E402
-from parts import (BEVEL, DARK, EDGE, MOUNT, PAINT, RUBBER, STEEL, TAU, UV_PER_M, V3, WALL, WHITE, Lod, Mesh, Profile, Size, add_bolt, add_lathe, add_stud,  # noqa: E402
+from parts import (BEVEL, DARK, EDGE, MOUNT, PAINT, RUBBER, STEEL, TAU, UV_PER_M, V3, WALL, WHITE, Lod, Mesh, Profile, Size, add_bolt, add_face_seam, add_lathe, add_stud,  # noqa: E402
                    planar_uv, simplify)
 from tire import Detail, Facets, Layout, Section, SectionSpec, Shoulder, baserunner_layout, join_flats, lav_layout, triangulate  # noqa: E402
 
@@ -262,10 +262,10 @@ def lav_metal(m: Mesh, size: Size, lod: Lod) -> None:
     add_lathe(m, simplify([(0.590, f - 0.050), (0.601, f - 0.012), (0.597, f - 0.003), (0.588, f - 0.001), (0.580, f - 0.006), (0.574, f - 0.016), (0.440, f - 0.018)], t),
               DARK, lod.turn, size)
     notch = Notch(0.665 * k, 0.872, 0.215, 0.290) if lod.bolts != "none" else None
-    cover = [(0.665, f - 0.040), (0.665, f - 0.030), (0.615, f + 0.030), (0.305, f + 0.030)]
+    cover = [(0.665, f - 0.040), (0.665, f - 0.030), (0.615, f + 0.030), (0.0, f + 0.030)]
     add_lathe(m, [(r * k, y) for r, y in cover], PAINT, lod.turn, size, notch)
-    seam = [(0.305, f + 0.030), (0.302, f + 0.018), (0.292, f + 0.018), (0.289, f + 0.030), (0.0, f + 0.030)]
-    add_lathe(m, simplify([(r * k, y) for r, y in seam], t), PAINT, lod.turn, size, notch)
+    if lod.bolts != "none":
+        add_face_seam(m, 0.297 * k, f + 0.030, 3, lod.turn, size)
     barrel = [(0.574, -f + 0.016), (0.580, -f + 0.006), (0.588, -f + 0.001), (0.597, -f + 0.003), (0.601, -f + 0.012), (0.590, -f + 0.050)]
     add_mount(m, barrel, f, lod, size)
 
