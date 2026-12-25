@@ -35,6 +35,7 @@ The suspensions, wheels and tank tracks of the **GV: Deserts of Kharak (GVK)** s
 | --- | --- |
 | [gvk-treads.md](Docs/design/gvk-treads.md) | The Kharak Tread, Kharak Double Tread and Rubber Track, their wheels and every Tank Tracks value |
 | [track-wheel-swap.md](Docs/design/track-wheel-swap.md) | Track wheels shown by swapping the wheel model, and the suspension blocks that swap |
+| [wheel-look-picker.md](Docs/design/wheel-look-picker.md) | Plan for a terminal list that changes how a suspension's wheel looks (not built) |
 | [icons.md](Docs/design/icons.md) | The full-color block icons and how they are rendered with SEUT |
 
 ## Quick links
