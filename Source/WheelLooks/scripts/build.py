@@ -314,7 +314,7 @@ def add_mount(m: Mesh, lip: Profile, f: float, lod: Lod, size: Size) -> None:
 
 BASERUNNER = Style(
     "Baserunner", 32,
-    SectionSpec(0.478, 0.58, Shoulder(0.045, 0.030, 0.102), Shoulder(0.034, 0.028, 0.105), 0.031, 0.848, 0.034, 0),
+    SectionSpec(0.478, 0.58, Shoulder(0.045, 0.030, 0.051), Shoulder(0.034, 0.028, 0.054), 0.031, 0.848, 0.034, 0),
     baserunner_layout,
     [Lod(Detail(0.0026, 2, 2, "all", True, 0.0080, 0.26, 0.0070, 0.22, 0.0100), 64, 0.0, "full", "outline", 0, True),
      Lod(Detail(0.0080, 1, 1, "all", True, 0.0080, 0.26, 0.0070, 0.22, 0.0100), 32, 0.003, "plain", "none", 10),

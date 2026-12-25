@@ -348,7 +348,7 @@ def baserunner_layout(pitch: float, u_end: float, odd: int, d: Detail, depth: fl
         return Layout(pitch)
     half, wall, run, far = 0.25 * pitch, 0.011, 0.038, u_end + 0.10
     low_a, high_a = -half - wall / 2, half + wall / 2
-    top, tip = np.array([0.172, high_a]), np.array([0.142, low_a - 0.20 * pitch])      # the point stops short of the middle slots
+    top, tip = np.array([0.192, high_a]), np.array([0.160, low_a - 0.20 * pitch])      # the point stops short of the middle slots
     _, ramp_in = line_offsets([top, tip])
     bed_low = low_a + wall + d.foot                                                    # the floor's edges
     bed_u = float(top[0] + (run - ramp_in[1] * (bed_low - top[1])) / ramp_in[0])
@@ -373,7 +373,7 @@ def baserunner_layout(pitch: float, u_end: float, odd: int, d: Detail, depth: fl
     cells, floors = repeat(*loft(loop, rings, depth, d.cut), 0.0, offsets)
 
     if d.grooves == "all":
-        line = LineString([(0.034, -0.29 * pitch), (0.072, 0.29 * pitch)])
+        line = LineString([(0.037, -0.29 * pitch), (0.078, 0.29 * pitch)])
         capsule = np.array(line.buffer(0.0165, quad_segs=2 if d.chamfer else 1).normalize().exterior.coords)[:-1][::-1]
         rings = [Ring(0, 0.80), Ring(0.0065, 0.48, "wall"), Ring(0.0100, 0.38, "foot")] if d.foot else [Ring(0, 0.80 if d.chamfer else 1.0), Ring(0.0100, 0.38, "wall")]
         if d.chamfer:
@@ -382,7 +382,7 @@ def baserunner_layout(pitch: float, u_end: float, odd: int, d: Detail, depth: fl
         cells, floors = cells + more[0], floors + more[1]
     bars: list[Cell] = []
     if d.bars:
-        u0, u1, wide = 0.2225, 0.3375, 0.0170
+        u0, u1, wide = 0.2560, 0.3810, 0.0170
         rect = np.array([[u0, -wide], [u1, -wide], [u1, wide], [u0, wide]])
         rings = [Ring(-0.0030, 0.0), Ring(0, 0.09, "foot"), Ring(0.0045, 0.41, "wall"), Ring(0.0075, 0.50, "edge")] if d.foot else [Ring(0, 0.0), Ring(0.0060, 0.50, "wall")]
         sides, lid = loft(rect, rings, depth, 0.4 * d.cut)
