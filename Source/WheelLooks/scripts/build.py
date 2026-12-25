@@ -38,7 +38,7 @@ from tire import Detail, Facets, Layout, Section, SectionSpec, Shoulder, baserun
 
 CONTENT = Path(__file__).resolve().parents[3] / "Content"
 MATERIALS = r"C:\SE_Assets\Materials\Materials.blend"
-ZONE_MATERIAL = {"top": RUBBER, "side": RUBBER, "floor": RUBBER, "wall": WALL, "edge": EDGE, "foot": WALL, "bar": RUBBER}
+ZONE_MATERIAL = {"top": RUBBER, "side": RUBBER, "floor": RUBBER, "wall": WALL, "edge": EDGE, "foot": WALL, "bar": RUBBER, "corner": WALL}
 SIZES = [Size("3x3", 3.85, 1.588, 0.8765, -1.711, 0.659, 3.4)]
 
 
@@ -116,7 +116,7 @@ def add_tire(m: Mesh, style: Style, size: Size, sec: Section, lod: Lod, turn: in
                         normals.append(None)
                 if side * turn > 0:
                     pts, uvs, normals = pts[::-1], uvs[::-1], normals[::-1]
-                m.face(pts, ZONE_MATERIAL[zone], uvs, normals, BEVEL if zone in ("edge", "foot") else 6.0)
+                m.face(pts, ZONE_MATERIAL[zone], uvs, normals, BEVEL if zone in ("edge", "foot", "corner") else 30.0)
 
 
 # ---- lettering ------------------------------------------------------------
@@ -316,8 +316,8 @@ BASERUNNER = Style(
     "Baserunner", 32,
     SectionSpec(0.478, 0.58, Shoulder(0.045, 0.030, 0.102), Shoulder(0.034, 0.028, 0.105), 0.031, 0.848, 0.034, 0),
     baserunner_layout,
-    [Lod(Detail(0.0026, 2, 2, "all", True, 0.0080, 0.26, 0.0070, 0.22), 64, 0.0, "full", "outline", 0, True),
-     Lod(Detail(0.0080, 1, 1, "all", True, 0.0080, 0.26), 32, 0.003, "plain", "none", 10),
+    [Lod(Detail(0.0026, 2, 2, "all", True, 0.0080, 0.26, 0.0070, 0.22, 0.0100), 64, 0.0, "full", "outline", 0, True),
+     Lod(Detail(0.0080, 1, 1, "all", True, 0.0080, 0.26, 0.0070, 0.22, 0.0100), 32, 0.003, "plain", "none", 10),
      Lod(Detail(0.020, 1, 1, "main", False, 0.0), 20, 0.010, "none", "none", 45),
      Lod(Detail(0.030, 1, 1, "none", False, 0.0), 12, 0.025, "none", "none", 110)],
     (0.775, 0.555), True, 1.12)
@@ -325,8 +325,8 @@ LAV = Style(
     "LAV", 20,
     SectionSpec(0.592, 0.67, Shoulder(0.055, 0.022, 0.080), Shoulder(0.044, 0.020, 0.089), 0.025, 0.880, 0.026, 0),
     lav_layout,
-    [Lod(Detail(0.0030, 2, 4, "all", True, 0.0070, 0.28, 0.0050, 0.20), 64, 0.0, "full", "solid", 0, True),
-     Lod(Detail(0.0080, 1, 2, "all", False, 0.0070, 0.28), 32, 0.003, "plain", "flat", 10),
+    [Lod(Detail(0.0030, 2, 4, "all", True, 0.0070, 0.28, 0.0050, 0.20, 0.0090), 64, 0.0, "full", "solid", 0, True),
+     Lod(Detail(0.0080, 1, 2, "all", False, 0.0070, 0.28, 0.0050, 0.20, 0.0090), 32, 0.003, "plain", "flat", 10),
      Lod(Detail(0.020, 1, 2, "main", False, 0.0), 20, 0.010, "none", "flat", 45),
      Lod(Detail(0.030, 1, 1, "none", False, 0.0), 12, 0.025, "none", "none", 110)],
     (0.62,), False, 1.12)
@@ -360,6 +360,8 @@ def smooth_normals(m: Mesh) -> np.ndarray:
             f = owner[i]
             near = near[unit[near] @ unit[f] > cos[f]]
             if bevel[f] and walls[near].any():            # a bevel takes the bigger face's light, as Keen's do
+                near = near[walls[near]]
+            elif walls[f]:                                             # a groove wall bends smoothly with the tire, its bevels aside
                 near = near[walls[near]]
             s = (unit[near] * area[near][:, None]).sum(0)
             out[i] = s / max(np.linalg.norm(s), 1e-12)

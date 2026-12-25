@@ -205,12 +205,14 @@ def left(d: Array) -> Array:
     return np.array([-d[1], d[0]])
 
 
-def loft(loop: Array, rings: list[Ring], depth: float) -> tuple[list[Cell], Array]:
+def loft(loop: Array, rings: list[Ring], depth: float, cut: float = 0.0) -> tuple[list[Cell], Array]:
     """Flat facets between rings drawn inside a loop (its inside on the left), and the last ring. Corners stay corners:
-    each ring's corner is where its two moved edges cross, so neighbours always share one straight crease."""
+    each ring's corner is where its two moved edges cross, so neighbours always share one straight crease.
+    cut: bevel along those creases, as the length taken off both edges at a corner."""
     n = len(loop)
     along = np.array([(loop[(i + 1) % n] - loop[i]) / np.linalg.norm(loop[(i + 1) % n] - loop[i]) for i in range(n)])
     inward = np.array([left(d) for d in along])
+    sharp = np.array([along[i - 1] @ along[i] < math.cos(math.radians(25)) for i in range(n)])
 
     def corners(ring: Ring) -> Array:
         inset = np.broadcast_to(np.array(ring.inset, float), (n,))
@@ -221,19 +223,34 @@ def loft(loop: Array, rings: list[Ring], depth: float) -> tuple[list[Cell], Arra
             out.append(loop[i] + (inward[i] * inset[i] if straight else np.linalg.solve(lines, moved)))
         return np.array(out)
 
+    def bevelled(ring: Array) -> Array:
+        """Each corner as the two ends of its cut: (corner, before or after, uv)."""
+        length = np.maximum(((np.roll(ring, -1, 0) - ring) * along).sum(1), 0)
+        take = np.minimum(cut, 0.3 * np.minimum(length, np.roll(length, 1))) * sharp
+        return np.stack([ring - take[:, None] * np.roll(along, 1, 0), ring + take[:, None] * along], 1)
+
     cells, drawn = [], [corners(r) for r in rings]
-    for (low, high), (r0, r1) in zip(zip(drawn, drawn[1:]), zip(rings, rings[1:])):
+    for i in range(n):
+        for ring, line in zip(rings, drawn):
+            if (line[(i + 1) % n] - line[i]) @ along[i] < -1e-6:
+                raise ValueError("a %s facet turns over at %s: the bands are wider than the lug or groove" % (ring.zone, loop[i].round(4)))
+    ends = [bevelled(d) for d in drawn]
+
+    def band(low: Array, high: Array, d: Array, r0: Ring, r1: Ring, zone: str) -> None:
+        wide = float((high[0] - low[0]) @ left(d))
+        if wide > 1e-7:                                                 # none at the open end past the tread
+            rise = r1.height - r0.height
+            cells.append(Cell(np.array([low[0], low[1], high[1], high[0]]), zone, low[0], d, left(d), r0.height, rise / wide, math.hypot(wide, rise * depth) / wide))
+
+    for low, high, r0, r1 in zip(ends, ends[1:], rings, rings[1:]):
         for i in range(n):
             j = (i + 1) % n
-            if (low[j] - low[i]) @ along[i] < -1e-6 or (high[j] - high[i]) @ along[i] < -1e-6:
-                raise ValueError("a %s facet turns over at %s: the bands are wider than the lug or groove" % (r1.zone, loop[i].round(4)))
-            wide = float((high[i] - low[i]) @ inward[i])
-            if wide < 1e-7:                                             # the open end past the tread
-                continue
-            rise = r1.height - r0.height
-            cells.append(Cell(np.array([low[i], low[j], high[j], high[i]]), r1.zone, low[i], along[i], inward[i],
-                              r0.height, rise / wide, math.hypot(wide, rise * depth) / wide))
-    return cells, drawn[-1]
+            band(np.array([low[i, 1], low[j, 0]]), np.array([high[i, 1], high[j, 0]]), along[i], r0, r1, r1.zone)
+            if cut and sharp[i]:
+                d = along[i - 1] + along[i]
+                band(low[i], high[i], d / np.linalg.norm(d), r0, r1, "corner" if r1.zone == "wall" else r1.zone)
+    last = ends[-1].reshape(-1, 2)
+    return cells, last[np.linalg.norm(last - np.roll(last, 1, 0), axis=1) > 1e-7]
 
 
 @dataclass
@@ -250,15 +267,18 @@ class Layout:
         for shape in [s for s, _ in self.floors] + self.lugs:
             prepare(shape)
         if self.cells:
-            quads = np.array([c.corners for c in self.cells])
+            most = max(len(c.corners) for c in self.cells)
+            quads = np.array([np.vstack([c.corners, np.repeat(c.corners[-1:], most - len(c.corners), 0)]) for c in self.cells])
             side = np.roll(quads, -1, 1) - quads
             size = np.linalg.norm(side, axis=2, keepdims=True)
+            self._point = size[..., 0] < 1e-7                           # two corners in one place say nothing
             self._quads, self._in = quads, np.stack([-side[..., 1], side[..., 0]], 2) / np.maximum(size, 1e-9)
 
     def cell(self, p: Array, slack: float) -> Cell | None:
         if not self.cells:
             return None
-        inside = ((p - self._quads) * self._in).sum(2).min(1) > -slack
+        off = ((p - self._quads) * self._in).sum(2)
+        inside = np.where(self._point, np.inf, off).min(1) > -slack
         return self.cells[int(np.nonzero(inside)[0][-1])] if inside.any() else None
 
     def floor(self, p: Array, slack: float) -> float | None:
@@ -304,6 +324,7 @@ class Detail:
     drop: float = 0.0       # bevel height, share of the lug height
     foot: float = 0.0       # width of the bevel at the lug's foot
     rise: float = 0.0       # its height, share of the lug height
+    cut: float = 0.0        # bevel on the upright corners of lugs and grooves, length taken off each side
 
 
 def shifted(cells: list[Cell], da: float) -> list[Cell]:
@@ -336,7 +357,7 @@ def baserunner_layout(pitch: float, u_end: float, odd: int, d: Detail, depth: fl
     knee = np.array([corner[0] + 0.012, low_a])
     loop = np.array([top, tip, knee, [far, low_a], [far, high_a]])
     _, low_in = line_offsets([tip, knee])
-    low_run = float((corner - tip) @ low_in)
+    low_run = float((corner - tip) @ low_in) - (0.006 if d.cut else 0.0)               # leaves the floor's corner a cut
 
     def ring(share: float, side: float, height: float, zone: str = "") -> Ring:
         return Ring([share * run, share * low_run, side, 0.0, side], height, zone)
@@ -346,10 +367,10 @@ def baserunner_layout(pitch: float, u_end: float, odd: int, d: Detail, depth: fl
         rings = [Ring([-1.5 * d.chamfer, -1.2 * d.chamfer, -d.chamfer, 0.0, -d.chamfer], 1.0), replace(rings[0], zone="edge")]
     if d.foot:
         rise = d.rise * (1 - d.drop)
-        rings.append(ring(1 - d.rise, wall, rise, "wall"))
+        rings.append(ring(0.68, wall, rise, "wall"))                                    # the ramp eases into the floor too
     rings.append(ring(1, wall + d.foot, 0.0, "foot" if d.foot else "wall"))
     offsets = [k * pitch for k in range(-2, 4)]
-    cells, floors = repeat(*loft(loop, rings, depth), 0.0, offsets)
+    cells, floors = repeat(*loft(loop, rings, depth, d.cut), 0.0, offsets)
 
     if d.grooves == "all":
         line = LineString([(0.034, -0.29 * pitch), (0.072, 0.29 * pitch)])
@@ -363,16 +384,28 @@ def baserunner_layout(pitch: float, u_end: float, odd: int, d: Detail, depth: fl
     if d.bars:
         u0, u1, wide = 0.2225, 0.3375, 0.0170
         rect = np.array([[u0, -wide], [u1, -wide], [u1, wide], [u0, wide]])
-        rings = [Ring(0, 0.0), Ring(0.0055, 0.42, "wall"), Ring(0.0080, 0.50, "edge")] if d.foot else [Ring(0, 0.0), Ring(0.0060, 0.50, "wall")]
-        sides, lid = loft(rect, rings, depth)
+        rings = [Ring(-0.0030, 0.0), Ring(0, 0.09, "foot"), Ring(0.0045, 0.41, "wall"), Ring(0.0075, 0.50, "edge")] if d.foot else [Ring(0, 0.0), Ring(0.0060, 0.50, "wall")]
+        sides, lid = loft(rect, rings, depth, 0.4 * d.cut)
         sides.append(flat_cell(lid, 0.50))
         bars = [c for k in range(odd - 2, 5, 2) for c in shifted(sides, k * pitch)]
     return Layout(pitch, cells, floors, bars)
 
 
 def flat_cell(corners: Array, height: float) -> Cell:
-    d, n = line_offsets([corners[0], corners[1]])
-    return Cell(corners, "bar", corners[0], d, n, height, 0.0, 1.0)
+    sides = np.roll(corners, -1, 0) - corners
+    i = int(np.linalg.norm(sides, axis=1).argmax())
+    d = sides[i] / np.linalg.norm(sides[i])
+    return Cell(corners, "bar", corners[i], d, left(d), height, 0.0, 1.0)
+
+
+def slope_cell(low: list[Array], high: list[Array], heights: tuple[float, float], zone: str, depth: float) -> Cell:
+    """The facet between two parallel lines (the high one may be a point), whichever way round they are given."""
+    a, b, c, d = low[0], low[1], high[-1], high[0]
+    if (b - a) @ left(d - b) > 0:
+        a, b, c, d = b, a, d, c
+    t = (b - a) / np.linalg.norm(b - a)
+    wide, rise = float((c - b) @ left(t)), heights[1] - heights[0]
+    return Cell(np.array([a, b, c, d]), zone, a, t, left(t), heights[0], rise / wide, math.hypot(wide, rise * depth) / wide)
 
 
 def lav_layout(pitch: float, u_end: float, odd: int, d: Detail, depth: float) -> Layout:
@@ -414,7 +447,7 @@ def lav_layout(pitch: float, u_end: float, odd: int, d: Detail, depth: float) ->
         near = [lp for lp in loops if lp[:, 1].max() > -1.5 * pitch and lp[:, 1].min() < 2.5 * pitch]
         inner = []
         for loop in near:
-            more, last = loft(loop, rings, depth)
+            more, last = loft(loop, rings, depth, d.cut)
             cells += more
             inner.append(last)
         if inner:
@@ -436,17 +469,22 @@ def wear_bars(centers: list[tuple[float, float]], arm: tuple[float, float], pitc
     def reach(h: float) -> float:
         return floor_half - d.foot * (1 - h / lip) if h < lip else floor_half + wall * (h - lip) / (1 - d.drop - lip)
 
-    levels = [(0.0, 0.0240), (lip, 0.0215), (0.38, 0.0185), (0.46, 0.0158)]             # height, half length along the valley
+    levels = [(0.0, 0.0255), (lip, 0.0215), (0.37, 0.0190), (0.46, 0.0160)]             # height, half length along the valley
+    brim, fillet = 0.55, 0.0040                                         # the top turns up where it meets the lugs
     cells = []
+    r, w = levels[-1][1], reach(0.46) - fillet
     for c in centers:
+        def at(run: float, cross: float) -> Array:
+            return c + run * along + cross * across
+
         here = []
-        for way in (1, -1):
-            t, n = way * along, way * across
+        for e in (1, -1):
             for (h0, r0), (h1, r1) in zip(levels, levels[1:]):
-                quad = np.array([c + r0 * t - reach(h0) * n, c + r0 * t + reach(h0) * n, c + r1 * t + reach(h1) * n, c + r1 * t - reach(h1) * n])
-                wide = r0 - r1
-                here.append(Cell(quad, "edge" if h1 == 0.46 else "wall", quad[0], n, -t, h0, (h1 - h0) / wide, math.hypot(wide, (h1 - h0) * depth) / wide))
-        r, w = levels[-1][1], reach(0.46)
+                here.append(slope_cell([at(e * r0, -reach(h0)), at(e * r0, reach(h0))], [at(e * r1, -reach(h1)), at(e * r1, reach(h1))],
+                                       (h0, h1), "edge" if h1 == 0.46 else "wall" if h0 else "foot", depth))
+            here.append(slope_cell([at(-r, e * w), at(r, e * w)], [at(fillet - r, e * reach(brim)), at(r - fillet, e * reach(brim))], (0.46, brim), "foot", depth))
+            for f in (1, -1):                                           # the turned-up side runs out in a small triangle at each end
+                here.append(slope_cell([at(f * r, e * w), at(f * r, e * reach(0.46))], [at(f * (r - fillet), e * reach(brim))], (0.46, brim), "foot", depth))
         here.append(flat_cell(np.array([c - r * along - w * across, c + r * along - w * across, c + r * along + w * across, c - r * along + w * across]), 0.46))
         cells += [q for k in range(-2, 4) for q in shifted(here, 2 * k * pitch)]
     return cells
@@ -560,11 +598,11 @@ def triangulate(layout: Layout, facets: Facets, d: Detail) -> Patch:
     for f, zone in zip(keep, zones):
         cu, ca = (sum(pts[i][k] for i in f) / 3 for k in (0, 1))
         splits = d.side_splits if zone == "side" else d.splits
-        whole = zone in ("wall", "edge", "foot")                                # these bend, so they stay triangles
+        whole = zone in ("wall", "edge", "foot", "corner")                                # these bend, so they stay triangles
         groups.append((zone, len(groups) if whole else int(np.searchsorted(facets.u, cu)), int((ca - lo) / p * splits)))
     joined, names = join_flats(pts, keep, groups)
     spots = [Polygon([pts[i] for i in f]).representative_point() for f in joined]
-    facet = ("wall", "edge", "foot", "bar")
+    facet = ("wall", "edge", "foot", "bar", "corner")
     return Patch(pts, [layout.lug(*q) for q in pts], joined, names,
                  [layout.cell(np.array([q.x, q.y]), 1e-6) if name in facet else None for q, name in zip(spots, names)],
                  [layout.lug_center(q) if name == "top" else None for q, name in zip(spots, names)])
