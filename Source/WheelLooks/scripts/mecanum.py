@@ -9,7 +9,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from parts import DECALS, GROOVE, HEX_SOCKET, MOUNT, PAINT, PAINT_GROOVE, TAU, UV_PER_M, Mesh, Profile, Size, add_back_nut, add_face_seam, add_lathe, planar_uv, simplify
+from parts import DECALS, GROOVE, MOUNT, PAINT, PAINT_GROOVE, TAU, UV_PER_M, Mesh, Profile, Size, add_back_nut, add_face_seam, add_lathe, planar_uv, simplify
 
 Array = np.ndarray
 ROLLER, CRADLE = "Rubber", "BlackMetal"      # the art's rollers are smooth, plain and dark
@@ -42,7 +42,7 @@ class Disc:
 
 END_CAP = Disc("Atlas3_Darker", 0.0930, 0.9060, 0.0815, 12, 1.04)         # Atlas3 piece 4, hub cap
 CAP_BOLT = Disc("Atlas3_Colorable", 0.96945, 0.78125, 0.0280, 4, 1.08) # Atlas3 piece 14, a domed head sunk in a ring
-SOCKET = Disc(DECALS, *HEX_SOCKET, 4, 1.10)                  # Decals piece 9, hex socket head
+SOCKET = Disc(DECALS, 0.2654, 0.98435, 0.0138, 4, 1.10)                  # Decals piece 9, hex socket head
 SLOT = ("Atlas3_Colorable", (0.6274, 0.1274, 0.8726, 0.2476))   # Atlas3 piece 38, framed black slot
 RUBBER_GROOVE = "Atlas4_VeryDark"
 
