@@ -36,9 +36,9 @@ TEXCONV = STEAM / "SpaceEngineersModSDK/Tools/TexturePacking/Tools/texconv.exe"
 TEXTURES = "Textures/Decals/Trails/"
 N = 1024                                # pixels while drawing; the file is half that
 STEP_SQUARED = 1.1                      # between two prints, metres squared; below 1, big wheels lose prints after a jump
-MARK = 0.147                            # one mark's share of the way the wheel rolls, in decal widths
-BAR = 0.062                             # half a bar's width, decal widths
-SLOPE = 0.52                            # steepest slope; what shows grows with its cube
+UNIT = 0.147                            # print lengths come in steps of this, decal widths, so wheels can share pictures
+BAR = 0.44                              # half a bar's length along the track, share of the way to the next bar
+SLOPE = 0.48                            # steepest slope; what shows grows with its cube
 SHADED_FROM = 35.0                      # metres from the camera; past it the marks darken, or light and shadow would blend to nothing
 
 # Ground materials on the GVK planets. Keen's own prints still show on any other.
@@ -54,7 +54,7 @@ class Wheel:
 
     @property
     def step_squared(self) -> float:
-        return STEP_SQUARED if self.size > 1 else (6 * MARK * self.size) ** 2
+        return STEP_SQUARED if self.size > 1 else (6 * UNIT * self.size) ** 2
 
     @property
     def seen_from(self) -> int:
@@ -62,9 +62,9 @@ class Wheel:
         return 300 if self.size > 2 else 200
 
     @property
-    def marks(self) -> int:
-        """Marks in one print, as many as fill the way to the next one."""
-        return max(1, round(self.step_squared ** 0.5 / self.size / MARK))
+    def units(self) -> int:
+        """The way to the next print, in UNITs."""
+        return max(1, round(self.step_squared ** 0.5 / self.size / UNIT))
 
 
 WHEELS = [Wheel("RealWheel1x1", 2.5, -0.1), Wheel("RealWheel2x2", 2.3, -0.6), Wheel("RealWheel", 3.7, -0.9),
@@ -89,14 +89,17 @@ def ease(x: np.ndarray, flat: float, soft: float) -> np.ndarray:
     return np.cos(np.clip((np.abs(x) - flat) / soft, 0, 1) * np.pi / 2) ** 2
 
 
-def rut(marks: int) -> np.ndarray:
-    """Normals: straight bars, each one rounded dip from side to side, fading out toward the tire's sides."""
+def rut(units: int) -> np.ndarray:
+    """Normals: broad bars, each one rounded dip along the track, fading out toward the tire's sides."""
+    bars = (units + 1) // 2
+    apart = units * UNIT / bars
     middles = (np.arange(N) + 0.5) / N - 0.5
     across, along = np.meshgrid(middles, middles)
-    uneven = along + 0.005 * noise(4, 7)
-    depth = sum(ease(uneven - MARK * (i - (marks - 1) / 2), 0, BAR) for i in range(marks))
-    depth *= ease(across + 0.012 * noise(3, 9), 0.24, 0.20) * (1 + 0.12 * noise(8, 9))
+    uneven = along + 0.007 * noise(4, 7)
+    depth = sum(ease(uneven - apart * (i - (bars - 1) / 2), 0, BAR * apart) for i in range(bars))
+    depth *= ease(across + 0.012 * noise(3, 9), 0.17, 0.29) * (1 + 0.12 * noise(8, 7))
     down, right = np.gradient(-depth)
+    right *= 0.6                                       # the ends add up to dark side bands behind many wheels
     steep = np.hypot(down, right)
     # The game shows a slope by about its cube, so a plain dip would show only as two thin lines where it is steepest.
     scale = SLOPE * np.cbrt(steep / np.quantile(steep, 0.999)) / np.maximum(steep, 1e-12)
@@ -104,18 +107,18 @@ def rut(marks: int) -> np.ndarray:
     return n / np.linalg.norm(n, axis=-1, keepdims=True)
 
 
-def write_texture(marks: int) -> None:
+def write_texture(units: int) -> None:
     """Gloss, in the alpha, is 0 as in Keen's prints. The game takes what shows from the slopes, so no mask is needed."""
     rgba = np.zeros((N, N, 4), np.uint8)
-    rgba[..., :3] = np.round((rut(marks) + 1) * 127.5)
+    rgba[..., :3] = np.round((rut(units) + 1) * 127.5)
     out = ROOT / "Content" / TEXTURES
     out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as temp:
-        png = Path(temp) / f"WheelRut{marks}_ng.png"
+        png = Path(temp) / f"WheelRut{units}_ng.png"
         Image.fromarray(rgba).save(png)
         subprocess.run([str(TEXCONV), "-nologo", "-y", "-sepalpha", "-w", str(N // 2), "-h", str(N // 2), "-f", "BC7_UNORM",
                         "-o", str(out), str(png)], check=True, stdout=subprocess.DEVNULL)
-    (out / f"WheelRut{marks}_ng.DDS").rename(out / f"WheelRut{marks}_ng.dds")      # texconv writes the ending in capitals
+    (out / f"WheelRut{units}_ng.DDS").rename(out / f"WheelRut{units}_ng.dds")      # texconv writes the ending in capitals
 
 
 def write_flat(name: str, four_cc: int, pixel: bytes) -> None:
@@ -151,7 +154,7 @@ def keen_blacklist() -> dict[str, list[str]]:
 def definition(wheel: Wheel, source: str, ground: str, banned: list[str]) -> str:
     lines = ["<Decal>", "\t<Id>", "\t\t<TypeId>DecalDefinition</TypeId>", f"\t\t<SubtypeId>Rut_{source}_{ground}</SubtypeId>", "\t</Id>",
              f"\t<Target>{ground}</Target>", f"\t<Source>{source}</Source>", "\t<Material>", "\t\t<DecalType>NormalColorExtMap</DecalType>",
-             f"\t\t<NormalmapTexture>{TEXTURES}WheelRut{wheel.marks}_ng.dds</NormalmapTexture>",
+             f"\t\t<NormalmapTexture>{TEXTURES}WheelRut{wheel.units}_ng.dds</NormalmapTexture>",
              f"\t\t<ColorMetalTexture>{TEXTURES}WheelRut_cm.dds</ColorMetalTexture>",
              f"\t\t<ExtensionsTexture>{TEXTURES}WheelRut_add.dds</ExtensionsTexture>",
              f"\t\t<AlphamaskTexture>{TEXTURES}Wheel3x3_alphamask.dds</AlphamaskTexture>", "\t</Material>", "\t<Rotation>0</Rotation>",
@@ -220,7 +223,7 @@ def track(prints: np.ndarray, size: float, step: float, shaded: bool, sun_from: 
 
 def preview(path: str) -> None:
     wheel = WHEELS[2]
-    keen, ours = picture(str(KEEN / TEXTURES / "Wheel3x3_ng.dds")), rut(wheel.marks)
+    keen, ours = picture(str(KEEN / TEXTURES / "Wheel3x3_ng.dds")), rut(wheel.units)
     sheet = Image.new("RGB", (430 * 4, 458 * 4), (24, 24, 28))
     for column, (sun_from, sun_height) in enumerate(((180, 20), (270, 20), (180, 45), (225, 45))):
         for row, wheels in enumerate((1, 5)):
@@ -236,11 +239,11 @@ def main() -> None:
     if options.preview:
         preview(options.preview)
         return
-    pictures = sorted({wheel.marks for wheel in WHEELS})
-    for marks in pictures:
-        write_texture(marks)
+    pictures = sorted({wheel.units for wheel in WHEELS})
+    for units in pictures:
+        write_texture(units)
     write_shading()
-    print("wrote pictures with %s marks and %d definitions" % (pictures, write_definitions()))
+    print("wrote pictures %s and %d definitions" % (pictures, write_definitions()))
 
 
 if __name__ == "__main__":
