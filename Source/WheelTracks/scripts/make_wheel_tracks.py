@@ -37,9 +37,9 @@ TEXTURES = "Textures/Decals/Trails/"
 N = 1024                                # pixels while drawing; the file is half that
 STEP_SQUARED = 1.1                      # between two prints, metres squared; below 1, big wheels lose prints after a jump
 MARK = 0.147                            # one mark's share of the way the wheel rolls, in decal widths
-SHOULDER_ANGLE = np.radians(8)
-BLUR = 0.019                             # in decal widths: clean block outlines look stamped
-SLOPE = 0.45                            # steepest slope; what shows grows with about its cube
+BAR_SLOPE = 0.50                        # steepest slope of a bar's walls
+BAR_WALL = 0.05                         # decal widths
+DIP = 0.030                             # decal widths; without it the bars vanish when the sun stands to the side
 SHADED_FROM = 35.0                      # metres from the camera; past it the marks darken, or light and shadow would blend to nothing
 
 # Ground materials on the GVK planets. Keen's own prints still show on any other.
@@ -85,38 +85,29 @@ def noise(seed: int, spots: int) -> np.ndarray:
     return smooth / np.abs(smooth).max()
 
 
-def blurred(depth: np.ndarray) -> np.ndarray:
-    waves = np.fft.fftfreq(N) * N
-    keep = np.exp(-2 * (np.pi * BLUR * waves) ** 2)
-    return np.fft.ifft2(np.fft.fft2(depth) * keep[:, None] * keep[None, :]).real
+def ease(x: np.ndarray, flat: float, soft: float) -> np.ndarray:
+    """1 up to flat on both sides of 0, then easing to 0 over soft."""
+    return np.cos(np.clip((np.abs(x) - flat) / soft, 0, 1) * np.pi / 2) ** 2
 
 
-def block(across: np.ndarray, along: np.ndarray, half_width: float) -> np.ndarray:
-    """Depth, 0 to 1, of one tread block's dent: a rounded rectangle with soft walls, softest at its ends."""
-    half_length, wall, corner = 0.045, 0.060, 0.035
-    x = (np.abs(across) - half_width) / 1.25 + corner      # steep ends add up to dark lines behind many wheels
-    y = np.abs(along) - half_length + corner
-    outside = np.hypot(np.maximum(x, 0), np.maximum(y, 0)) + np.minimum(np.maximum(x, y), 0) - corner
-    t = np.clip(0.5 - outside / wall, 0, 1)
-    return t * t * (3 - 2 * t)
+def dip(across: np.ndarray, along: np.ndarray, marks: int) -> np.ndarray:
+    """Depth of one print's share of a shallow dip; neighbours overlap and add up to an even one."""
+    step = marks * MARK
+    fade = min(0.48, 0.98 - step)
+    share = min(1, step / 0.48, (fade / 0.24) ** 2)      # a short fade would show as one dark bar per print
+    return DIP * share * ease(across, 0, 0.43) * ease(along, max(0, (step - fade) / 2), fade)
 
 
 def rut(marks: int) -> np.ndarray:
-    """Normals: rows of three blocks. A real height, so each has as much slope to the sun as away from it."""
+    """Normals: straight bars that fade out toward the tire's sides, in a shallow dip. A real height, so light and shadow match."""
     middles = (np.arange(N) + 0.5) / N - 0.5
     across, along = np.meshgrid(middles, middles)
-    across, along = across + 0.012 * noise(3, 9), along + 0.012 * noise(4, 9)      # uneven sand
-    depth = np.zeros((N, N))
-    cos, sin = np.cos(SHOULDER_ANGLE), np.sin(SHOULDER_ANGLE)
-    for i in range(marks):
-        forward = along - MARK * (i - (marks - 1) / 2)
-        depth = np.maximum(depth, block(across, forward, 0.135))
-        for side in (-1, 1):
-            out = side * across - 0.285
-            depth = np.maximum(depth, block(cos * out - sin * forward, sin * out + cos * forward, 0.105))
-    down, right = np.gradient(-blurred(depth) * (1 + 0.10 * noise(8, 11)))
-    scale = SLOPE / np.quantile(np.hypot(down, right), 0.999)
-    n = np.stack([-right * scale, down * scale, np.ones((N, N))], -1)
+    uneven = along + 0.005 * noise(4, 7)
+    bars = sum(ease(uneven - MARK * (i - (marks - 1) / 2), 0.018, BAR_WALL) for i in range(marks))
+    bars *= ease(across + 0.012 * noise(3, 9), 0.28, 0.16) * (1 + 0.2 * noise(8, 14))
+    depth = bars * BAR_SLOPE * BAR_WALL * 2 / np.pi + dip(across, along, marks)
+    down, right = np.gradient(-depth * N)
+    n = np.stack([-right, down, np.ones((N, N))], -1)
     return n / np.linalg.norm(n, axis=-1, keepdims=True)
 
 
