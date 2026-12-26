@@ -85,10 +85,11 @@ def rut(marks: int) -> np.ndarray:
             inward = 0.5 - side * across
             sway = 0.010 * np.cos(2 * np.pi * y / MARK)             # the side bulges out a little at each mark
             dash = bump(y, 0.33 * MARK, 0.19 * MARK)
-            slope_across -= side * SIDE_SLOPE * dash * bump(inward - SIDE + sway, 0.006, 0.060)
+            down, up = bump(inward - SIDE + sway, 0.006, 0.054), bump(inward - SIDE - 0.062 + sway, 0.006, 0.054)
+            slope_across -= side * SIDE_SLOPE * dash * (down - up)  # a groove: a slope facing the sun nearly vanishes, the other half doesn't
         ripple = y + 0.12 * MARK * np.cos(2 * np.pi * across) + 0.04 * MARK * np.sin(17 * across + 2 * i)
         worn = 0.80 + 0.20 * np.sin(21 * across + 2.4 * i + 0.6) * np.cos(8 * across - i)
-        floor = bump(across, 0.20, 0.17) * bump(ripple, 0.36 * MARK, 0.14 * MARK)
+        floor = bump(across, 0.17, 0.13) * bump(ripple, 0.36 * MARK, 0.14 * MARK)
         slope_along += FLOOR_SLOPE * worn * floor * np.sin(2 * np.pi * ripple / MARK)
     n = np.stack([slope_across, slope_along, np.ones((N, N))], -1)
     return n / np.linalg.norm(n, axis=-1, keepdims=True)
@@ -159,8 +160,8 @@ def picture(name: str) -> np.ndarray:
     return n / np.linalg.norm(n, axis=-1, keepdims=True)
 
 
-def track(prints: np.ndarray, size: float, step: float) -> Image.Image:
-    """A bend on sand in a low sun. Slopes show as in PixelUtils.hlsli: 4 x (1 - z), darkened by z^4."""
+def track(prints: np.ndarray, size: float, step: float, sun_from: float = 0) -> Image.Image:
+    """A bend on sand in a low sun. Slopes show as in PixelUtils.hlsli: 4 x (1 - z), darkened by z^4. The sun turns by sun_from, degrees."""
     high, wide, bend = 17 * METRE, 9 * METRE, 11.0
     rows, cols = np.mgrid[0:high, 0:wide]
     x, y = cols / METRE + 0.5, (high - rows) / METRE
@@ -187,10 +188,10 @@ def track(prints: np.ndarray, size: float, step: float) -> Image.Image:
     gy, gx = np.gradient(grain * 0.6)
     ground += np.stack([-gx, gy, np.zeros_like(gx)], -1)
     ground /= np.linalg.norm(ground, axis=-1, keepdims=True)
-    turn, up = np.radians(35), np.radians(50)
+    turn, up = np.radians(35 + sun_from), np.radians(45)
     sun = np.clip(ground @ np.array([-np.cos(up) * np.cos(turn), np.cos(up) * np.sin(turn), np.sin(up)]), 0, 1)[..., None]
     sand = np.array([0.60, 0.44, 0.28]) * (1 + 0.25 * grain[..., None])
-    lit = sand * dark * (sun * np.array([1, 0.96, 0.88]) + 0.45 * np.array([0.9, 0.95, 1.0]))
+    lit = 1.15 * sand * dark * (sun * np.array([1, 0.96, 0.88]) + 0.30 * np.array([0.9, 0.95, 1.0]))
     return Image.fromarray((np.clip(lit, 0, 1) ** 0.5 * 255).astype(np.uint8))
 
 
