@@ -38,7 +38,8 @@ N = 1024                                # pixels while drawing; the file is half
 STEP_SQUARED = 1.1                      # between two prints, metres squared; below 1, big wheels lose prints after a jump
 MARK = 0.147                            # one mark's share of the way the wheel rolls, in decal widths
 SHOULDER_ANGLE = np.radians(8)
-SLOPE = 0.66                            # steepest slope; what shows grows with about its cube
+BLUR = 0.019                             # in decal widths: clean block outlines look stamped
+SLOPE = 0.45                            # steepest slope; what shows grows with about its cube
 SHADED_FROM = 35.0                      # metres from the camera; past it the marks darken, or light and shadow would blend to nothing
 
 # Ground materials on the GVK planets. Keen's own prints still show on any other.
@@ -84,6 +85,12 @@ def noise(seed: int, spots: int) -> np.ndarray:
     return smooth / np.abs(smooth).max()
 
 
+def blurred(depth: np.ndarray) -> np.ndarray:
+    waves = np.fft.fftfreq(N) * N
+    keep = np.exp(-2 * (np.pi * BLUR * waves) ** 2)
+    return np.fft.ifft2(np.fft.fft2(depth) * keep[:, None] * keep[None, :]).real
+
+
 def block(across: np.ndarray, along: np.ndarray, half_width: float) -> np.ndarray:
     """Depth, 0 to 1, of one tread block's dent: a rounded rectangle with soft walls, softest at its ends."""
     half_length, wall, corner = 0.045, 0.060, 0.035
@@ -98,7 +105,7 @@ def rut(marks: int) -> np.ndarray:
     """Normals: rows of three blocks. A real height, so each has as much slope to the sun as away from it."""
     middles = (np.arange(N) + 0.5) / N - 0.5
     across, along = np.meshgrid(middles, middles)
-    across, along = across + 0.006 * noise(3, 9), along + 0.006 * noise(4, 9)      # uneven sand
+    across, along = across + 0.012 * noise(3, 9), along + 0.012 * noise(4, 9)      # uneven sand
     depth = np.zeros((N, N))
     cos, sin = np.cos(SHOULDER_ANGLE), np.sin(SHOULDER_ANGLE)
     for i in range(marks):
@@ -107,8 +114,8 @@ def rut(marks: int) -> np.ndarray:
         for side in (-1, 1):
             out = side * across - 0.285
             depth = np.maximum(depth, block(cos * out - sin * forward, sin * out + cos * forward, 0.105))
-    down, right = np.gradient(-depth * (1 + 0.18 * noise(5, 14)))
-    scale = SLOPE / np.hypot(down, right).max()
+    down, right = np.gradient(-blurred(depth) * (1 + 0.10 * noise(8, 11)))
+    scale = SLOPE / np.quantile(np.hypot(down, right), 0.999)
     n = np.stack([-right * scale, down * scale, np.ones((N, N))], -1)
     return n / np.linalg.norm(n, axis=-1, keepdims=True)
 
