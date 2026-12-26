@@ -18,9 +18,10 @@ scale is half its size). The link frame already matches Tank Tracks: X across, Y
 import os
 import bpy
 
-CONTENT = r"C:\Users\blayl\source\repos\MDK2 Mods\GVK_Suspension\Content"
-HERE = r"C:\Users\blayl\source\repos\MDK2 Mods\GVK_Suspension\Source\KharakTreadMk2\scripts"
-SNAP = r"C:\Users\blayl\.agents\skills\se-dev-seut\scripts\decal_snap.py"
+REPO = os.path.abspath(globals().get("__file__") or bpy.data.filepath).rpartition(os.sep + "Source" + os.sep)[0]
+CONTENT = os.path.join(REPO, "Content")
+HERE = os.path.join(REPO, "Source", "KharakTreadMk2", "scripts")
+SNAP = os.path.join(os.path.expanduser("~"), ".agents", "skills", "se-dev-blender", "scripts", "decal_snap.py")
 LINK = globals().get("LINK", "small")        # "small" or "5x5" (kt2_r3_geom.py)
 NAME = "KharakTreadMk2_5x5" if LINK == "5x5" else "KharakTreadMk2"
 PART_NAMES = ("plate", "tip", "pad_front", "pad_rear", "rod", "horn", "seam", "decals")
@@ -108,7 +109,7 @@ def scene(name, levels, suffix):
         if dist:
             col.seut.lod_distance = dist
         if max(abs(v.co.x) for v in roots[kind].data.vertices) > 2.0 and geom(level)["DECALS"]:
-            # past 2 m the game's vertex rounding can sink a 1.5 mm decal into its surface (se-dev-seut, "Decal offset")
+            # past 2 m the game's vertex rounding can sink a 1.5 mm decal into its surface (se-dev-blender, "Decal offset")
             ns = {"__name__": "decal_snap_lib"}
             exec(open(SNAP).read(), ns)
             print(name, kind, "decal snap", ns["snap"](col))

@@ -1,7 +1,7 @@
 """Stretch the arm of a SEUT-imported suspension model along world -Y.
 
 Run inside Blender with exec(open(path).read(), ns). Uses world space throughout.
-Rules (se-dev-seut kitbash.md):
+Rules (se-dev-blender kitbash.md):
   - Arm islands: every vertex with world y < cut moves by -lift in y.
   - Tiling materials: UVs of moved loops shift by -lift * dUV/dy per UV island,
     so stretched faces keep their texel density and stay continuous.

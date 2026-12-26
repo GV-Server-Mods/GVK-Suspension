@@ -1,9 +1,10 @@
+import os
 import bpy
 import numpy as np
 from mathutils import Vector
 
 DS = {}
-exec(open(r"C:\Users\blayl\source\repos\se-dev-seut\scripts\decal_snap.py").read(), DS)
+exec(open(os.path.join(os.path.expanduser("~"), ".agents", "skills", "se-dev-blender", "scripts", "decal_snap.py")).read(), DS)
 DEC, KEEP = DS["DEC"], DS["KEEP"]
 
 

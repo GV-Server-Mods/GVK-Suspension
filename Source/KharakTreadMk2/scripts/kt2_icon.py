@@ -7,6 +7,7 @@
 #   -- RubberTrack.png RubberTrack 0.90 1 0.80
 # Then icon_label.py puts the design's name on top.
 import math
+import os
 import sys
 import bpy
 import mathutils
@@ -20,7 +21,8 @@ if len(a) >= 4:
     ROOT, PITCH, SX = a[1], float(a[2]), float(a[3])
     SZ = float(a[4]) if len(a) >= 5 else 1.0
 else:
-    HERE = r"C:\Users\blayl\source\repos\MDK2 Mods\GVK_Suspension\Source\KharakTreadMk2\scripts"
+    REPO = os.path.abspath(globals().get("__file__") or bpy.data.filepath).rpartition(os.sep + "Source" + os.sep)[0]
+    HERE = os.path.join(REPO, "Source", "KharakTreadMk2", "scripts")
     g = {"__name__": "kt2_r3_geom_lib", "LINK": "small", "LEVEL": "main"}
     exec(open(HERE + r"\kt2_r3_geom.py").read(), g)
     ROOT, PITCH = "KharakTreadMk2", 2 * g["HINGE_Y"]

@@ -19,7 +19,8 @@ import os
 import bpy
 from mathutils import Matrix, Vector
 
-ROOT = r"C:\Users\blayl\source\repos\MDK2 Mods\GVK_Suspension\Source\KharakTreadMk2"
+REPO = os.path.abspath(globals().get("__file__") or bpy.data.filepath).rpartition(os.sep + "Source" + os.sep)[0]
+ROOT = os.path.join(REPO, "Source", "KharakTreadMk2")
 LIB = {"__name__": "kt2_build_lib"}
 exec(open(os.path.join(ROOT, "scripts", "kt2_build.py")).read(), LIB)
 REV = {"__name__": "kt2_review_lib"}

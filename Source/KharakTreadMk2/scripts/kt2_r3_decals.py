@@ -13,14 +13,16 @@ some extra decals to help sell the scale"):
 Every quad is lifted 1.5 mm and wound so (U, V, normal) is right-handed. Small link: nothing (5x5 only for now).
 """
 import math
+import os
 import bmesh
 import bpy
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
 LIB = next(bpy.path.abspath(lb.filepath) for lb in bpy.data.libraries if lb.filepath.endswith("Materials.blend"))
-HERE = r"C:\Users\blayl\source\repos\MDK2 Mods\GVK_Suspension\Source\KharakTreadMk2\scripts"
-INI = r"C:\Users\blayl\source\repos\MDK2 Mods\GVK_Suspension\Content\Data\TankTracks.ini"
+REPO = os.path.abspath(globals().get("__file__") or bpy.data.filepath).rpartition(os.sep + "Source" + os.sep)[0]
+HERE = os.path.join(REPO, "Source", "KharakTreadMk2", "scripts")
+INI = os.path.join(REPO, "Content", "Data", "TankTracks.ini")
 LINK = globals().get("LINK", "small")
 GEO = {"__name__": "kt2_r3_geom_lib", "LINK": LINK, "LEVEL": globals().get("LEVEL", "main")}   # main and LOD1
 exec(open(HERE + r"\kt2_r3_geom.py").read(), GEO)
@@ -88,7 +90,7 @@ def quad(bm, uv, slot, c, n, t, w, l, box):
 
 
 def disc(bm, uv, slot, c, n, t, size, k, box, sides=24):
-    """A round piece cut to radius k * size (se-dev-seut atlas-regions.md, "Cropping a round piece to a smaller
+    """A round piece cut to radius k * size (se-dev-blender atlas-regions.md, "Cropping a round piece to a smaller
     circle"): a polygon on the face, UVs on the same circle round the piece's centre, right-handed; round in game."""
     c, t, b, back = frame(c, n, t)
     u0, v0, u1, v1 = box
