@@ -1,13 +1,18 @@
-"""Make the plain ruts wheels leave on the ground, in place of Keen's tire prints.
+"""Make the soft ruts wheels leave on the ground, in place of Keen's tire prints.
 
-    python Source/WheelTracks/scripts/make_wheel_tracks.py [plain|worn] [--preview <file.png>]
+    python Source/WheelTracks/scripts/make_wheel_tracks.py [--preview <file.png>]
 
-Writes Content/Textures/Decals/Trails/WheelRut_ng.dds and Content/Data/Decals_wheel_ruts.sbc. With --preview it only
-draws the ruts beside Keen's prints, shaded the way the game's Decals.hlsl does it.
+Writes Content/Textures/Decals/Trails/WheelRut<marks>_ng.dds and Content/Data/Decals_wheel_ruts.sbc. With --preview it
+only draws a turning 3x3 with Keen's prints and with the ruts, shaded the way the game's Decals.hlsl does it.
 
 How the ruts win over Keen's prints: a wheel first looks for a print made for the ground's own material (Sand, Soil,
 ...) and only then for GenericMaterial (MyWheel.ProcessTrails). Keen's are all GenericMaterial, and a second one for
 that would be mixed with Keen's at random, so ours name the material.
+
+Why a print every metre: the game holds the distance between prints squared (size x Spacing), but after a skipped print
+MyWheel.CheckTrail steps by that squared number. With Keen's 3.2 m it steps 10.4 m, overshoots and strews prints far off
+the path; near 1 m both numbers are the same. So a picture only has marks in a short band across its middle, and they
+stop short of the band's ends, so no line runs across a joint between two prints.
 """
 import argparse
 import re
@@ -25,8 +30,11 @@ KEEN = STEAM / "SpaceEngineers" / "Content"
 TEXCONV = STEAM / "SpaceEngineersModSDK/Tools/TexturePacking/Tools/texconv.exe"
 TEXTURES = "Textures/Decals/Trails/"
 N = 1024                                # pixels while drawing; the file is half that
-WALL = (0.045, 0.165)                   # where the rut's side runs, share of the decal's width in from its edge
-DEEP = 0.046                            # rut depth, share of the decal's width; the game fades slopes gentler than about 1 in 3
+STEP_SQUARED = 1.1                      # between two prints, metres squared; below 1, big wheels lose prints after a jump
+MARK = 0.147                            # one mark's share of the way the wheel rolls, in decal widths
+SIDE = 0.105                            # middle of the rut's side, share of the decal's width in from its edge
+SIDE_SLOPE = 0.51                       # steepest slopes; what shows grows with about their cube
+FLOOR_SLOPE = 0.52
 
 # Ground materials on the GVK planets. Keen's own prints still show on any other.
 GROUNDS = ("Sand", "Soil", "SoilDry", "Grass", "GrassDry", "Snow", "Rock", "Ice")
@@ -37,67 +45,62 @@ class Wheel:
     """A wheel's print, metres. Keen's numbers, except the 5x5's size: Keen's print fills less of its picture there."""
     subtype: str
     size: float
-    spacing: float          # metres between two prints, squared, over the size
     offset: float           # along the axle, toward the suspension
 
+    @property
+    def step_squared(self) -> float:
+        return STEP_SQUARED if self.size > 1 else (6 * MARK * self.size) ** 2
 
-WHEELS = [Wheel("RealWheel1x1", 2.5, 2.2, -0.1), Wheel("RealWheel2x2", 2.3, 1.9, -0.6), Wheel("RealWheel", 3.7, 2.8, -0.9),
-          Wheel("RealWheel5x5", 7.1, 5.0, -0.8), Wheel("SmallRealWheel1x1", 0.55, 0.5, -0.02),
-          Wheel("SmallRealWheel2x2", 0.5, 0.45, -0.12), Wheel("SmallRealWheel", 0.7, 0.6, -0.2), Wheel("SmallRealWheel5x5", 1.42, 1.25, -0.15)]
+    @property
+    def marks(self) -> int:
+        """Marks in one print, as many as fill the way to the next one."""
+        return max(1, round(self.step_squared ** 0.5 / self.size / MARK))
+
+
+WHEELS = [Wheel("RealWheel1x1", 2.5, -0.1), Wheel("RealWheel2x2", 2.3, -0.6), Wheel("RealWheel", 3.7, -0.9),
+          Wheel("RealWheel5x5", 7.1, -0.8), Wheel("SmallRealWheel1x1", 0.55, -0.02), Wheel("SmallRealWheel2x2", 0.5, -0.12),
+          Wheel("SmallRealWheel", 0.7, -0.2), Wheel("SmallRealWheel5x5", 1.42, -0.15)]
 
 
 # ---- the picture ----------------------------------------------------------
 
-def noise(seed: int, across: int, along: int) -> np.ndarray:
-    """Smooth bumps that repeat in both directions, -1 to 1."""
-    spots = np.fft.fft2(np.random.default_rng(seed).random((along, across)) * 2 - 1)
-    full = np.zeros((N, N), complex)
-    rows, cols = (np.fft.fftfreq(n, 1 / n).astype(int) for n in (along, across))
-    full[np.ix_(rows % N, cols % N)] = spots
-    smooth = np.fft.ifft2(full).real
-    return smooth / np.abs(smooth).max()
+def bump(x: np.ndarray, flat: float, soft: float) -> np.ndarray:
+    """1 up to flat on both sides of 0, then easing to 0 over soft."""
+    return np.cos(np.clip((np.abs(x) - flat) / soft, 0, 1) * np.pi / 2) ** 2
 
 
-def ease(x: np.ndarray, start: float, end: float) -> np.ndarray:
-    t = np.clip((x - start) / (end - start), 0, 1)
-    return t * t * t * (t * (6 * t - 15) + 10)
-
-
-def rut_height(kind: str) -> np.ndarray:
-    """Ground height in decal widths. Columns run across the rut, rows along the way the wheel rolls."""
-    middles = (np.arange(N) + 0.5) / N
+def rut(marks: int) -> np.ndarray:
+    """Normals. Columns run across the rut, rows along the way the wheel rolls."""
+    middles = (np.arange(N) + 0.5) / N - 0.5
     across, along = np.meshgrid(middles, middles)
-    wander = 0.006 * noise(1, 2, 6)
-    inward = np.minimum(across + wander, 1 - across + 0.7 * wander)
-    pushed_up = 0.010 * np.exp(-((inward - WALL[0] + 0.008) / 0.020) ** 2)
-    floor = ease(inward, WALL[0] + 0.05, WALL[1] + 0.05)
-    height = pushed_up - DEEP * ease(inward, *WALL) + floor * (0.0095 * noise(3, 7, 9) + 0.0030 * noise(4, 16, 20))
-    if kind == "worn":
-        bow = np.sqrt((across - 0.5) ** 2 + 0.006)
-        height += floor * 0.0085 * np.cos(2 * np.pi * (7 * along + 1.2 * bow)) * (1 + 0.5 * noise(5, 4, 5))
-    return height
-
-
-def normals(height: np.ndarray) -> np.ndarray:
-    dx = (np.roll(height, -1, 1) - np.roll(height, 1, 1)) * N / 2
-    dy = (np.roll(height, -1, 0) - np.roll(height, 1, 0)) * N / 2
-    n = np.stack([-dx, dy, np.ones_like(height)], -1)
+    slope_across, slope_along = np.zeros((N, N)), np.zeros((N, N))
+    for i in range(marks):
+        y = along - MARK * (i - (marks - 1) / 2)
+        for side in (-1, 1):
+            inward = 0.5 - side * across
+            sway = 0.010 * np.cos(2 * np.pi * y / MARK)             # the side bulges out a little at each mark
+            dash = bump(y, 0.33 * MARK, 0.19 * MARK)
+            slope_across -= side * SIDE_SLOPE * dash * bump(inward - SIDE + sway, 0.006, 0.060)
+        ripple = y + 0.12 * MARK * np.cos(2 * np.pi * across) + 0.04 * MARK * np.sin(17 * across + 2 * i)
+        worn = 0.80 + 0.20 * np.sin(21 * across + 2.4 * i + 0.6) * np.cos(8 * across - i)
+        floor = bump(across, 0.20, 0.17) * bump(ripple, 0.36 * MARK, 0.14 * MARK)
+        slope_along += FLOOR_SLOPE * worn * floor * np.sin(2 * np.pi * ripple / MARK)
+    n = np.stack([slope_across, slope_along, np.ones((N, N))], -1)
     return n / np.linalg.norm(n, axis=-1, keepdims=True)
 
 
-def write_texture(kind: str) -> None:
+def write_texture(marks: int) -> None:
     """Gloss, in the alpha, is 0 as in Keen's prints. The game takes what shows from the slopes, so no mask is needed."""
-    n = normals(rut_height(kind))
     rgba = np.zeros((N, N, 4), np.uint8)
-    rgba[..., :3] = np.round((n + 1) * 127.5)
+    rgba[..., :3] = np.round((rut(marks) + 1) * 127.5)
     out = ROOT / "Content" / TEXTURES
     out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as temp:
-        png = Path(temp) / "WheelRut_ng.png"
+        png = Path(temp) / f"WheelRut{marks}_ng.png"
         Image.fromarray(rgba).save(png)
         subprocess.run([str(TEXCONV), "-nologo", "-y", "-sepalpha", "-w", str(N // 2), "-h", str(N // 2), "-f", "BC7_UNORM",
                         "-o", str(out), str(png)], check=True, stdout=subprocess.DEVNULL)
-    (out / "WheelRut_ng.DDS").rename(out / "WheelRut_ng.dds")      # texconv writes the ending in capitals
+    (out / f"WheelRut{marks}_ng.DDS").rename(out / f"WheelRut{marks}_ng.dds")      # texconv writes the ending in capitals
 
 
 # ---- the definitions ------------------------------------------------------
@@ -119,9 +122,9 @@ def keen_blacklist() -> dict[str, list[str]]:
 def definition(wheel: Wheel, source: str, ground: str, banned: list[str]) -> str:
     lines = ["<Decal>", "\t<Id>", "\t\t<TypeId>DecalDefinition</TypeId>", f"\t\t<SubtypeId>Rut_{source}_{ground}</SubtypeId>", "\t</Id>",
              f"\t<Target>{ground}</Target>", f"\t<Source>{source}</Source>", "\t<Material>", "\t\t<DecalType>NormalMap</DecalType>",
-             f"\t\t<NormalmapTexture>{TEXTURES}WheelRut_ng.dds</NormalmapTexture>",
+             f"\t\t<NormalmapTexture>{TEXTURES}WheelRut{wheel.marks}_ng.dds</NormalmapTexture>",
              f"\t\t<AlphamaskTexture>{TEXTURES}Wheel3x3_alphamask.dds</AlphamaskTexture>", "\t</Material>", "\t<Rotation>0</Rotation>",
-             f"\t<MinSize>{wheel.size}</MinSize>", f"\t<MaxSize>{wheel.size}</MaxSize>", f"\t<Spacing>{wheel.spacing}</Spacing>",
+             f"\t<MinSize>{wheel.size}</MinSize>", f"\t<MaxSize>{wheel.size}</MaxSize>", f"\t<Spacing>{wheel.step_squared / wheel.size:.4f}</Spacing>",
              f"\t<XOffset>{wheel.offset}</XOffset>", "\t<Depth>0.2</Depth>", "\t<RenderDistance>120.0</RenderDistance>"]
     if banned:
         lines += ["\t<Blacklist>"] + [f"\t\t<VoxelMaterial>{v}</VoxelMaterial>" for v in banned] + ["\t</Blacklist>"]
@@ -144,53 +147,70 @@ def write_definitions() -> int:
 
 # ---- the preview ----------------------------------------------------------
 
-def keen_print(name: str) -> np.ndarray:
-    n = np.array(Image.open(KEEN / TEXTURES / name).convert("RGB")).astype(float) / 127.5 - 1
+METRE = 60                              # pixels
+
+def picture(name: str) -> np.ndarray:
+    n = np.array(Image.open(name).convert("RGB")).astype(float) / 127.5 - 1
     return n / np.linalg.norm(n, axis=-1, keepdims=True)
 
 
-def shaded(print_normals: np.ndarray) -> Image.Image:
-    """Two prints in a row on sand in a low sun. Slopes show as in PixelUtils.hlsli: 4 x (1 - z), and light^4 in the creases."""
-    high, wide, edge = N * 2, N + 200, 100
+def track(prints: np.ndarray, size: float, step: float) -> Image.Image:
+    """A bend on sand in a low sun. Slopes show as in PixelUtils.hlsli: 4 x (1 - z), darkened by z^4."""
+    high, wide, bend = 17 * METRE, 9 * METRE, 11.0
+    rows, cols = np.mgrid[0:high, 0:wide]
+    x, y = cols / METRE + 0.5, (high - rows) / METRE
+    ground = np.zeros((high, wide, 3))
+    ground[..., 2] = 1
+    dark = np.ones((high, wide, 1))
+    turns = np.arange(-2.0, 19.0, step) / bend
+    for turn in turns:
+        right, ahead = np.array([np.cos(turn), -np.sin(turn)]), np.array([np.sin(turn), np.cos(turn)])
+        dx, dy = x - 3.0 - bend * (1 - np.cos(turn)), y - bend * np.sin(turn)
+        u, v = (dx * right[0] + dy * right[1]) / size + 0.5, 0.5 - (dx * ahead[0] + dy * ahead[1]) / size
+        inside = (abs(u - 0.5) < 0.5) & (abs(v - 0.5) < 0.5)
+        pixels = len(prints)
+        n = prints[(v[inside] * pixels).astype(int), (u[inside] * pixels).astype(int)]
+        shows = np.clip((1 - n[:, 2:]) * 4, 0, 1)
+        world = np.column_stack([n[:, 0] * right[0] + n[:, 1] * ahead[0], n[:, 0] * right[1] + n[:, 1] * ahead[1], n[:, 2]])
+        ground[inside] = ground[inside] * (1 - shows) + world * shows
+        dark[inside] = dark[inside] * (1 - shows) + n[:, 2:] ** 4 * shows
     rng = np.random.default_rng(9)
     grain = np.zeros((high, wide))
     for cell, share in ((4, 0.5), (16, 0.3), (64, 0.25)):
         dots = Image.fromarray((rng.random((high // cell + 2, wide // cell + 2)) * 255).astype(np.uint8)).resize((wide, high), Image.Resampling.BICUBIC)
         grain += share * (np.array(dots) / 255 - 0.5)
-    n = np.zeros((high, wide, 3))
-    n[..., 2] = 1
-    n[:, edge:-edge] = np.concatenate([print_normals] * 2)
-    shows = np.clip((1 - n[..., 2:]) * 4, 0, 1)
-    n = np.array([0, 0, 1.0]) * (1 - shows) + n * shows
-    gy, gx = np.gradient(grain * 3)
-    n += np.stack([-gx, gy, np.zeros_like(gx)], -1)
-    n /= np.linalg.norm(n, axis=-1, keepdims=True)
-    turn, up = np.radians(35), np.radians(32)
-    sun = np.clip(n @ np.array([-np.cos(up) * np.cos(turn), np.cos(up) * np.sin(turn), np.sin(up)]), 0, 1)[..., None]
-    sky = np.clip(n[..., 2:], 0, 1) ** 4
-    sand = np.array([0.60, 0.47, 0.32]) * (1 + 0.35 * grain[..., None])
-    lit = sand * (1.25 * sun * np.array([1, 0.96, 0.88]) + 0.38 * sky * np.array([0.8, 0.9, 1.1]))
-    return Image.fromarray((np.clip(lit, 0, 1) ** 0.5 * 255).astype(np.uint8)).resize((400, 670))
+    gy, gx = np.gradient(grain * 0.6)
+    ground += np.stack([-gx, gy, np.zeros_like(gx)], -1)
+    ground /= np.linalg.norm(ground, axis=-1, keepdims=True)
+    turn, up = np.radians(35), np.radians(50)
+    sun = np.clip(ground @ np.array([-np.cos(up) * np.cos(turn), np.cos(up) * np.sin(turn), np.sin(up)]), 0, 1)[..., None]
+    sand = np.array([0.60, 0.44, 0.28]) * (1 + 0.25 * grain[..., None])
+    lit = sand * dark * (sun * np.array([1, 0.96, 0.88]) + 0.45 * np.array([0.9, 0.95, 1.0]))
+    return Image.fromarray((np.clip(lit, 0, 1) ** 0.5 * 255).astype(np.uint8))
 
 
 def preview(path: str) -> None:
-    views = [keen_print("Wheel3x3_ng.dds"), keen_print("Wheel3x3_Racing_ng.dds"), normals(rut_height("plain")), normals(rut_height("worn"))]
-    sheet = Image.new("RGB", (415 * len(views) + 5, 680), (24, 24, 28))
+    wheel = WHEELS[2]
+    keen = [track(picture(str(KEEN / TEXTURES / name)), wheel.size, 3.2) for name in ("Wheel3x3_ng.dds", "Wheel3x3_Racing_ng.dds")]
+    views = keen + [track(rut(wheel.marks), wheel.size, wheel.step_squared ** 0.5)]
+    sheet = Image.new("RGB", ((views[0].width + 10) * len(views), views[0].height), (24, 24, 28))
     for i, view in enumerate(views):
-        sheet.paste(shaded(view), (415 * i + 5, 5))
+        sheet.paste(view, ((view.width + 10) * i, 0))
     sheet.save(path)
 
 
 def main() -> None:
     args = argparse.ArgumentParser()
-    args.add_argument("kind", nargs="?", default="worn", choices=("plain", "worn"))
     args.add_argument("--preview")
     options = args.parse_args()
     if options.preview:
         preview(options.preview)
         return
-    write_texture(options.kind)
-    print("wrote WheelRut_ng.dds (%s) and %d definitions" % (options.kind, write_definitions()))
+    pictures = sorted({wheel.marks for wheel in WHEELS})
+    for marks in pictures:
+        write_texture(marks)
+    print("wrote pictures with %s marks and %d definitions" % (pictures, write_definitions()))
 
 
-main()
+if __name__ == "__main__":
+    main()

@@ -11,13 +11,13 @@
 			<Source>RealWheel1x1</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.5</MinSize>
 			<MaxSize>2.5</MaxSize>
-			<Spacing>2.2</Spacing>
+			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -35,13 +35,13 @@
 			<Source>RealWheel1x1</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.5</MinSize>
 			<MaxSize>2.5</MaxSize>
-			<Spacing>2.2</Spacing>
+			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -58,13 +58,13 @@
 			<Source>RealWheel1x1</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.5</MinSize>
 			<MaxSize>2.5</MaxSize>
-			<Spacing>2.2</Spacing>
+			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -78,13 +78,13 @@
 			<Source>RealWheel1x1</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.5</MinSize>
 			<MaxSize>2.5</MaxSize>
-			<Spacing>2.2</Spacing>
+			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -98,13 +98,13 @@
 			<Source>RealWheel1x1</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.5</MinSize>
 			<MaxSize>2.5</MaxSize>
-			<Spacing>2.2</Spacing>
+			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -118,13 +118,13 @@
 			<Source>RealWheel1x1</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.5</MinSize>
 			<MaxSize>2.5</MaxSize>
-			<Spacing>2.2</Spacing>
+			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -138,13 +138,13 @@
 			<Source>RealWheel1x1</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.5</MinSize>
 			<MaxSize>2.5</MaxSize>
-			<Spacing>2.2</Spacing>
+			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -180,13 +180,13 @@
 			<Source>RealWheel1x1</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.5</MinSize>
 			<MaxSize>2.5</MaxSize>
-			<Spacing>2.2</Spacing>
+			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -209,13 +209,13 @@
 			<Source>RealWheel1x1mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.5</MinSize>
 			<MaxSize>2.5</MaxSize>
-			<Spacing>2.2</Spacing>
+			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -233,13 +233,13 @@
 			<Source>RealWheel1x1mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.5</MinSize>
 			<MaxSize>2.5</MaxSize>
-			<Spacing>2.2</Spacing>
+			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -256,13 +256,13 @@
 			<Source>RealWheel1x1mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.5</MinSize>
 			<MaxSize>2.5</MaxSize>
-			<Spacing>2.2</Spacing>
+			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -276,13 +276,13 @@
 			<Source>RealWheel1x1mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.5</MinSize>
 			<MaxSize>2.5</MaxSize>
-			<Spacing>2.2</Spacing>
+			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -296,13 +296,13 @@
 			<Source>RealWheel1x1mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.5</MinSize>
 			<MaxSize>2.5</MaxSize>
-			<Spacing>2.2</Spacing>
+			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -316,13 +316,13 @@
 			<Source>RealWheel1x1mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.5</MinSize>
 			<MaxSize>2.5</MaxSize>
-			<Spacing>2.2</Spacing>
+			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -336,13 +336,13 @@
 			<Source>RealWheel1x1mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.5</MinSize>
 			<MaxSize>2.5</MaxSize>
-			<Spacing>2.2</Spacing>
+			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -378,13 +378,13 @@
 			<Source>RealWheel1x1mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.5</MinSize>
 			<MaxSize>2.5</MaxSize>
-			<Spacing>2.2</Spacing>
+			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -407,13 +407,13 @@
 			<Source>OffroadRealWheel1x1</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.5</MinSize>
 			<MaxSize>2.5</MaxSize>
-			<Spacing>2.2</Spacing>
+			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -431,13 +431,13 @@
 			<Source>OffroadRealWheel1x1</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.5</MinSize>
 			<MaxSize>2.5</MaxSize>
-			<Spacing>2.2</Spacing>
+			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -454,13 +454,13 @@
 			<Source>OffroadRealWheel1x1</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.5</MinSize>
 			<MaxSize>2.5</MaxSize>
-			<Spacing>2.2</Spacing>
+			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -474,13 +474,13 @@
 			<Source>OffroadRealWheel1x1</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.5</MinSize>
 			<MaxSize>2.5</MaxSize>
-			<Spacing>2.2</Spacing>
+			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -494,13 +494,13 @@
 			<Source>OffroadRealWheel1x1</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.5</MinSize>
 			<MaxSize>2.5</MaxSize>
-			<Spacing>2.2</Spacing>
+			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -514,13 +514,13 @@
 			<Source>OffroadRealWheel1x1</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.5</MinSize>
 			<MaxSize>2.5</MaxSize>
-			<Spacing>2.2</Spacing>
+			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -534,13 +534,13 @@
 			<Source>OffroadRealWheel1x1</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.5</MinSize>
 			<MaxSize>2.5</MaxSize>
-			<Spacing>2.2</Spacing>
+			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -576,13 +576,13 @@
 			<Source>OffroadRealWheel1x1</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.5</MinSize>
 			<MaxSize>2.5</MaxSize>
-			<Spacing>2.2</Spacing>
+			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -605,13 +605,13 @@
 			<Source>OffroadRealWheel1x1mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.5</MinSize>
 			<MaxSize>2.5</MaxSize>
-			<Spacing>2.2</Spacing>
+			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -629,13 +629,13 @@
 			<Source>OffroadRealWheel1x1mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.5</MinSize>
 			<MaxSize>2.5</MaxSize>
-			<Spacing>2.2</Spacing>
+			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -652,13 +652,13 @@
 			<Source>OffroadRealWheel1x1mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.5</MinSize>
 			<MaxSize>2.5</MaxSize>
-			<Spacing>2.2</Spacing>
+			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -672,13 +672,13 @@
 			<Source>OffroadRealWheel1x1mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.5</MinSize>
 			<MaxSize>2.5</MaxSize>
-			<Spacing>2.2</Spacing>
+			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -692,13 +692,13 @@
 			<Source>OffroadRealWheel1x1mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.5</MinSize>
 			<MaxSize>2.5</MaxSize>
-			<Spacing>2.2</Spacing>
+			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -712,13 +712,13 @@
 			<Source>OffroadRealWheel1x1mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.5</MinSize>
 			<MaxSize>2.5</MaxSize>
-			<Spacing>2.2</Spacing>
+			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -732,13 +732,13 @@
 			<Source>OffroadRealWheel1x1mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.5</MinSize>
 			<MaxSize>2.5</MaxSize>
-			<Spacing>2.2</Spacing>
+			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -774,13 +774,13 @@
 			<Source>OffroadRealWheel1x1mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.5</MinSize>
 			<MaxSize>2.5</MaxSize>
-			<Spacing>2.2</Spacing>
+			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -803,13 +803,13 @@
 			<Source>RealWheel2x2</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.3</MinSize>
 			<MaxSize>2.3</MaxSize>
-			<Spacing>1.9</Spacing>
+			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -827,13 +827,13 @@
 			<Source>RealWheel2x2</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.3</MinSize>
 			<MaxSize>2.3</MaxSize>
-			<Spacing>1.9</Spacing>
+			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -850,13 +850,13 @@
 			<Source>RealWheel2x2</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.3</MinSize>
 			<MaxSize>2.3</MaxSize>
-			<Spacing>1.9</Spacing>
+			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -870,13 +870,13 @@
 			<Source>RealWheel2x2</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.3</MinSize>
 			<MaxSize>2.3</MaxSize>
-			<Spacing>1.9</Spacing>
+			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -890,13 +890,13 @@
 			<Source>RealWheel2x2</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.3</MinSize>
 			<MaxSize>2.3</MaxSize>
-			<Spacing>1.9</Spacing>
+			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -910,13 +910,13 @@
 			<Source>RealWheel2x2</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.3</MinSize>
 			<MaxSize>2.3</MaxSize>
-			<Spacing>1.9</Spacing>
+			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -930,13 +930,13 @@
 			<Source>RealWheel2x2</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.3</MinSize>
 			<MaxSize>2.3</MaxSize>
-			<Spacing>1.9</Spacing>
+			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -972,13 +972,13 @@
 			<Source>RealWheel2x2</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.3</MinSize>
 			<MaxSize>2.3</MaxSize>
-			<Spacing>1.9</Spacing>
+			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -1001,13 +1001,13 @@
 			<Source>RealWheel2x2Mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.3</MinSize>
 			<MaxSize>2.3</MaxSize>
-			<Spacing>1.9</Spacing>
+			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -1025,13 +1025,13 @@
 			<Source>RealWheel2x2Mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.3</MinSize>
 			<MaxSize>2.3</MaxSize>
-			<Spacing>1.9</Spacing>
+			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -1048,13 +1048,13 @@
 			<Source>RealWheel2x2Mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.3</MinSize>
 			<MaxSize>2.3</MaxSize>
-			<Spacing>1.9</Spacing>
+			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -1068,13 +1068,13 @@
 			<Source>RealWheel2x2Mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.3</MinSize>
 			<MaxSize>2.3</MaxSize>
-			<Spacing>1.9</Spacing>
+			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -1088,13 +1088,13 @@
 			<Source>RealWheel2x2Mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.3</MinSize>
 			<MaxSize>2.3</MaxSize>
-			<Spacing>1.9</Spacing>
+			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -1108,13 +1108,13 @@
 			<Source>RealWheel2x2Mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.3</MinSize>
 			<MaxSize>2.3</MaxSize>
-			<Spacing>1.9</Spacing>
+			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -1128,13 +1128,13 @@
 			<Source>RealWheel2x2Mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.3</MinSize>
 			<MaxSize>2.3</MaxSize>
-			<Spacing>1.9</Spacing>
+			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -1170,13 +1170,13 @@
 			<Source>RealWheel2x2Mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.3</MinSize>
 			<MaxSize>2.3</MaxSize>
-			<Spacing>1.9</Spacing>
+			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -1199,13 +1199,13 @@
 			<Source>OffroadRealWheel2x2</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.3</MinSize>
 			<MaxSize>2.3</MaxSize>
-			<Spacing>1.9</Spacing>
+			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -1223,13 +1223,13 @@
 			<Source>OffroadRealWheel2x2</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.3</MinSize>
 			<MaxSize>2.3</MaxSize>
-			<Spacing>1.9</Spacing>
+			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -1246,13 +1246,13 @@
 			<Source>OffroadRealWheel2x2</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.3</MinSize>
 			<MaxSize>2.3</MaxSize>
-			<Spacing>1.9</Spacing>
+			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -1266,13 +1266,13 @@
 			<Source>OffroadRealWheel2x2</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.3</MinSize>
 			<MaxSize>2.3</MaxSize>
-			<Spacing>1.9</Spacing>
+			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -1286,13 +1286,13 @@
 			<Source>OffroadRealWheel2x2</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.3</MinSize>
 			<MaxSize>2.3</MaxSize>
-			<Spacing>1.9</Spacing>
+			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -1306,13 +1306,13 @@
 			<Source>OffroadRealWheel2x2</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.3</MinSize>
 			<MaxSize>2.3</MaxSize>
-			<Spacing>1.9</Spacing>
+			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -1326,13 +1326,13 @@
 			<Source>OffroadRealWheel2x2</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.3</MinSize>
 			<MaxSize>2.3</MaxSize>
-			<Spacing>1.9</Spacing>
+			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -1368,13 +1368,13 @@
 			<Source>OffroadRealWheel2x2</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.3</MinSize>
 			<MaxSize>2.3</MaxSize>
-			<Spacing>1.9</Spacing>
+			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -1397,13 +1397,13 @@
 			<Source>OffroadRealWheel2x2Mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.3</MinSize>
 			<MaxSize>2.3</MaxSize>
-			<Spacing>1.9</Spacing>
+			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -1421,13 +1421,13 @@
 			<Source>OffroadRealWheel2x2Mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.3</MinSize>
 			<MaxSize>2.3</MaxSize>
-			<Spacing>1.9</Spacing>
+			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -1444,13 +1444,13 @@
 			<Source>OffroadRealWheel2x2Mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.3</MinSize>
 			<MaxSize>2.3</MaxSize>
-			<Spacing>1.9</Spacing>
+			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -1464,13 +1464,13 @@
 			<Source>OffroadRealWheel2x2Mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.3</MinSize>
 			<MaxSize>2.3</MaxSize>
-			<Spacing>1.9</Spacing>
+			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -1484,13 +1484,13 @@
 			<Source>OffroadRealWheel2x2Mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.3</MinSize>
 			<MaxSize>2.3</MaxSize>
-			<Spacing>1.9</Spacing>
+			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -1504,13 +1504,13 @@
 			<Source>OffroadRealWheel2x2Mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.3</MinSize>
 			<MaxSize>2.3</MaxSize>
-			<Spacing>1.9</Spacing>
+			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -1524,13 +1524,13 @@
 			<Source>OffroadRealWheel2x2Mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.3</MinSize>
 			<MaxSize>2.3</MaxSize>
-			<Spacing>1.9</Spacing>
+			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -1566,13 +1566,13 @@
 			<Source>OffroadRealWheel2x2Mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>2.3</MinSize>
 			<MaxSize>2.3</MaxSize>
-			<Spacing>1.9</Spacing>
+			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -1595,13 +1595,13 @@
 			<Source>RealWheel</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut2_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>3.7</MinSize>
 			<MaxSize>3.7</MaxSize>
-			<Spacing>2.8</Spacing>
+			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -1619,13 +1619,13 @@
 			<Source>RealWheel</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut2_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>3.7</MinSize>
 			<MaxSize>3.7</MaxSize>
-			<Spacing>2.8</Spacing>
+			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -1642,13 +1642,13 @@
 			<Source>RealWheel</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut2_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>3.7</MinSize>
 			<MaxSize>3.7</MaxSize>
-			<Spacing>2.8</Spacing>
+			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -1662,13 +1662,13 @@
 			<Source>RealWheel</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut2_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>3.7</MinSize>
 			<MaxSize>3.7</MaxSize>
-			<Spacing>2.8</Spacing>
+			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -1682,13 +1682,13 @@
 			<Source>RealWheel</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut2_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>3.7</MinSize>
 			<MaxSize>3.7</MaxSize>
-			<Spacing>2.8</Spacing>
+			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -1702,13 +1702,13 @@
 			<Source>RealWheel</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut2_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>3.7</MinSize>
 			<MaxSize>3.7</MaxSize>
-			<Spacing>2.8</Spacing>
+			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -1722,13 +1722,13 @@
 			<Source>RealWheel</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut2_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>3.7</MinSize>
 			<MaxSize>3.7</MaxSize>
-			<Spacing>2.8</Spacing>
+			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -1764,13 +1764,13 @@
 			<Source>RealWheel</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut2_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>3.7</MinSize>
 			<MaxSize>3.7</MaxSize>
-			<Spacing>2.8</Spacing>
+			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -1793,13 +1793,13 @@
 			<Source>RealWheelmirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut2_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>3.7</MinSize>
 			<MaxSize>3.7</MaxSize>
-			<Spacing>2.8</Spacing>
+			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -1817,13 +1817,13 @@
 			<Source>RealWheelmirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut2_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>3.7</MinSize>
 			<MaxSize>3.7</MaxSize>
-			<Spacing>2.8</Spacing>
+			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -1840,13 +1840,13 @@
 			<Source>RealWheelmirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut2_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>3.7</MinSize>
 			<MaxSize>3.7</MaxSize>
-			<Spacing>2.8</Spacing>
+			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -1860,13 +1860,13 @@
 			<Source>RealWheelmirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut2_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>3.7</MinSize>
 			<MaxSize>3.7</MaxSize>
-			<Spacing>2.8</Spacing>
+			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -1880,13 +1880,13 @@
 			<Source>RealWheelmirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut2_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>3.7</MinSize>
 			<MaxSize>3.7</MaxSize>
-			<Spacing>2.8</Spacing>
+			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -1900,13 +1900,13 @@
 			<Source>RealWheelmirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut2_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>3.7</MinSize>
 			<MaxSize>3.7</MaxSize>
-			<Spacing>2.8</Spacing>
+			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -1920,13 +1920,13 @@
 			<Source>RealWheelmirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut2_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>3.7</MinSize>
 			<MaxSize>3.7</MaxSize>
-			<Spacing>2.8</Spacing>
+			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -1962,13 +1962,13 @@
 			<Source>RealWheelmirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut2_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>3.7</MinSize>
 			<MaxSize>3.7</MaxSize>
-			<Spacing>2.8</Spacing>
+			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -1991,13 +1991,13 @@
 			<Source>OffroadRealWheel</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut2_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>3.7</MinSize>
 			<MaxSize>3.7</MaxSize>
-			<Spacing>2.8</Spacing>
+			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -2015,13 +2015,13 @@
 			<Source>OffroadRealWheel</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut2_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>3.7</MinSize>
 			<MaxSize>3.7</MaxSize>
-			<Spacing>2.8</Spacing>
+			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -2038,13 +2038,13 @@
 			<Source>OffroadRealWheel</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut2_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>3.7</MinSize>
 			<MaxSize>3.7</MaxSize>
-			<Spacing>2.8</Spacing>
+			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -2058,13 +2058,13 @@
 			<Source>OffroadRealWheel</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut2_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>3.7</MinSize>
 			<MaxSize>3.7</MaxSize>
-			<Spacing>2.8</Spacing>
+			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -2078,13 +2078,13 @@
 			<Source>OffroadRealWheel</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut2_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>3.7</MinSize>
 			<MaxSize>3.7</MaxSize>
-			<Spacing>2.8</Spacing>
+			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -2098,13 +2098,13 @@
 			<Source>OffroadRealWheel</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut2_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>3.7</MinSize>
 			<MaxSize>3.7</MaxSize>
-			<Spacing>2.8</Spacing>
+			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -2118,13 +2118,13 @@
 			<Source>OffroadRealWheel</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut2_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>3.7</MinSize>
 			<MaxSize>3.7</MaxSize>
-			<Spacing>2.8</Spacing>
+			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -2160,13 +2160,13 @@
 			<Source>OffroadRealWheel</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut2_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>3.7</MinSize>
 			<MaxSize>3.7</MaxSize>
-			<Spacing>2.8</Spacing>
+			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -2189,13 +2189,13 @@
 			<Source>OffroadRealWheelmirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut2_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>3.7</MinSize>
 			<MaxSize>3.7</MaxSize>
-			<Spacing>2.8</Spacing>
+			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -2213,13 +2213,13 @@
 			<Source>OffroadRealWheelmirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut2_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>3.7</MinSize>
 			<MaxSize>3.7</MaxSize>
-			<Spacing>2.8</Spacing>
+			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -2236,13 +2236,13 @@
 			<Source>OffroadRealWheelmirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut2_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>3.7</MinSize>
 			<MaxSize>3.7</MaxSize>
-			<Spacing>2.8</Spacing>
+			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -2256,13 +2256,13 @@
 			<Source>OffroadRealWheelmirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut2_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>3.7</MinSize>
 			<MaxSize>3.7</MaxSize>
-			<Spacing>2.8</Spacing>
+			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -2276,13 +2276,13 @@
 			<Source>OffroadRealWheelmirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut2_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>3.7</MinSize>
 			<MaxSize>3.7</MaxSize>
-			<Spacing>2.8</Spacing>
+			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -2296,13 +2296,13 @@
 			<Source>OffroadRealWheelmirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut2_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>3.7</MinSize>
 			<MaxSize>3.7</MaxSize>
-			<Spacing>2.8</Spacing>
+			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -2316,13 +2316,13 @@
 			<Source>OffroadRealWheelmirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut2_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>3.7</MinSize>
 			<MaxSize>3.7</MaxSize>
-			<Spacing>2.8</Spacing>
+			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -2358,13 +2358,13 @@
 			<Source>OffroadRealWheelmirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut2_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>3.7</MinSize>
 			<MaxSize>3.7</MaxSize>
-			<Spacing>2.8</Spacing>
+			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -2387,13 +2387,13 @@
 			<Source>RealWheel5x5</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut1_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>7.1</MinSize>
 			<MaxSize>7.1</MaxSize>
-			<Spacing>5.0</Spacing>
+			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -2411,13 +2411,13 @@
 			<Source>RealWheel5x5</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut1_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>7.1</MinSize>
 			<MaxSize>7.1</MaxSize>
-			<Spacing>5.0</Spacing>
+			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -2434,13 +2434,13 @@
 			<Source>RealWheel5x5</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut1_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>7.1</MinSize>
 			<MaxSize>7.1</MaxSize>
-			<Spacing>5.0</Spacing>
+			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -2454,13 +2454,13 @@
 			<Source>RealWheel5x5</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut1_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>7.1</MinSize>
 			<MaxSize>7.1</MaxSize>
-			<Spacing>5.0</Spacing>
+			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -2474,13 +2474,13 @@
 			<Source>RealWheel5x5</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut1_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>7.1</MinSize>
 			<MaxSize>7.1</MaxSize>
-			<Spacing>5.0</Spacing>
+			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -2494,13 +2494,13 @@
 			<Source>RealWheel5x5</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut1_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>7.1</MinSize>
 			<MaxSize>7.1</MaxSize>
-			<Spacing>5.0</Spacing>
+			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -2514,13 +2514,13 @@
 			<Source>RealWheel5x5</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut1_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>7.1</MinSize>
 			<MaxSize>7.1</MaxSize>
-			<Spacing>5.0</Spacing>
+			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -2556,13 +2556,13 @@
 			<Source>RealWheel5x5</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut1_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>7.1</MinSize>
 			<MaxSize>7.1</MaxSize>
-			<Spacing>5.0</Spacing>
+			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -2585,13 +2585,13 @@
 			<Source>RealWheel5x5mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut1_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>7.1</MinSize>
 			<MaxSize>7.1</MaxSize>
-			<Spacing>5.0</Spacing>
+			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -2609,13 +2609,13 @@
 			<Source>RealWheel5x5mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut1_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>7.1</MinSize>
 			<MaxSize>7.1</MaxSize>
-			<Spacing>5.0</Spacing>
+			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -2632,13 +2632,13 @@
 			<Source>RealWheel5x5mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut1_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>7.1</MinSize>
 			<MaxSize>7.1</MaxSize>
-			<Spacing>5.0</Spacing>
+			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -2652,13 +2652,13 @@
 			<Source>RealWheel5x5mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut1_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>7.1</MinSize>
 			<MaxSize>7.1</MaxSize>
-			<Spacing>5.0</Spacing>
+			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -2672,13 +2672,13 @@
 			<Source>RealWheel5x5mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut1_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>7.1</MinSize>
 			<MaxSize>7.1</MaxSize>
-			<Spacing>5.0</Spacing>
+			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -2692,13 +2692,13 @@
 			<Source>RealWheel5x5mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut1_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>7.1</MinSize>
 			<MaxSize>7.1</MaxSize>
-			<Spacing>5.0</Spacing>
+			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -2712,13 +2712,13 @@
 			<Source>RealWheel5x5mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut1_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>7.1</MinSize>
 			<MaxSize>7.1</MaxSize>
-			<Spacing>5.0</Spacing>
+			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -2754,13 +2754,13 @@
 			<Source>RealWheel5x5mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut1_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>7.1</MinSize>
 			<MaxSize>7.1</MaxSize>
-			<Spacing>5.0</Spacing>
+			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -2783,13 +2783,13 @@
 			<Source>OffroadRealWheel5x5</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut1_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>7.1</MinSize>
 			<MaxSize>7.1</MaxSize>
-			<Spacing>5.0</Spacing>
+			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -2807,13 +2807,13 @@
 			<Source>OffroadRealWheel5x5</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut1_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>7.1</MinSize>
 			<MaxSize>7.1</MaxSize>
-			<Spacing>5.0</Spacing>
+			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -2830,13 +2830,13 @@
 			<Source>OffroadRealWheel5x5</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut1_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>7.1</MinSize>
 			<MaxSize>7.1</MaxSize>
-			<Spacing>5.0</Spacing>
+			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -2850,13 +2850,13 @@
 			<Source>OffroadRealWheel5x5</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut1_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>7.1</MinSize>
 			<MaxSize>7.1</MaxSize>
-			<Spacing>5.0</Spacing>
+			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -2870,13 +2870,13 @@
 			<Source>OffroadRealWheel5x5</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut1_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>7.1</MinSize>
 			<MaxSize>7.1</MaxSize>
-			<Spacing>5.0</Spacing>
+			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -2890,13 +2890,13 @@
 			<Source>OffroadRealWheel5x5</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut1_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>7.1</MinSize>
 			<MaxSize>7.1</MaxSize>
-			<Spacing>5.0</Spacing>
+			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -2910,13 +2910,13 @@
 			<Source>OffroadRealWheel5x5</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut1_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>7.1</MinSize>
 			<MaxSize>7.1</MaxSize>
-			<Spacing>5.0</Spacing>
+			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -2952,13 +2952,13 @@
 			<Source>OffroadRealWheel5x5</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut1_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>7.1</MinSize>
 			<MaxSize>7.1</MaxSize>
-			<Spacing>5.0</Spacing>
+			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -2981,13 +2981,13 @@
 			<Source>OffroadRealWheel5x5mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut1_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>7.1</MinSize>
 			<MaxSize>7.1</MaxSize>
-			<Spacing>5.0</Spacing>
+			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -3005,13 +3005,13 @@
 			<Source>OffroadRealWheel5x5mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut1_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>7.1</MinSize>
 			<MaxSize>7.1</MaxSize>
-			<Spacing>5.0</Spacing>
+			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -3028,13 +3028,13 @@
 			<Source>OffroadRealWheel5x5mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut1_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>7.1</MinSize>
 			<MaxSize>7.1</MaxSize>
-			<Spacing>5.0</Spacing>
+			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -3048,13 +3048,13 @@
 			<Source>OffroadRealWheel5x5mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut1_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>7.1</MinSize>
 			<MaxSize>7.1</MaxSize>
-			<Spacing>5.0</Spacing>
+			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -3068,13 +3068,13 @@
 			<Source>OffroadRealWheel5x5mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut1_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>7.1</MinSize>
 			<MaxSize>7.1</MaxSize>
-			<Spacing>5.0</Spacing>
+			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -3088,13 +3088,13 @@
 			<Source>OffroadRealWheel5x5mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut1_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>7.1</MinSize>
 			<MaxSize>7.1</MaxSize>
-			<Spacing>5.0</Spacing>
+			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -3108,13 +3108,13 @@
 			<Source>OffroadRealWheel5x5mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut1_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>7.1</MinSize>
 			<MaxSize>7.1</MaxSize>
-			<Spacing>5.0</Spacing>
+			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -3150,13 +3150,13 @@
 			<Source>OffroadRealWheel5x5mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut1_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>7.1</MinSize>
 			<MaxSize>7.1</MaxSize>
-			<Spacing>5.0</Spacing>
+			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -3179,13 +3179,13 @@
 			<Source>SmallRealWheel1x1</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.55</MinSize>
 			<MaxSize>0.55</MaxSize>
-			<Spacing>0.5</Spacing>
+			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -3203,13 +3203,13 @@
 			<Source>SmallRealWheel1x1</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.55</MinSize>
 			<MaxSize>0.55</MaxSize>
-			<Spacing>0.5</Spacing>
+			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -3226,13 +3226,13 @@
 			<Source>SmallRealWheel1x1</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.55</MinSize>
 			<MaxSize>0.55</MaxSize>
-			<Spacing>0.5</Spacing>
+			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -3246,13 +3246,13 @@
 			<Source>SmallRealWheel1x1</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.55</MinSize>
 			<MaxSize>0.55</MaxSize>
-			<Spacing>0.5</Spacing>
+			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -3266,13 +3266,13 @@
 			<Source>SmallRealWheel1x1</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.55</MinSize>
 			<MaxSize>0.55</MaxSize>
-			<Spacing>0.5</Spacing>
+			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -3286,13 +3286,13 @@
 			<Source>SmallRealWheel1x1</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.55</MinSize>
 			<MaxSize>0.55</MaxSize>
-			<Spacing>0.5</Spacing>
+			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -3306,13 +3306,13 @@
 			<Source>SmallRealWheel1x1</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.55</MinSize>
 			<MaxSize>0.55</MaxSize>
-			<Spacing>0.5</Spacing>
+			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -3348,13 +3348,13 @@
 			<Source>SmallRealWheel1x1</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.55</MinSize>
 			<MaxSize>0.55</MaxSize>
-			<Spacing>0.5</Spacing>
+			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -3377,13 +3377,13 @@
 			<Source>SmallRealWheel1x1mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.55</MinSize>
 			<MaxSize>0.55</MaxSize>
-			<Spacing>0.5</Spacing>
+			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -3401,13 +3401,13 @@
 			<Source>SmallRealWheel1x1mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.55</MinSize>
 			<MaxSize>0.55</MaxSize>
-			<Spacing>0.5</Spacing>
+			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -3424,13 +3424,13 @@
 			<Source>SmallRealWheel1x1mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.55</MinSize>
 			<MaxSize>0.55</MaxSize>
-			<Spacing>0.5</Spacing>
+			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -3444,13 +3444,13 @@
 			<Source>SmallRealWheel1x1mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.55</MinSize>
 			<MaxSize>0.55</MaxSize>
-			<Spacing>0.5</Spacing>
+			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -3464,13 +3464,13 @@
 			<Source>SmallRealWheel1x1mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.55</MinSize>
 			<MaxSize>0.55</MaxSize>
-			<Spacing>0.5</Spacing>
+			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -3484,13 +3484,13 @@
 			<Source>SmallRealWheel1x1mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.55</MinSize>
 			<MaxSize>0.55</MaxSize>
-			<Spacing>0.5</Spacing>
+			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -3504,13 +3504,13 @@
 			<Source>SmallRealWheel1x1mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.55</MinSize>
 			<MaxSize>0.55</MaxSize>
-			<Spacing>0.5</Spacing>
+			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -3546,13 +3546,13 @@
 			<Source>SmallRealWheel1x1mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.55</MinSize>
 			<MaxSize>0.55</MaxSize>
-			<Spacing>0.5</Spacing>
+			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -3575,13 +3575,13 @@
 			<Source>OffroadSmallRealWheel1x1</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.55</MinSize>
 			<MaxSize>0.55</MaxSize>
-			<Spacing>0.5</Spacing>
+			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -3599,13 +3599,13 @@
 			<Source>OffroadSmallRealWheel1x1</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.55</MinSize>
 			<MaxSize>0.55</MaxSize>
-			<Spacing>0.5</Spacing>
+			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -3622,13 +3622,13 @@
 			<Source>OffroadSmallRealWheel1x1</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.55</MinSize>
 			<MaxSize>0.55</MaxSize>
-			<Spacing>0.5</Spacing>
+			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -3642,13 +3642,13 @@
 			<Source>OffroadSmallRealWheel1x1</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.55</MinSize>
 			<MaxSize>0.55</MaxSize>
-			<Spacing>0.5</Spacing>
+			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -3662,13 +3662,13 @@
 			<Source>OffroadSmallRealWheel1x1</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.55</MinSize>
 			<MaxSize>0.55</MaxSize>
-			<Spacing>0.5</Spacing>
+			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -3682,13 +3682,13 @@
 			<Source>OffroadSmallRealWheel1x1</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.55</MinSize>
 			<MaxSize>0.55</MaxSize>
-			<Spacing>0.5</Spacing>
+			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -3702,13 +3702,13 @@
 			<Source>OffroadSmallRealWheel1x1</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.55</MinSize>
 			<MaxSize>0.55</MaxSize>
-			<Spacing>0.5</Spacing>
+			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -3744,13 +3744,13 @@
 			<Source>OffroadSmallRealWheel1x1</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.55</MinSize>
 			<MaxSize>0.55</MaxSize>
-			<Spacing>0.5</Spacing>
+			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -3773,13 +3773,13 @@
 			<Source>OffroadSmallRealWheel1x1mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.55</MinSize>
 			<MaxSize>0.55</MaxSize>
-			<Spacing>0.5</Spacing>
+			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -3797,13 +3797,13 @@
 			<Source>OffroadSmallRealWheel1x1mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.55</MinSize>
 			<MaxSize>0.55</MaxSize>
-			<Spacing>0.5</Spacing>
+			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -3820,13 +3820,13 @@
 			<Source>OffroadSmallRealWheel1x1mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.55</MinSize>
 			<MaxSize>0.55</MaxSize>
-			<Spacing>0.5</Spacing>
+			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -3840,13 +3840,13 @@
 			<Source>OffroadSmallRealWheel1x1mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.55</MinSize>
 			<MaxSize>0.55</MaxSize>
-			<Spacing>0.5</Spacing>
+			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -3860,13 +3860,13 @@
 			<Source>OffroadSmallRealWheel1x1mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.55</MinSize>
 			<MaxSize>0.55</MaxSize>
-			<Spacing>0.5</Spacing>
+			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -3880,13 +3880,13 @@
 			<Source>OffroadSmallRealWheel1x1mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.55</MinSize>
 			<MaxSize>0.55</MaxSize>
-			<Spacing>0.5</Spacing>
+			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -3900,13 +3900,13 @@
 			<Source>OffroadSmallRealWheel1x1mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.55</MinSize>
 			<MaxSize>0.55</MaxSize>
-			<Spacing>0.5</Spacing>
+			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -3942,13 +3942,13 @@
 			<Source>OffroadSmallRealWheel1x1mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.55</MinSize>
 			<MaxSize>0.55</MaxSize>
-			<Spacing>0.5</Spacing>
+			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -3971,13 +3971,13 @@
 			<Source>SmallRealWheel2x2</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.5</MinSize>
 			<MaxSize>0.5</MaxSize>
-			<Spacing>0.45</Spacing>
+			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -3995,13 +3995,13 @@
 			<Source>SmallRealWheel2x2</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.5</MinSize>
 			<MaxSize>0.5</MaxSize>
-			<Spacing>0.45</Spacing>
+			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -4018,13 +4018,13 @@
 			<Source>SmallRealWheel2x2</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.5</MinSize>
 			<MaxSize>0.5</MaxSize>
-			<Spacing>0.45</Spacing>
+			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -4038,13 +4038,13 @@
 			<Source>SmallRealWheel2x2</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.5</MinSize>
 			<MaxSize>0.5</MaxSize>
-			<Spacing>0.45</Spacing>
+			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -4058,13 +4058,13 @@
 			<Source>SmallRealWheel2x2</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.5</MinSize>
 			<MaxSize>0.5</MaxSize>
-			<Spacing>0.45</Spacing>
+			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -4078,13 +4078,13 @@
 			<Source>SmallRealWheel2x2</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.5</MinSize>
 			<MaxSize>0.5</MaxSize>
-			<Spacing>0.45</Spacing>
+			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -4098,13 +4098,13 @@
 			<Source>SmallRealWheel2x2</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.5</MinSize>
 			<MaxSize>0.5</MaxSize>
-			<Spacing>0.45</Spacing>
+			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -4140,13 +4140,13 @@
 			<Source>SmallRealWheel2x2</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.5</MinSize>
 			<MaxSize>0.5</MaxSize>
-			<Spacing>0.45</Spacing>
+			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -4169,13 +4169,13 @@
 			<Source>SmallRealWheel2x2Mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.5</MinSize>
 			<MaxSize>0.5</MaxSize>
-			<Spacing>0.45</Spacing>
+			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -4193,13 +4193,13 @@
 			<Source>SmallRealWheel2x2Mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.5</MinSize>
 			<MaxSize>0.5</MaxSize>
-			<Spacing>0.45</Spacing>
+			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -4216,13 +4216,13 @@
 			<Source>SmallRealWheel2x2Mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.5</MinSize>
 			<MaxSize>0.5</MaxSize>
-			<Spacing>0.45</Spacing>
+			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -4236,13 +4236,13 @@
 			<Source>SmallRealWheel2x2Mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.5</MinSize>
 			<MaxSize>0.5</MaxSize>
-			<Spacing>0.45</Spacing>
+			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -4256,13 +4256,13 @@
 			<Source>SmallRealWheel2x2Mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.5</MinSize>
 			<MaxSize>0.5</MaxSize>
-			<Spacing>0.45</Spacing>
+			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -4276,13 +4276,13 @@
 			<Source>SmallRealWheel2x2Mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.5</MinSize>
 			<MaxSize>0.5</MaxSize>
-			<Spacing>0.45</Spacing>
+			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -4296,13 +4296,13 @@
 			<Source>SmallRealWheel2x2Mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.5</MinSize>
 			<MaxSize>0.5</MaxSize>
-			<Spacing>0.45</Spacing>
+			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -4338,13 +4338,13 @@
 			<Source>SmallRealWheel2x2Mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.5</MinSize>
 			<MaxSize>0.5</MaxSize>
-			<Spacing>0.45</Spacing>
+			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -4367,13 +4367,13 @@
 			<Source>OffroadSmallRealWheel2x2</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.5</MinSize>
 			<MaxSize>0.5</MaxSize>
-			<Spacing>0.45</Spacing>
+			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -4391,13 +4391,13 @@
 			<Source>OffroadSmallRealWheel2x2</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.5</MinSize>
 			<MaxSize>0.5</MaxSize>
-			<Spacing>0.45</Spacing>
+			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -4414,13 +4414,13 @@
 			<Source>OffroadSmallRealWheel2x2</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.5</MinSize>
 			<MaxSize>0.5</MaxSize>
-			<Spacing>0.45</Spacing>
+			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -4434,13 +4434,13 @@
 			<Source>OffroadSmallRealWheel2x2</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.5</MinSize>
 			<MaxSize>0.5</MaxSize>
-			<Spacing>0.45</Spacing>
+			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -4454,13 +4454,13 @@
 			<Source>OffroadSmallRealWheel2x2</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.5</MinSize>
 			<MaxSize>0.5</MaxSize>
-			<Spacing>0.45</Spacing>
+			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -4474,13 +4474,13 @@
 			<Source>OffroadSmallRealWheel2x2</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.5</MinSize>
 			<MaxSize>0.5</MaxSize>
-			<Spacing>0.45</Spacing>
+			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -4494,13 +4494,13 @@
 			<Source>OffroadSmallRealWheel2x2</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.5</MinSize>
 			<MaxSize>0.5</MaxSize>
-			<Spacing>0.45</Spacing>
+			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -4536,13 +4536,13 @@
 			<Source>OffroadSmallRealWheel2x2</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.5</MinSize>
 			<MaxSize>0.5</MaxSize>
-			<Spacing>0.45</Spacing>
+			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -4565,13 +4565,13 @@
 			<Source>OffroadSmallRealWheel2x2Mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.5</MinSize>
 			<MaxSize>0.5</MaxSize>
-			<Spacing>0.45</Spacing>
+			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -4589,13 +4589,13 @@
 			<Source>OffroadSmallRealWheel2x2Mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.5</MinSize>
 			<MaxSize>0.5</MaxSize>
-			<Spacing>0.45</Spacing>
+			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -4612,13 +4612,13 @@
 			<Source>OffroadSmallRealWheel2x2Mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.5</MinSize>
 			<MaxSize>0.5</MaxSize>
-			<Spacing>0.45</Spacing>
+			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -4632,13 +4632,13 @@
 			<Source>OffroadSmallRealWheel2x2Mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.5</MinSize>
 			<MaxSize>0.5</MaxSize>
-			<Spacing>0.45</Spacing>
+			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -4652,13 +4652,13 @@
 			<Source>OffroadSmallRealWheel2x2Mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.5</MinSize>
 			<MaxSize>0.5</MaxSize>
-			<Spacing>0.45</Spacing>
+			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -4672,13 +4672,13 @@
 			<Source>OffroadSmallRealWheel2x2Mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.5</MinSize>
 			<MaxSize>0.5</MaxSize>
-			<Spacing>0.45</Spacing>
+			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -4692,13 +4692,13 @@
 			<Source>OffroadSmallRealWheel2x2Mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.5</MinSize>
 			<MaxSize>0.5</MaxSize>
-			<Spacing>0.45</Spacing>
+			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -4734,13 +4734,13 @@
 			<Source>OffroadSmallRealWheel2x2Mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.5</MinSize>
 			<MaxSize>0.5</MaxSize>
-			<Spacing>0.45</Spacing>
+			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -4763,13 +4763,13 @@
 			<Source>SmallRealWheel</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.7</MinSize>
 			<MaxSize>0.7</MaxSize>
-			<Spacing>0.6</Spacing>
+			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -4787,13 +4787,13 @@
 			<Source>SmallRealWheel</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.7</MinSize>
 			<MaxSize>0.7</MaxSize>
-			<Spacing>0.6</Spacing>
+			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -4810,13 +4810,13 @@
 			<Source>SmallRealWheel</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.7</MinSize>
 			<MaxSize>0.7</MaxSize>
-			<Spacing>0.6</Spacing>
+			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -4830,13 +4830,13 @@
 			<Source>SmallRealWheel</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.7</MinSize>
 			<MaxSize>0.7</MaxSize>
-			<Spacing>0.6</Spacing>
+			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -4850,13 +4850,13 @@
 			<Source>SmallRealWheel</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.7</MinSize>
 			<MaxSize>0.7</MaxSize>
-			<Spacing>0.6</Spacing>
+			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -4870,13 +4870,13 @@
 			<Source>SmallRealWheel</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.7</MinSize>
 			<MaxSize>0.7</MaxSize>
-			<Spacing>0.6</Spacing>
+			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -4890,13 +4890,13 @@
 			<Source>SmallRealWheel</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.7</MinSize>
 			<MaxSize>0.7</MaxSize>
-			<Spacing>0.6</Spacing>
+			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -4932,13 +4932,13 @@
 			<Source>SmallRealWheel</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.7</MinSize>
 			<MaxSize>0.7</MaxSize>
-			<Spacing>0.6</Spacing>
+			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -4961,13 +4961,13 @@
 			<Source>SmallRealWheelmirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.7</MinSize>
 			<MaxSize>0.7</MaxSize>
-			<Spacing>0.6</Spacing>
+			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -4985,13 +4985,13 @@
 			<Source>SmallRealWheelmirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.7</MinSize>
 			<MaxSize>0.7</MaxSize>
-			<Spacing>0.6</Spacing>
+			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -5008,13 +5008,13 @@
 			<Source>SmallRealWheelmirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.7</MinSize>
 			<MaxSize>0.7</MaxSize>
-			<Spacing>0.6</Spacing>
+			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -5028,13 +5028,13 @@
 			<Source>SmallRealWheelmirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.7</MinSize>
 			<MaxSize>0.7</MaxSize>
-			<Spacing>0.6</Spacing>
+			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -5048,13 +5048,13 @@
 			<Source>SmallRealWheelmirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.7</MinSize>
 			<MaxSize>0.7</MaxSize>
-			<Spacing>0.6</Spacing>
+			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -5068,13 +5068,13 @@
 			<Source>SmallRealWheelmirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.7</MinSize>
 			<MaxSize>0.7</MaxSize>
-			<Spacing>0.6</Spacing>
+			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -5088,13 +5088,13 @@
 			<Source>SmallRealWheelmirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.7</MinSize>
 			<MaxSize>0.7</MaxSize>
-			<Spacing>0.6</Spacing>
+			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -5130,13 +5130,13 @@
 			<Source>SmallRealWheelmirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.7</MinSize>
 			<MaxSize>0.7</MaxSize>
-			<Spacing>0.6</Spacing>
+			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -5159,13 +5159,13 @@
 			<Source>OffroadSmallRealWheel</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.7</MinSize>
 			<MaxSize>0.7</MaxSize>
-			<Spacing>0.6</Spacing>
+			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -5183,13 +5183,13 @@
 			<Source>OffroadSmallRealWheel</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.7</MinSize>
 			<MaxSize>0.7</MaxSize>
-			<Spacing>0.6</Spacing>
+			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -5206,13 +5206,13 @@
 			<Source>OffroadSmallRealWheel</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.7</MinSize>
 			<MaxSize>0.7</MaxSize>
-			<Spacing>0.6</Spacing>
+			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -5226,13 +5226,13 @@
 			<Source>OffroadSmallRealWheel</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.7</MinSize>
 			<MaxSize>0.7</MaxSize>
-			<Spacing>0.6</Spacing>
+			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -5246,13 +5246,13 @@
 			<Source>OffroadSmallRealWheel</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.7</MinSize>
 			<MaxSize>0.7</MaxSize>
-			<Spacing>0.6</Spacing>
+			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -5266,13 +5266,13 @@
 			<Source>OffroadSmallRealWheel</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.7</MinSize>
 			<MaxSize>0.7</MaxSize>
-			<Spacing>0.6</Spacing>
+			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -5286,13 +5286,13 @@
 			<Source>OffroadSmallRealWheel</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.7</MinSize>
 			<MaxSize>0.7</MaxSize>
-			<Spacing>0.6</Spacing>
+			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -5328,13 +5328,13 @@
 			<Source>OffroadSmallRealWheel</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.7</MinSize>
 			<MaxSize>0.7</MaxSize>
-			<Spacing>0.6</Spacing>
+			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -5357,13 +5357,13 @@
 			<Source>OffroadSmallRealWheelmirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.7</MinSize>
 			<MaxSize>0.7</MaxSize>
-			<Spacing>0.6</Spacing>
+			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -5381,13 +5381,13 @@
 			<Source>OffroadSmallRealWheelmirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.7</MinSize>
 			<MaxSize>0.7</MaxSize>
-			<Spacing>0.6</Spacing>
+			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -5404,13 +5404,13 @@
 			<Source>OffroadSmallRealWheelmirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.7</MinSize>
 			<MaxSize>0.7</MaxSize>
-			<Spacing>0.6</Spacing>
+			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -5424,13 +5424,13 @@
 			<Source>OffroadSmallRealWheelmirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.7</MinSize>
 			<MaxSize>0.7</MaxSize>
-			<Spacing>0.6</Spacing>
+			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -5444,13 +5444,13 @@
 			<Source>OffroadSmallRealWheelmirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.7</MinSize>
 			<MaxSize>0.7</MaxSize>
-			<Spacing>0.6</Spacing>
+			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -5464,13 +5464,13 @@
 			<Source>OffroadSmallRealWheelmirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.7</MinSize>
 			<MaxSize>0.7</MaxSize>
-			<Spacing>0.6</Spacing>
+			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -5484,13 +5484,13 @@
 			<Source>OffroadSmallRealWheelmirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.7</MinSize>
 			<MaxSize>0.7</MaxSize>
-			<Spacing>0.6</Spacing>
+			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -5526,13 +5526,13 @@
 			<Source>OffroadSmallRealWheelmirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>0.7</MinSize>
 			<MaxSize>0.7</MaxSize>
-			<Spacing>0.6</Spacing>
+			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -5555,13 +5555,13 @@
 			<Source>SmallRealWheel5x5</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut5_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>1.42</MinSize>
 			<MaxSize>1.42</MaxSize>
-			<Spacing>1.25</Spacing>
+			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -5579,13 +5579,13 @@
 			<Source>SmallRealWheel5x5</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut5_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>1.42</MinSize>
 			<MaxSize>1.42</MaxSize>
-			<Spacing>1.25</Spacing>
+			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -5602,13 +5602,13 @@
 			<Source>SmallRealWheel5x5</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut5_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>1.42</MinSize>
 			<MaxSize>1.42</MaxSize>
-			<Spacing>1.25</Spacing>
+			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -5622,13 +5622,13 @@
 			<Source>SmallRealWheel5x5</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut5_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>1.42</MinSize>
 			<MaxSize>1.42</MaxSize>
-			<Spacing>1.25</Spacing>
+			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -5642,13 +5642,13 @@
 			<Source>SmallRealWheel5x5</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut5_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>1.42</MinSize>
 			<MaxSize>1.42</MaxSize>
-			<Spacing>1.25</Spacing>
+			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -5662,13 +5662,13 @@
 			<Source>SmallRealWheel5x5</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut5_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>1.42</MinSize>
 			<MaxSize>1.42</MaxSize>
-			<Spacing>1.25</Spacing>
+			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -5682,13 +5682,13 @@
 			<Source>SmallRealWheel5x5</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut5_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>1.42</MinSize>
 			<MaxSize>1.42</MaxSize>
-			<Spacing>1.25</Spacing>
+			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -5724,13 +5724,13 @@
 			<Source>SmallRealWheel5x5</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut5_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>1.42</MinSize>
 			<MaxSize>1.42</MaxSize>
-			<Spacing>1.25</Spacing>
+			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -5753,13 +5753,13 @@
 			<Source>SmallRealWheel5x5mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut5_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>1.42</MinSize>
 			<MaxSize>1.42</MaxSize>
-			<Spacing>1.25</Spacing>
+			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -5777,13 +5777,13 @@
 			<Source>SmallRealWheel5x5mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut5_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>1.42</MinSize>
 			<MaxSize>1.42</MaxSize>
-			<Spacing>1.25</Spacing>
+			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -5800,13 +5800,13 @@
 			<Source>SmallRealWheel5x5mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut5_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>1.42</MinSize>
 			<MaxSize>1.42</MaxSize>
-			<Spacing>1.25</Spacing>
+			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -5820,13 +5820,13 @@
 			<Source>SmallRealWheel5x5mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut5_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>1.42</MinSize>
 			<MaxSize>1.42</MaxSize>
-			<Spacing>1.25</Spacing>
+			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -5840,13 +5840,13 @@
 			<Source>SmallRealWheel5x5mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut5_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>1.42</MinSize>
 			<MaxSize>1.42</MaxSize>
-			<Spacing>1.25</Spacing>
+			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -5860,13 +5860,13 @@
 			<Source>SmallRealWheel5x5mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut5_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>1.42</MinSize>
 			<MaxSize>1.42</MaxSize>
-			<Spacing>1.25</Spacing>
+			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -5880,13 +5880,13 @@
 			<Source>SmallRealWheel5x5mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut5_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>1.42</MinSize>
 			<MaxSize>1.42</MaxSize>
-			<Spacing>1.25</Spacing>
+			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -5922,13 +5922,13 @@
 			<Source>SmallRealWheel5x5mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut5_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>1.42</MinSize>
 			<MaxSize>1.42</MaxSize>
-			<Spacing>1.25</Spacing>
+			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -5951,13 +5951,13 @@
 			<Source>OffroadSmallRealWheel5x5</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut5_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>1.42</MinSize>
 			<MaxSize>1.42</MaxSize>
-			<Spacing>1.25</Spacing>
+			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -5975,13 +5975,13 @@
 			<Source>OffroadSmallRealWheel5x5</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut5_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>1.42</MinSize>
 			<MaxSize>1.42</MaxSize>
-			<Spacing>1.25</Spacing>
+			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -5998,13 +5998,13 @@
 			<Source>OffroadSmallRealWheel5x5</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut5_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>1.42</MinSize>
 			<MaxSize>1.42</MaxSize>
-			<Spacing>1.25</Spacing>
+			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -6018,13 +6018,13 @@
 			<Source>OffroadSmallRealWheel5x5</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut5_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>1.42</MinSize>
 			<MaxSize>1.42</MaxSize>
-			<Spacing>1.25</Spacing>
+			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -6038,13 +6038,13 @@
 			<Source>OffroadSmallRealWheel5x5</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut5_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>1.42</MinSize>
 			<MaxSize>1.42</MaxSize>
-			<Spacing>1.25</Spacing>
+			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -6058,13 +6058,13 @@
 			<Source>OffroadSmallRealWheel5x5</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut5_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>1.42</MinSize>
 			<MaxSize>1.42</MaxSize>
-			<Spacing>1.25</Spacing>
+			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -6078,13 +6078,13 @@
 			<Source>OffroadSmallRealWheel5x5</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut5_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>1.42</MinSize>
 			<MaxSize>1.42</MaxSize>
-			<Spacing>1.25</Spacing>
+			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -6120,13 +6120,13 @@
 			<Source>OffroadSmallRealWheel5x5</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut5_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>1.42</MinSize>
 			<MaxSize>1.42</MaxSize>
-			<Spacing>1.25</Spacing>
+			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -6149,13 +6149,13 @@
 			<Source>OffroadSmallRealWheel5x5mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut5_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>1.42</MinSize>
 			<MaxSize>1.42</MaxSize>
-			<Spacing>1.25</Spacing>
+			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -6173,13 +6173,13 @@
 			<Source>OffroadSmallRealWheel5x5mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut5_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>1.42</MinSize>
 			<MaxSize>1.42</MaxSize>
-			<Spacing>1.25</Spacing>
+			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -6196,13 +6196,13 @@
 			<Source>OffroadSmallRealWheel5x5mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut5_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>1.42</MinSize>
 			<MaxSize>1.42</MaxSize>
-			<Spacing>1.25</Spacing>
+			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -6216,13 +6216,13 @@
 			<Source>OffroadSmallRealWheel5x5mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut5_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>1.42</MinSize>
 			<MaxSize>1.42</MaxSize>
-			<Spacing>1.25</Spacing>
+			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -6236,13 +6236,13 @@
 			<Source>OffroadSmallRealWheel5x5mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut5_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>1.42</MinSize>
 			<MaxSize>1.42</MaxSize>
-			<Spacing>1.25</Spacing>
+			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -6256,13 +6256,13 @@
 			<Source>OffroadSmallRealWheel5x5mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut5_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>1.42</MinSize>
 			<MaxSize>1.42</MaxSize>
-			<Spacing>1.25</Spacing>
+			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -6276,13 +6276,13 @@
 			<Source>OffroadSmallRealWheel5x5mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut5_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>1.42</MinSize>
 			<MaxSize>1.42</MaxSize>
-			<Spacing>1.25</Spacing>
+			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
@@ -6318,13 +6318,13 @@
 			<Source>OffroadSmallRealWheel5x5mirrored</Source>
 			<Material>
 				<DecalType>NormalMap</DecalType>
-				<NormalmapTexture>Textures/Decals/Trails/WheelRut_ng.dds</NormalmapTexture>
+				<NormalmapTexture>Textures/Decals/Trails/WheelRut5_ng.dds</NormalmapTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
 			<MinSize>1.42</MinSize>
 			<MaxSize>1.42</MaxSize>
-			<Spacing>1.25</Spacing>
+			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
 			<RenderDistance>120.0</RenderDistance>
