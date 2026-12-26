@@ -26,7 +26,7 @@ The suspensions, wheels and tank tracks of the **GV: Deserts of Kharak (GVK)** s
 | `Content/Textures/` | Block and track design icons |
 | `ModScripts/WheelLook/` | The "Wheel look" list's script |
 | `Docs/design/` | Design docs |
-| `Source/` | Blender sources and review renders (not tracked) |
+| `Source/` | Blender files and build scripts of the models; review renders and reference art stay untracked |
 
 ## Build
 `dotnet build -c Release` (MDK2) deploys the mod to `%APPDATA%\SpaceEngineers\Mods\GVK_Suspension`.
