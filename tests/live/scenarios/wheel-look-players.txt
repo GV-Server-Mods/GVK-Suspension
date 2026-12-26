@@ -1,7 +1,7 @@
 # A picked wheel look reaches the other player, a player who joins later sees it, and one without access can't change it (hub #922)
 clear
 build r LargeBlockArmorBlock@0,0,0 LargeBlockArmorBlock@0,0,1 LargeBlockArmorBlock@0,0,2 LargeBlockArmorBlock@0,0,3 LargeBlockArmorBlock@0,0,4 LargeBlockBatteryBlock@0,1,0 Suspension3x3@1,0,0:Right,Up Suspension3x3mirrored@-1,0,0:Left,Up at=space ship noplate
-until r/Suspension attached=true within=20
+until r/Suspension attached=true looklist=true within=20
 pin r
 until r/Suspension controls~GVK_WheelLook within=5
 set "r/=Wheel Suspension 3x3 Right" GVK_WheelLook=1

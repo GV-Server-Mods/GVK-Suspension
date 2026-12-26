@@ -1,7 +1,7 @@
 # The "Wheel look" list on 3x3 suspensions (hub #922): every look shows on the wheel, and stays through paint, grinding, a new wheel and a reload
 clear
 build r LargeBlockArmorBlock@0,0,0 LargeBlockArmorBlock@0,0,1 LargeBlockArmorBlock@0,0,2 LargeBlockArmorBlock@0,0,3 LargeBlockArmorBlock@0,0,4 LargeBlockBatteryBlock@0,1,0 Suspension3x3@1,0,0:Right,Up Suspension3x3mirrored@-1,0,0:Left,Up OffroadSuspension3x3@1,0,4:Right,Up Suspension1x1mirrored@-1,0,4:Left,Up at=space ship noplate
-until r/Suspension attached=true within=20
+until r/Suspension attached=true looklist=true within=20
 # The suspension's own controls are all still there: a control added too early makes the game leave them out
 expect r/Suspension controls~Strength controls~Height controls~GVK_WheelLook
 expect "r/=Wheel Suspension 3x3 Right" GVK_WheelLook=0 looklist=true
@@ -34,7 +34,7 @@ construct */=RealWheel weld amount=100000
 until */=RealWheel model~WheelBaserunner3x3.mwm within=3
 save
 reload
-until r/Suspension attached=true within=20
+until r/Suspension attached=true looklist=true within=20
 expect "r/=Wheel Suspension 3x3 Right" GVK_WheelLook=1
 expect "r/=Wheel Suspension 3x3 Left" GVK_WheelLook=3
 until */=RealWheel model~WheelBaserunner3x3.mwm within=5

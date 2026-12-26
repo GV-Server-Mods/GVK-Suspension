@@ -1,7 +1,7 @@
 # A track always hides the picked wheel look, and the pick comes back when the track goes (hub #922)
 clear
 build r LargeHeavyBlockArmorBlock@-1,0,0 LargeHeavyBlockArmorBlock@0,0,0 LargeHeavyBlockArmorBlock@1,0,0 LargeHeavyBlockArmorBlock@-1,0,1 LargeHeavyBlockArmorBlock@0,0,1 LargeHeavyBlockArmorBlock@1,0,1 LargeHeavyBlockArmorBlock@-1,0,2 LargeHeavyBlockArmorBlock@0,0,2 LargeHeavyBlockArmorBlock@1,0,2 LargeHeavyBlockArmorBlock@-1,0,3 LargeHeavyBlockArmorBlock@0,0,3 LargeHeavyBlockArmorBlock@1,0,3 LargeHeavyBlockArmorBlock@-1,0,4 LargeHeavyBlockArmorBlock@0,0,4 LargeHeavyBlockArmorBlock@1,0,4 LargeBlockBatteryBlock@0,1,0 Suspension3x3@1,-1,0:Forward,Right Suspension3x3mirrored@-1,-1,0:Forward,Left OffroadSuspension3x3@1,-1,4:Forward,Right OffroadSuspension3x3mirrored@-1,-1,4:Forward,Left at=space ship noplate
-until r/Suspension attached=true within=20
+until r/Suspension attached=true looklist=true within=20
 pin r
 wait 2
 set r/Suspension GVK_WheelLook=1

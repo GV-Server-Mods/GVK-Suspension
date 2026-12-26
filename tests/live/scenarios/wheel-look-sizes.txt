@@ -3,9 +3,9 @@ clear
 build r1x1 LargeBlockArmorBlock@0,0,0 LargeBlockArmorBlock@0,0,1 LargeBlockArmorBlock@0,0,2 LargeBlockArmorBlock@0,0,3 LargeBlockArmorBlock@0,0,4 LargeBlockArmorBlock@0,0,5 LargeBlockArmorBlock@0,0,6 LargeBlockArmorBlock@0,0,7 LargeBlockArmorBlock@0,0,8 LargeBlockBatteryBlock@0,1,0 Suspension1x1@1,-1,0:Forward,Right Suspension1x1mirrored@-1,-1,0:Forward,Left OffroadSuspension1x1@1,-1,7:Forward,Right OffroadSuspension1x1mirrored@-1,-1,7:Forward,Left at=space ship noplate
 build r2x2 LargeBlockArmorBlock@0,0,0 LargeBlockArmorBlock@0,0,1 LargeBlockArmorBlock@0,0,2 LargeBlockArmorBlock@0,0,3 LargeBlockArmorBlock@0,0,4 LargeBlockArmorBlock@0,0,5 LargeBlockArmorBlock@0,0,6 LargeBlockArmorBlock@0,0,7 LargeBlockArmorBlock@0,0,8 LargeBlockBatteryBlock@0,1,0 Suspension2x2@1,-1,0:Forward,Right Suspension2x2Mirrored@-1,-1,0:Forward,Left OffroadSuspension2x2@1,-1,7:Forward,Right OffroadSuspension2x2Mirrored@-1,-1,7:Forward,Left at=r1x1+0,60,0 ship noplate
 build r5x5 LargeBlockArmorBlock@0,0,0 LargeBlockArmorBlock@0,0,1 LargeBlockArmorBlock@0,0,2 LargeBlockArmorBlock@0,0,3 LargeBlockArmorBlock@0,0,4 LargeBlockArmorBlock@0,0,5 LargeBlockArmorBlock@0,0,6 LargeBlockArmorBlock@0,0,7 LargeBlockArmorBlock@0,0,8 LargeBlockBatteryBlock@0,1,0 Suspension5x5@1,-2,0:Forward,Right Suspension5x5mirrored@-2,-2,0:Forward,Left OffroadSuspension5x5@1,-2,7:Forward,Right OffroadSuspension5x5mirrored@-2,-2,7:Forward,Left at=r1x1+0,120,0 ship noplate
-until r1x1/Suspension attached=true within=20
-until r2x2/Suspension attached=true within=20
-until r5x5/Suspension attached=true within=20
+until r1x1/Suspension attached=true looklist=true within=20
+until r2x2/Suspension attached=true looklist=true within=20
+until r5x5/Suspension attached=true looklist=true within=20
 expect r1x1/Suspension GVK_WheelLook=0 looklist=true controls~Strength controls~GVK_WheelLook
 expect r2x2/Suspension GVK_WheelLook=0 looklist=true controls~Strength controls~GVK_WheelLook
 expect r5x5/Suspension GVK_WheelLook=0 looklist=true controls~Strength controls~GVK_WheelLook
@@ -56,9 +56,9 @@ expect */=OffroadRealWheel5x5 model~WheelMecanum5x5.mwm collisionmodel~WheelSusp
 expect */=OffroadRealWheel5x5mirrored model~WheelMecanum5x5mirrored.mwm collisionmodel~WheelSuspension5x5
 save
 reload
-until r1x1/Suspension attached=true within=20
-until r2x2/Suspension attached=true within=20
-until r5x5/Suspension attached=true within=20
+until r1x1/Suspension attached=true looklist=true within=20
+until r2x2/Suspension attached=true looklist=true within=20
+until r5x5/Suspension attached=true looklist=true within=20
 until */=RealWheel1x1 model~WheelMecanum1x1.mwm within=5
 until */=RealWheel2x2 model~WheelMecanum2x2.mwm within=5
 until */=RealWheel5x5 model~WheelMecanum5x5.mwm within=5
