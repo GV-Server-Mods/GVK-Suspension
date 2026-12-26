@@ -37,9 +37,8 @@ TEXTURES = "Textures/Decals/Trails/"
 N = 1024                                # pixels while drawing; the file is half that
 STEP_SQUARED = 1.1                      # between two prints, metres squared; below 1, big wheels lose prints after a jump
 MARK = 0.147                            # one mark's share of the way the wheel rolls, in decal widths
-BAR_SLOPE = 0.50                        # steepest slope of a bar's walls
-BAR_WALL = 0.05                         # decal widths
-DIP = 0.030                             # decal widths; without it the bars vanish when the sun stands to the side
+BAR = 0.062                             # half a bar's width, decal widths
+SLOPE = 0.52                            # steepest slope; what shows grows with its cube
 SHADED_FROM = 35.0                      # metres from the camera; past it the marks darken, or light and shadow would blend to nothing
 
 # Ground materials on the GVK planets. Keen's own prints still show on any other.
@@ -90,24 +89,18 @@ def ease(x: np.ndarray, flat: float, soft: float) -> np.ndarray:
     return np.cos(np.clip((np.abs(x) - flat) / soft, 0, 1) * np.pi / 2) ** 2
 
 
-def dip(across: np.ndarray, along: np.ndarray, marks: int) -> np.ndarray:
-    """Depth of one print's share of a shallow dip; neighbours overlap and add up to an even one."""
-    step = marks * MARK
-    fade = min(0.48, 0.98 - step)
-    share = min(1, step / 0.48, (fade / 0.24) ** 2)      # a short fade would show as one dark bar per print
-    return DIP * share * ease(across, 0, 0.43) * ease(along, max(0, (step - fade) / 2), fade)
-
-
 def rut(marks: int) -> np.ndarray:
-    """Normals: straight bars that fade out toward the tire's sides, in a shallow dip. A real height, so light and shadow match."""
+    """Normals: straight bars, each one rounded dip from side to side, fading out toward the tire's sides."""
     middles = (np.arange(N) + 0.5) / N - 0.5
     across, along = np.meshgrid(middles, middles)
     uneven = along + 0.005 * noise(4, 7)
-    bars = sum(ease(uneven - MARK * (i - (marks - 1) / 2), 0.018, BAR_WALL) for i in range(marks))
-    bars *= ease(across + 0.012 * noise(3, 9), 0.28, 0.16) * (1 + 0.2 * noise(8, 14))
-    depth = bars * BAR_SLOPE * BAR_WALL * 2 / np.pi + dip(across, along, marks)
-    down, right = np.gradient(-depth * N)
-    n = np.stack([-right, down, np.ones((N, N))], -1)
+    depth = sum(ease(uneven - MARK * (i - (marks - 1) / 2), 0, BAR) for i in range(marks))
+    depth *= ease(across + 0.012 * noise(3, 9), 0.24, 0.20) * (1 + 0.12 * noise(8, 9))
+    down, right = np.gradient(-depth)
+    steep = np.hypot(down, right)
+    # The game shows a slope by about its cube, so a plain dip would show only as two thin lines where it is steepest.
+    scale = SLOPE * np.cbrt(steep / np.quantile(steep, 0.999)) / np.maximum(steep, 1e-12)
+    n = np.stack([-right * scale, down * scale, np.ones((N, N))], -1)
     return n / np.linalg.norm(n, axis=-1, keepdims=True)
 
 
