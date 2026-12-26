@@ -47,4 +47,5 @@ The suspensions, wheels and tank tracks of the **GV: Deserts of Kharak (GVK)** s
 ## Credits
 - Digi, for Tank Tracks and for shipping the wheel swap crash fix.
 - Zantulo, for the lifted suspension models.
+- theimmersion, for the 7x7 wheels.
 - Keen Software House, for the vanilla suspensions and wheels the GVK blocks are built on.
