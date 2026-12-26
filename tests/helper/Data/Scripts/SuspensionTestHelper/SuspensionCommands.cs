@@ -5,7 +5,9 @@ using System.Text;
 using Digi.TankTracks.API;
 using Digi.TankTracks.API.Client;
 using Sandbox.Definitions;
+using Sandbox.Game.Entities;
 using Sandbox.ModAPI;
+using Sandbox.ModAPI.Interfaces.Terminal;
 using VRage.Game;
 using VRage.Game.Components;
 using VRage.Game.ModAPI;
@@ -220,6 +222,16 @@ namespace SETestKit
 			{
 				Ready();
 				return api.GetTrackIdFromBlockId(block.EntityId);
+			});
+
+			Adds<IMyCubeBlock>("collisionmodel", "the model file a block's collision comes from, which a wheel look must not change", block =>
+				((IMyModel)((MyCubeBlock)block).ModelCollision).AssetName);
+
+			Adds<IMyMotorSuspension>("looklist", "whether the terminal shows the Wheel look list for a suspension", block =>
+			{
+				List<IMyTerminalControl> controls;
+				MyAPIGateway.TerminalControls.GetControls<IMyMotorSuspension>(out controls);
+				return controls.Count(c => c.Id == "GVK_WheelLook" && c.Visible(block)) == 1;
 			});
 
 			On("group-check", "group-check <subtype> <icon0> <icon1> <csvBlocks>", "checks a BlockVariantGroup's icons and member order in the engine", words =>

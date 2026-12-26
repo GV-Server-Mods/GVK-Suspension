@@ -1,0 +1,49 @@
+# A track always hides the picked wheel look, and the pick comes back when the track goes (hub #922)
+clear
+build r LargeHeavyBlockArmorBlock@-1,0,0 LargeHeavyBlockArmorBlock@0,0,0 LargeHeavyBlockArmorBlock@1,0,0 LargeHeavyBlockArmorBlock@-1,0,1 LargeHeavyBlockArmorBlock@0,0,1 LargeHeavyBlockArmorBlock@1,0,1 LargeHeavyBlockArmorBlock@-1,0,2 LargeHeavyBlockArmorBlock@0,0,2 LargeHeavyBlockArmorBlock@1,0,2 LargeHeavyBlockArmorBlock@-1,0,3 LargeHeavyBlockArmorBlock@0,0,3 LargeHeavyBlockArmorBlock@1,0,3 LargeHeavyBlockArmorBlock@-1,0,4 LargeHeavyBlockArmorBlock@0,0,4 LargeHeavyBlockArmorBlock@1,0,4 LargeBlockBatteryBlock@0,1,0 Suspension3x3@1,-1,0:Forward,Right Suspension3x3mirrored@-1,-1,0:Forward,Left OffroadSuspension3x3@1,-1,4:Forward,Right OffroadSuspension3x3mirrored@-1,-1,4:Forward,Left at=space ship noplate
+until r/Suspension attached=true looklist=true within=20
+pin r
+wait 2
+set r/Suspension GVK_WheelLook=1
+expect */=RealWheel model~WheelBaserunner3x3.mwm
+# a track that brings its own wheels
+track r KharakTread_Large
+expect r/Suspension trackid!=0
+expect */RealWheel model~TankWheel3x3.mwm
+# a pick made on a track waits for it to go
+set r/Suspension GVK_WheelLook=2
+expect r/Suspension GVK_WheelLook=2
+expect */RealWheel model~TankWheel3x3.mwm
+set */RealWheel color=0.5,0.2,-0.1
+wait 1
+expect */RealWheel model~TankWheel3x3.mwm
+untrack r
+expect r/Suspension trackid=0
+expect */=RealWheel model~WheelLAV3x3.mwm collisionmodel~WheelSuspension3x3.mwm
+expect */=RealWheelmirrored model~WheelLAV3x3mirrored.mwm
+# a track that leaves the wheels alone shows the stock tire, not the pick
+track r VanillaOTT_Large
+expect */=RealWheel model~WheelSuspension3x3.mwm
+expect */=OffroadRealWheel model~WheelSuspension3x3_Racing.mwm
+set r/Suspension GVK_WheelLook=3
+expect */=RealWheel model~WheelSuspension3x3.mwm
+untrack r
+expect */=RealWheel model~WheelMecanum3x3.mwm
+expect */=OffroadRealWheel model~WheelMecanum3x3.mwm
+# over a reload the track still wins, and still gives the pick back
+track r KharakTread_Large
+save
+reload
+until r/Suspension trackid!=0 within=20
+until */RealWheel model~TankWheel3x3.mwm within=5
+expect r/Suspension GVK_WheelLook=3
+untrack r
+expect */=RealWheel model~WheelMecanum3x3.mwm
+# a track that breaks leaves its wheels behind: the pick replaces them, and Stock does too
+track r KharakTread_Large
+set "r/=Wheel Suspension 3x3 Left" GVK_WheelLook=0
+expect */RealWheel model~TankWheel3x3.mwm
+remove r/OffroadSuspension3x3 r/OffroadSuspension3x3mirrored
+until r/Suspension trackid=0 within=5
+until */=RealWheel model~WheelMecanum3x3.mwm within=5
+until */=RealWheelmirrored model~WheelSuspension3x3mirrored.mwm within=5

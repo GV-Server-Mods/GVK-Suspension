@@ -1,0 +1,31 @@
+# A picked wheel look reaches the other player, a player who joins later sees it, and one without access can't change it (hub #922)
+clear
+build r LargeBlockArmorBlock@0,0,0 LargeBlockArmorBlock@0,0,1 LargeBlockArmorBlock@0,0,2 LargeBlockArmorBlock@0,0,3 LargeBlockArmorBlock@0,0,4 LargeBlockBatteryBlock@0,1,0 Suspension3x3@1,0,0:Right,Up Suspension3x3mirrored@-1,0,0:Left,Up at=space ship noplate
+until r/Suspension attached=true looklist=true within=20
+pin r
+until r/Suspension controls~GVK_WheelLook within=5
+set "r/=Wheel Suspension 3x3 Right" GVK_WheelLook=1
+# joins after the pick
+client get player health
+move client r+0,6,6
+client until r/Suspension attached=true within=20
+client until "r/=Wheel Suspension 3x3 Right" GVK_WheelLook=1 within=5
+client until */=RealWheel model~WheelBaserunner3x3.mwm within=5
+client expect */=RealWheelmirrored model~WheelSuspension3x3mirrored.mwm
+# picked by the server's side, seen by the player
+set "r/=Wheel Suspension 3x3 Left" GVK_WheelLook=2
+client until */=RealWheelmirrored model~WheelLAV3x3mirrored.mwm within=3
+# picked by the player who owns the rover, saved by the server
+set r/Battery owner=client,None
+wait 1
+client set "r/=Wheel Suspension 3x3 Right" GVK_WheelLook=3
+until "r/=Wheel Suspension 3x3 Right" GVK_WheelLook=3 within=3
+client expect */=RealWheel model~WheelMecanum3x3.mwm
+# the rover is someone else's now: the game's own rule for suspensions, which have no owner of their own
+set r/Battery owner=pirate,None
+wait 1
+client set "r/=Wheel Suspension 3x3 Right" GVK_WheelLook=1
+wait 1
+expect "r/=Wheel Suspension 3x3 Right" GVK_WheelLook=3
+client expect "r/=Wheel Suspension 3x3 Right" GVK_WheelLook=3
+client expect */=RealWheel model~WheelMecanum3x3.mwm
