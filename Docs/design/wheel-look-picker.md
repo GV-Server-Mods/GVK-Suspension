@@ -137,6 +137,7 @@ Three styles, all from art the owner supplied: **Baserunner** and **LAV** (owner
 
 - **Tire type no longer shows, and doesn't matter:** regular and offroad suspensions have the same power, steering and height range, and their tires share cost and collision sphere.
 - **Not on the 7x7 suspensions.**
+- **Every look leaves the stock tire's tracks on the ground.** The game picks the track pattern by the wheel block's subtype [HARD, `MyWheel.cs:565`, `MyWheel.AddTrails`], and mods can't reach the wheel's trail (`IMyTrackTrails` is not whitelisted). A script could lay its own marks with `MyDecals.HandleAddDecal`, which is allowed, but the stock marks would have to be turned off and redrawn by it too. Turned down (owner, 2026-12-25: "i don't want to essentially be rewriting the vanilla wheel tracks unless we are doing it better somehow").
 - **One look per wheel at a time.** On a track, the track style's swap shows; the picker's choice waits.
 
 ## Settled
