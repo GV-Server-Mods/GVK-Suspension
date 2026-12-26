@@ -20,7 +20,7 @@
 			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockGrass</VoxelMaterial>
 				<VoxelMaterial>AlienRockGrass bare</VoxelMaterial>
@@ -44,7 +44,7 @@
 			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyTerrain</VoxelMaterial>
 			</Blacklist>
@@ -67,7 +67,7 @@
 			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -87,7 +87,7 @@
 			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -107,7 +107,7 @@
 			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -127,7 +127,7 @@
 			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -147,7 +147,7 @@
 			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyMountain</VoxelMaterial>
 				<VoxelMaterial>Cobalt_01</VoxelMaterial>
@@ -189,7 +189,7 @@
 			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienIce</VoxelMaterial>
 				<VoxelMaterial>Ice</VoxelMaterial>
@@ -218,7 +218,7 @@
 			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockGrass</VoxelMaterial>
 				<VoxelMaterial>AlienRockGrass bare</VoxelMaterial>
@@ -242,7 +242,7 @@
 			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyTerrain</VoxelMaterial>
 			</Blacklist>
@@ -265,7 +265,7 @@
 			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -285,7 +285,7 @@
 			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -305,7 +305,7 @@
 			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -325,7 +325,7 @@
 			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -345,7 +345,7 @@
 			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyMountain</VoxelMaterial>
 				<VoxelMaterial>Cobalt_01</VoxelMaterial>
@@ -387,7 +387,7 @@
 			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienIce</VoxelMaterial>
 				<VoxelMaterial>Ice</VoxelMaterial>
@@ -416,7 +416,7 @@
 			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockGrass</VoxelMaterial>
 				<VoxelMaterial>AlienRockGrass bare</VoxelMaterial>
@@ -440,7 +440,7 @@
 			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyTerrain</VoxelMaterial>
 			</Blacklist>
@@ -463,7 +463,7 @@
 			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -483,7 +483,7 @@
 			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -503,7 +503,7 @@
 			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -523,7 +523,7 @@
 			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -543,7 +543,7 @@
 			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyMountain</VoxelMaterial>
 				<VoxelMaterial>Cobalt_01</VoxelMaterial>
@@ -585,7 +585,7 @@
 			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienIce</VoxelMaterial>
 				<VoxelMaterial>Ice</VoxelMaterial>
@@ -614,7 +614,7 @@
 			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockGrass</VoxelMaterial>
 				<VoxelMaterial>AlienRockGrass bare</VoxelMaterial>
@@ -638,7 +638,7 @@
 			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyTerrain</VoxelMaterial>
 			</Blacklist>
@@ -661,7 +661,7 @@
 			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -681,7 +681,7 @@
 			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -701,7 +701,7 @@
 			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -721,7 +721,7 @@
 			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -741,7 +741,7 @@
 			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyMountain</VoxelMaterial>
 				<VoxelMaterial>Cobalt_01</VoxelMaterial>
@@ -783,7 +783,7 @@
 			<Spacing>0.4400</Spacing>
 			<XOffset>-0.1</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienIce</VoxelMaterial>
 				<VoxelMaterial>Ice</VoxelMaterial>
@@ -812,7 +812,7 @@
 			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockGrass</VoxelMaterial>
 				<VoxelMaterial>AlienRockGrass bare</VoxelMaterial>
@@ -836,7 +836,7 @@
 			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyTerrain</VoxelMaterial>
 			</Blacklist>
@@ -859,7 +859,7 @@
 			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -879,7 +879,7 @@
 			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -899,7 +899,7 @@
 			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -919,7 +919,7 @@
 			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -939,7 +939,7 @@
 			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyMountain</VoxelMaterial>
 				<VoxelMaterial>Cobalt_01</VoxelMaterial>
@@ -981,7 +981,7 @@
 			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienIce</VoxelMaterial>
 				<VoxelMaterial>Ice</VoxelMaterial>
@@ -1010,7 +1010,7 @@
 			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockGrass</VoxelMaterial>
 				<VoxelMaterial>AlienRockGrass bare</VoxelMaterial>
@@ -1034,7 +1034,7 @@
 			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyTerrain</VoxelMaterial>
 			</Blacklist>
@@ -1057,7 +1057,7 @@
 			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -1077,7 +1077,7 @@
 			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -1097,7 +1097,7 @@
 			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -1117,7 +1117,7 @@
 			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -1137,7 +1137,7 @@
 			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyMountain</VoxelMaterial>
 				<VoxelMaterial>Cobalt_01</VoxelMaterial>
@@ -1179,7 +1179,7 @@
 			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienIce</VoxelMaterial>
 				<VoxelMaterial>Ice</VoxelMaterial>
@@ -1208,7 +1208,7 @@
 			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockGrass</VoxelMaterial>
 				<VoxelMaterial>AlienRockGrass bare</VoxelMaterial>
@@ -1232,7 +1232,7 @@
 			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyTerrain</VoxelMaterial>
 			</Blacklist>
@@ -1255,7 +1255,7 @@
 			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -1275,7 +1275,7 @@
 			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -1295,7 +1295,7 @@
 			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -1315,7 +1315,7 @@
 			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -1335,7 +1335,7 @@
 			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyMountain</VoxelMaterial>
 				<VoxelMaterial>Cobalt_01</VoxelMaterial>
@@ -1377,7 +1377,7 @@
 			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienIce</VoxelMaterial>
 				<VoxelMaterial>Ice</VoxelMaterial>
@@ -1406,7 +1406,7 @@
 			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockGrass</VoxelMaterial>
 				<VoxelMaterial>AlienRockGrass bare</VoxelMaterial>
@@ -1430,7 +1430,7 @@
 			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyTerrain</VoxelMaterial>
 			</Blacklist>
@@ -1453,7 +1453,7 @@
 			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -1473,7 +1473,7 @@
 			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -1493,7 +1493,7 @@
 			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -1513,7 +1513,7 @@
 			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -1533,7 +1533,7 @@
 			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyMountain</VoxelMaterial>
 				<VoxelMaterial>Cobalt_01</VoxelMaterial>
@@ -1575,7 +1575,7 @@
 			<Spacing>0.4783</Spacing>
 			<XOffset>-0.6</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienIce</VoxelMaterial>
 				<VoxelMaterial>Ice</VoxelMaterial>
@@ -1604,7 +1604,7 @@
 			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockGrass</VoxelMaterial>
 				<VoxelMaterial>AlienRockGrass bare</VoxelMaterial>
@@ -1628,7 +1628,7 @@
 			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyTerrain</VoxelMaterial>
 			</Blacklist>
@@ -1651,7 +1651,7 @@
 			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -1671,7 +1671,7 @@
 			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -1691,7 +1691,7 @@
 			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -1711,7 +1711,7 @@
 			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -1731,7 +1731,7 @@
 			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyMountain</VoxelMaterial>
 				<VoxelMaterial>Cobalt_01</VoxelMaterial>
@@ -1773,7 +1773,7 @@
 			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienIce</VoxelMaterial>
 				<VoxelMaterial>Ice</VoxelMaterial>
@@ -1802,7 +1802,7 @@
 			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockGrass</VoxelMaterial>
 				<VoxelMaterial>AlienRockGrass bare</VoxelMaterial>
@@ -1826,7 +1826,7 @@
 			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyTerrain</VoxelMaterial>
 			</Blacklist>
@@ -1849,7 +1849,7 @@
 			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -1869,7 +1869,7 @@
 			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -1889,7 +1889,7 @@
 			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -1909,7 +1909,7 @@
 			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -1929,7 +1929,7 @@
 			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyMountain</VoxelMaterial>
 				<VoxelMaterial>Cobalt_01</VoxelMaterial>
@@ -1971,7 +1971,7 @@
 			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienIce</VoxelMaterial>
 				<VoxelMaterial>Ice</VoxelMaterial>
@@ -2000,7 +2000,7 @@
 			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockGrass</VoxelMaterial>
 				<VoxelMaterial>AlienRockGrass bare</VoxelMaterial>
@@ -2024,7 +2024,7 @@
 			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyTerrain</VoxelMaterial>
 			</Blacklist>
@@ -2047,7 +2047,7 @@
 			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -2067,7 +2067,7 @@
 			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -2087,7 +2087,7 @@
 			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -2107,7 +2107,7 @@
 			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -2127,7 +2127,7 @@
 			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyMountain</VoxelMaterial>
 				<VoxelMaterial>Cobalt_01</VoxelMaterial>
@@ -2169,7 +2169,7 @@
 			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienIce</VoxelMaterial>
 				<VoxelMaterial>Ice</VoxelMaterial>
@@ -2198,7 +2198,7 @@
 			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockGrass</VoxelMaterial>
 				<VoxelMaterial>AlienRockGrass bare</VoxelMaterial>
@@ -2222,7 +2222,7 @@
 			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyTerrain</VoxelMaterial>
 			</Blacklist>
@@ -2245,7 +2245,7 @@
 			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -2265,7 +2265,7 @@
 			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -2285,7 +2285,7 @@
 			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -2305,7 +2305,7 @@
 			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -2325,7 +2325,7 @@
 			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyMountain</VoxelMaterial>
 				<VoxelMaterial>Cobalt_01</VoxelMaterial>
@@ -2367,7 +2367,7 @@
 			<Spacing>0.2973</Spacing>
 			<XOffset>-0.9</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienIce</VoxelMaterial>
 				<VoxelMaterial>Ice</VoxelMaterial>
@@ -2396,7 +2396,7 @@
 			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockGrass</VoxelMaterial>
 				<VoxelMaterial>AlienRockGrass bare</VoxelMaterial>
@@ -2420,7 +2420,7 @@
 			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyTerrain</VoxelMaterial>
 			</Blacklist>
@@ -2443,7 +2443,7 @@
 			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -2463,7 +2463,7 @@
 			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -2483,7 +2483,7 @@
 			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -2503,7 +2503,7 @@
 			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -2523,7 +2523,7 @@
 			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyMountain</VoxelMaterial>
 				<VoxelMaterial>Cobalt_01</VoxelMaterial>
@@ -2565,7 +2565,7 @@
 			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienIce</VoxelMaterial>
 				<VoxelMaterial>Ice</VoxelMaterial>
@@ -2594,7 +2594,7 @@
 			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockGrass</VoxelMaterial>
 				<VoxelMaterial>AlienRockGrass bare</VoxelMaterial>
@@ -2618,7 +2618,7 @@
 			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyTerrain</VoxelMaterial>
 			</Blacklist>
@@ -2641,7 +2641,7 @@
 			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -2661,7 +2661,7 @@
 			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -2681,7 +2681,7 @@
 			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -2701,7 +2701,7 @@
 			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -2721,7 +2721,7 @@
 			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyMountain</VoxelMaterial>
 				<VoxelMaterial>Cobalt_01</VoxelMaterial>
@@ -2763,7 +2763,7 @@
 			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienIce</VoxelMaterial>
 				<VoxelMaterial>Ice</VoxelMaterial>
@@ -2792,7 +2792,7 @@
 			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockGrass</VoxelMaterial>
 				<VoxelMaterial>AlienRockGrass bare</VoxelMaterial>
@@ -2816,7 +2816,7 @@
 			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyTerrain</VoxelMaterial>
 			</Blacklist>
@@ -2839,7 +2839,7 @@
 			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -2859,7 +2859,7 @@
 			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -2879,7 +2879,7 @@
 			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -2899,7 +2899,7 @@
 			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -2919,7 +2919,7 @@
 			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyMountain</VoxelMaterial>
 				<VoxelMaterial>Cobalt_01</VoxelMaterial>
@@ -2961,7 +2961,7 @@
 			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienIce</VoxelMaterial>
 				<VoxelMaterial>Ice</VoxelMaterial>
@@ -2990,7 +2990,7 @@
 			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockGrass</VoxelMaterial>
 				<VoxelMaterial>AlienRockGrass bare</VoxelMaterial>
@@ -3014,7 +3014,7 @@
 			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyTerrain</VoxelMaterial>
 			</Blacklist>
@@ -3037,7 +3037,7 @@
 			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -3057,7 +3057,7 @@
 			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -3077,7 +3077,7 @@
 			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -3097,7 +3097,7 @@
 			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -3117,7 +3117,7 @@
 			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyMountain</VoxelMaterial>
 				<VoxelMaterial>Cobalt_01</VoxelMaterial>
@@ -3159,7 +3159,7 @@
 			<Spacing>0.1549</Spacing>
 			<XOffset>-0.8</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienIce</VoxelMaterial>
 				<VoxelMaterial>Ice</VoxelMaterial>
@@ -3188,7 +3188,7 @@
 			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockGrass</VoxelMaterial>
 				<VoxelMaterial>AlienRockGrass bare</VoxelMaterial>
@@ -3212,7 +3212,7 @@
 			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyTerrain</VoxelMaterial>
 			</Blacklist>
@@ -3235,7 +3235,7 @@
 			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -3255,7 +3255,7 @@
 			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -3275,7 +3275,7 @@
 			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -3295,7 +3295,7 @@
 			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -3315,7 +3315,7 @@
 			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyMountain</VoxelMaterial>
 				<VoxelMaterial>Cobalt_01</VoxelMaterial>
@@ -3357,7 +3357,7 @@
 			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienIce</VoxelMaterial>
 				<VoxelMaterial>Ice</VoxelMaterial>
@@ -3386,7 +3386,7 @@
 			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockGrass</VoxelMaterial>
 				<VoxelMaterial>AlienRockGrass bare</VoxelMaterial>
@@ -3410,7 +3410,7 @@
 			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyTerrain</VoxelMaterial>
 			</Blacklist>
@@ -3433,7 +3433,7 @@
 			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -3453,7 +3453,7 @@
 			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -3473,7 +3473,7 @@
 			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -3493,7 +3493,7 @@
 			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -3513,7 +3513,7 @@
 			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyMountain</VoxelMaterial>
 				<VoxelMaterial>Cobalt_01</VoxelMaterial>
@@ -3555,7 +3555,7 @@
 			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienIce</VoxelMaterial>
 				<VoxelMaterial>Ice</VoxelMaterial>
@@ -3584,7 +3584,7 @@
 			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockGrass</VoxelMaterial>
 				<VoxelMaterial>AlienRockGrass bare</VoxelMaterial>
@@ -3608,7 +3608,7 @@
 			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyTerrain</VoxelMaterial>
 			</Blacklist>
@@ -3631,7 +3631,7 @@
 			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -3651,7 +3651,7 @@
 			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -3671,7 +3671,7 @@
 			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -3691,7 +3691,7 @@
 			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -3711,7 +3711,7 @@
 			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyMountain</VoxelMaterial>
 				<VoxelMaterial>Cobalt_01</VoxelMaterial>
@@ -3753,7 +3753,7 @@
 			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienIce</VoxelMaterial>
 				<VoxelMaterial>Ice</VoxelMaterial>
@@ -3782,7 +3782,7 @@
 			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockGrass</VoxelMaterial>
 				<VoxelMaterial>AlienRockGrass bare</VoxelMaterial>
@@ -3806,7 +3806,7 @@
 			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyTerrain</VoxelMaterial>
 			</Blacklist>
@@ -3829,7 +3829,7 @@
 			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -3849,7 +3849,7 @@
 			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -3869,7 +3869,7 @@
 			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -3889,7 +3889,7 @@
 			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -3909,7 +3909,7 @@
 			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyMountain</VoxelMaterial>
 				<VoxelMaterial>Cobalt_01</VoxelMaterial>
@@ -3951,7 +3951,7 @@
 			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienIce</VoxelMaterial>
 				<VoxelMaterial>Ice</VoxelMaterial>
@@ -3980,7 +3980,7 @@
 			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockGrass</VoxelMaterial>
 				<VoxelMaterial>AlienRockGrass bare</VoxelMaterial>
@@ -4004,7 +4004,7 @@
 			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyTerrain</VoxelMaterial>
 			</Blacklist>
@@ -4027,7 +4027,7 @@
 			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -4047,7 +4047,7 @@
 			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -4067,7 +4067,7 @@
 			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -4087,7 +4087,7 @@
 			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -4107,7 +4107,7 @@
 			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyMountain</VoxelMaterial>
 				<VoxelMaterial>Cobalt_01</VoxelMaterial>
@@ -4149,7 +4149,7 @@
 			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienIce</VoxelMaterial>
 				<VoxelMaterial>Ice</VoxelMaterial>
@@ -4178,7 +4178,7 @@
 			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockGrass</VoxelMaterial>
 				<VoxelMaterial>AlienRockGrass bare</VoxelMaterial>
@@ -4202,7 +4202,7 @@
 			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyTerrain</VoxelMaterial>
 			</Blacklist>
@@ -4225,7 +4225,7 @@
 			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -4245,7 +4245,7 @@
 			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -4265,7 +4265,7 @@
 			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -4285,7 +4285,7 @@
 			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -4305,7 +4305,7 @@
 			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyMountain</VoxelMaterial>
 				<VoxelMaterial>Cobalt_01</VoxelMaterial>
@@ -4347,7 +4347,7 @@
 			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienIce</VoxelMaterial>
 				<VoxelMaterial>Ice</VoxelMaterial>
@@ -4376,7 +4376,7 @@
 			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockGrass</VoxelMaterial>
 				<VoxelMaterial>AlienRockGrass bare</VoxelMaterial>
@@ -4400,7 +4400,7 @@
 			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyTerrain</VoxelMaterial>
 			</Blacklist>
@@ -4423,7 +4423,7 @@
 			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -4443,7 +4443,7 @@
 			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -4463,7 +4463,7 @@
 			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -4483,7 +4483,7 @@
 			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -4503,7 +4503,7 @@
 			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyMountain</VoxelMaterial>
 				<VoxelMaterial>Cobalt_01</VoxelMaterial>
@@ -4545,7 +4545,7 @@
 			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienIce</VoxelMaterial>
 				<VoxelMaterial>Ice</VoxelMaterial>
@@ -4574,7 +4574,7 @@
 			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockGrass</VoxelMaterial>
 				<VoxelMaterial>AlienRockGrass bare</VoxelMaterial>
@@ -4598,7 +4598,7 @@
 			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyTerrain</VoxelMaterial>
 			</Blacklist>
@@ -4621,7 +4621,7 @@
 			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -4641,7 +4641,7 @@
 			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -4661,7 +4661,7 @@
 			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -4681,7 +4681,7 @@
 			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -4701,7 +4701,7 @@
 			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyMountain</VoxelMaterial>
 				<VoxelMaterial>Cobalt_01</VoxelMaterial>
@@ -4743,7 +4743,7 @@
 			<Spacing>0.3890</Spacing>
 			<XOffset>-0.12</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienIce</VoxelMaterial>
 				<VoxelMaterial>Ice</VoxelMaterial>
@@ -4772,7 +4772,7 @@
 			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockGrass</VoxelMaterial>
 				<VoxelMaterial>AlienRockGrass bare</VoxelMaterial>
@@ -4796,7 +4796,7 @@
 			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyTerrain</VoxelMaterial>
 			</Blacklist>
@@ -4819,7 +4819,7 @@
 			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -4839,7 +4839,7 @@
 			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -4859,7 +4859,7 @@
 			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -4879,7 +4879,7 @@
 			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -4899,7 +4899,7 @@
 			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyMountain</VoxelMaterial>
 				<VoxelMaterial>Cobalt_01</VoxelMaterial>
@@ -4941,7 +4941,7 @@
 			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienIce</VoxelMaterial>
 				<VoxelMaterial>Ice</VoxelMaterial>
@@ -4970,7 +4970,7 @@
 			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockGrass</VoxelMaterial>
 				<VoxelMaterial>AlienRockGrass bare</VoxelMaterial>
@@ -4994,7 +4994,7 @@
 			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyTerrain</VoxelMaterial>
 			</Blacklist>
@@ -5017,7 +5017,7 @@
 			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -5037,7 +5037,7 @@
 			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -5057,7 +5057,7 @@
 			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -5077,7 +5077,7 @@
 			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -5097,7 +5097,7 @@
 			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyMountain</VoxelMaterial>
 				<VoxelMaterial>Cobalt_01</VoxelMaterial>
@@ -5139,7 +5139,7 @@
 			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienIce</VoxelMaterial>
 				<VoxelMaterial>Ice</VoxelMaterial>
@@ -5168,7 +5168,7 @@
 			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockGrass</VoxelMaterial>
 				<VoxelMaterial>AlienRockGrass bare</VoxelMaterial>
@@ -5192,7 +5192,7 @@
 			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyTerrain</VoxelMaterial>
 			</Blacklist>
@@ -5215,7 +5215,7 @@
 			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -5235,7 +5235,7 @@
 			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -5255,7 +5255,7 @@
 			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -5275,7 +5275,7 @@
 			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -5295,7 +5295,7 @@
 			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyMountain</VoxelMaterial>
 				<VoxelMaterial>Cobalt_01</VoxelMaterial>
@@ -5337,7 +5337,7 @@
 			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienIce</VoxelMaterial>
 				<VoxelMaterial>Ice</VoxelMaterial>
@@ -5366,7 +5366,7 @@
 			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockGrass</VoxelMaterial>
 				<VoxelMaterial>AlienRockGrass bare</VoxelMaterial>
@@ -5390,7 +5390,7 @@
 			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyTerrain</VoxelMaterial>
 			</Blacklist>
@@ -5413,7 +5413,7 @@
 			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -5433,7 +5433,7 @@
 			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -5453,7 +5453,7 @@
 			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -5473,7 +5473,7 @@
 			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -5493,7 +5493,7 @@
 			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyMountain</VoxelMaterial>
 				<VoxelMaterial>Cobalt_01</VoxelMaterial>
@@ -5535,7 +5535,7 @@
 			<Spacing>0.5445</Spacing>
 			<XOffset>-0.2</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienIce</VoxelMaterial>
 				<VoxelMaterial>Ice</VoxelMaterial>
@@ -5564,7 +5564,7 @@
 			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockGrass</VoxelMaterial>
 				<VoxelMaterial>AlienRockGrass bare</VoxelMaterial>
@@ -5588,7 +5588,7 @@
 			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyTerrain</VoxelMaterial>
 			</Blacklist>
@@ -5611,7 +5611,7 @@
 			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -5631,7 +5631,7 @@
 			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -5651,7 +5651,7 @@
 			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -5671,7 +5671,7 @@
 			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -5691,7 +5691,7 @@
 			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyMountain</VoxelMaterial>
 				<VoxelMaterial>Cobalt_01</VoxelMaterial>
@@ -5733,7 +5733,7 @@
 			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienIce</VoxelMaterial>
 				<VoxelMaterial>Ice</VoxelMaterial>
@@ -5762,7 +5762,7 @@
 			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockGrass</VoxelMaterial>
 				<VoxelMaterial>AlienRockGrass bare</VoxelMaterial>
@@ -5786,7 +5786,7 @@
 			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyTerrain</VoxelMaterial>
 			</Blacklist>
@@ -5809,7 +5809,7 @@
 			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -5829,7 +5829,7 @@
 			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -5849,7 +5849,7 @@
 			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -5869,7 +5869,7 @@
 			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -5889,7 +5889,7 @@
 			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyMountain</VoxelMaterial>
 				<VoxelMaterial>Cobalt_01</VoxelMaterial>
@@ -5931,7 +5931,7 @@
 			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienIce</VoxelMaterial>
 				<VoxelMaterial>Ice</VoxelMaterial>
@@ -5960,7 +5960,7 @@
 			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockGrass</VoxelMaterial>
 				<VoxelMaterial>AlienRockGrass bare</VoxelMaterial>
@@ -5984,7 +5984,7 @@
 			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyTerrain</VoxelMaterial>
 			</Blacklist>
@@ -6007,7 +6007,7 @@
 			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -6027,7 +6027,7 @@
 			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -6047,7 +6047,7 @@
 			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -6067,7 +6067,7 @@
 			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -6087,7 +6087,7 @@
 			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyMountain</VoxelMaterial>
 				<VoxelMaterial>Cobalt_01</VoxelMaterial>
@@ -6129,7 +6129,7 @@
 			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienIce</VoxelMaterial>
 				<VoxelMaterial>Ice</VoxelMaterial>
@@ -6158,7 +6158,7 @@
 			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockGrass</VoxelMaterial>
 				<VoxelMaterial>AlienRockGrass bare</VoxelMaterial>
@@ -6182,7 +6182,7 @@
 			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyTerrain</VoxelMaterial>
 			</Blacklist>
@@ -6205,7 +6205,7 @@
 			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -6225,7 +6225,7 @@
 			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -6245,7 +6245,7 @@
 			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -6265,7 +6265,7 @@
 			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 		</Decal>
 		<Decal>
 			<Id>
@@ -6285,7 +6285,7 @@
 			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienRockyMountain</VoxelMaterial>
 				<VoxelMaterial>Cobalt_01</VoxelMaterial>
@@ -6327,7 +6327,7 @@
 			<Spacing>0.7746</Spacing>
 			<XOffset>-0.15</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienIce</VoxelMaterial>
 				<VoxelMaterial>Ice</VoxelMaterial>

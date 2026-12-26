@@ -52,6 +52,11 @@ class Wheel:
         return STEP_SQUARED if self.size > 1 else (6 * MARK * self.size) ** 2
 
     @property
+    def seen_from(self) -> int:
+        """Metres at which the print has faded out, on high particle quality. Keen's 120 hides it long before it gets too small."""
+        return 300 if self.size > 2 else 200
+
+    @property
     def marks(self) -> int:
         """Marks in one print, as many as fill the way to the next one."""
         return max(1, round(self.step_squared ** 0.5 / self.size / MARK))
@@ -125,7 +130,7 @@ def definition(wheel: Wheel, source: str, ground: str, banned: list[str]) -> str
              f"\t\t<NormalmapTexture>{TEXTURES}WheelRut{wheel.marks}_ng.dds</NormalmapTexture>",
              f"\t\t<AlphamaskTexture>{TEXTURES}Wheel3x3_alphamask.dds</AlphamaskTexture>", "\t</Material>", "\t<Rotation>0</Rotation>",
              f"\t<MinSize>{wheel.size}</MinSize>", f"\t<MaxSize>{wheel.size}</MaxSize>", f"\t<Spacing>{wheel.step_squared / wheel.size:.4f}</Spacing>",
-             f"\t<XOffset>{wheel.offset}</XOffset>", "\t<Depth>0.2</Depth>", "\t<RenderDistance>120.0</RenderDistance>"]
+             f"\t<XOffset>{wheel.offset}</XOffset>", "\t<Depth>0.2</Depth>", f"\t<RenderDistance>{wheel.seen_from}</RenderDistance>"]
     if banned:
         lines += ["\t<Blacklist>"] + [f"\t\t<VoxelMaterial>{v}</VoxelMaterial>" for v in banned] + ["\t</Blacklist>"]
     return "\n".join("\t\t" + line for line in lines + ["</Decal>"])

@@ -20,7 +20,7 @@
 			<XOffset>-1.45</XOffset>
 			<Spacing>0.2037</Spacing>
 			<Depth>0.2</Depth>
-			<RenderDistance>200.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienIce</VoxelMaterial>
 				<VoxelMaterial>AlienRockGrass</VoxelMaterial>
@@ -77,7 +77,7 @@
 			<XOffset>-1.45</XOffset>
 			<Spacing>0.2037</Spacing>
 			<Depth>0.2</Depth>
-			<RenderDistance>200.0</RenderDistance>
+			<RenderDistance>300</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienIce</VoxelMaterial>
 				<VoxelMaterial>AlienRockGrass</VoxelMaterial>
@@ -134,7 +134,7 @@
 			<XOffset>-0.26</XOffset>
 			<Spacing>1.0000</Spacing>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienIce</VoxelMaterial>
 				<VoxelMaterial>AlienRockGrass</VoxelMaterial>
@@ -191,7 +191,7 @@
 			<XOffset>-0.26</XOffset>
 			<Spacing>1.0000</Spacing>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienIce</VoxelMaterial>
 				<VoxelMaterial>AlienRockGrass</VoxelMaterial>
@@ -249,7 +249,7 @@
             <Spacing>0.2973</Spacing>
             <XOffset>-0.9</XOffset>
             <Depth>0.2</Depth>
-            <RenderDistance>120.0</RenderDistance>
+            <RenderDistance>300</RenderDistance>
             <Blacklist>
                 <VoxelMaterial>AlienIce</VoxelMaterial>
                 <VoxelMaterial>AlienRockGrass</VoxelMaterial>
@@ -306,7 +306,7 @@
             <XOffset>-0.8</XOffset>
             <Spacing>0.1549</Spacing>
             <Depth>0.2</Depth>
-            <RenderDistance>200.0</RenderDistance>
+            <RenderDistance>300</RenderDistance>
             <Blacklist>
                 <VoxelMaterial>AlienIce</VoxelMaterial>
                 <VoxelMaterial>AlienRockGrass</VoxelMaterial>
@@ -363,7 +363,7 @@
             <XOffset>-0.1</XOffset>
             <Spacing>0.4400</Spacing>
             <Depth>0.2</Depth>
-            <RenderDistance>120.0</RenderDistance>
+            <RenderDistance>300</RenderDistance>
             <Blacklist>
                 <VoxelMaterial>AlienIce</VoxelMaterial>
                 <VoxelMaterial>AlienRockGrass</VoxelMaterial>
@@ -420,7 +420,7 @@
             <Spacing>0.4783</Spacing>
             <XOffset>-0.6</XOffset>
             <Depth>0.2</Depth>
-            <RenderDistance>120.0</RenderDistance>
+            <RenderDistance>300</RenderDistance>
             <Blacklist>
                 <VoxelMaterial>AlienIce</VoxelMaterial>
                 <VoxelMaterial>AlienRockGrass</VoxelMaterial>
@@ -478,7 +478,7 @@
 			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienIce</VoxelMaterial>
 				<VoxelMaterial>AlienRockGrass</VoxelMaterial>
@@ -535,7 +535,7 @@
 			<Spacing>0.4279</Spacing>
 			<XOffset>-0.02</XOffset>
 			<Depth>0.2</Depth>
-			<RenderDistance>120.0</RenderDistance>
+			<RenderDistance>200</RenderDistance>
 			<Blacklist>
 				<VoxelMaterial>AlienIce</VoxelMaterial>
 				<VoxelMaterial>AlienRockGrass</VoxelMaterial>
