@@ -4,6 +4,8 @@ covers:
   - ModScripts/WheelLook/*.cs
   - Content/Data/EntityComponents_WheelLook.sbc
   - Source/WheelLooks/scripts/*.py
+  - Source/WheelTracks/scripts/*.py
+  - Content/Data/Decals_wheel_ruts.sbc
   - Content/Models/WheelBaserunner*.mwm
   - Content/Models/WheelLAV*.mwm
   - Content/Models/WheelMecanum*.mwm
@@ -133,11 +135,20 @@ Three styles, all from art the owner supplied: **Baserunner** and **LAV** (owner
   - **End faces** are `BlackMattePlastic`. `BlackMetal` glares in the sun, and SEUT flags `FabricBlack` as DLC.
 - **Workflow:** each style gets a design doc and reference sheet in `Source/<Style>/` before any modeling, with the owner's model-style rules (gvk-wiki `wiki/systems/model-style.md`: match the art, silhouette signed off before detail). That page is written for weapons; agree with the owner which parts apply to wheels.
 
+## Ruts on the ground
+
+Every 1x1 to 5x5 tire, regular and offroad, and the mod's own wheels leave one plain, soft rut instead of Keen's tire prints, so the marks suit any look (owner, 2026-12-25: "a more generic looking wheel tread pattern that doesn't look so distinctly like the vanilla tire", "even if its just a simple depression rather than sharp treads"). `Source/WheelTracks/scripts/make_wheel_tracks.py` draws the picture (`WheelRut_ng.dds`) and writes `Decals_wheel_ruts.sbc`; run it with `plain` for a rut without the faint cross marks (`worn`, the default).
+
+- **Data only, no script.** The game picks the print by the wheel block's subtype, not its model [HARD, `MyWheel.ProcessTrails`], so a print per look would need a script that lays all marks itself. Turned down (owner, 2026-12-25: "i don't want to essentially be rewriting the vanilla wheel tracks").
+- **Why each entry names a ground material:** the game looks for a print for the ground's own material (Sand, Soil, ...) before the general `GenericMaterial` one, and all of Keen's are general. A second general print would not replace Keen's: the game picks between them at random [HARD, `MyDecals.AddDecal`]. The entries cover the materials on Kharak and Pertam; on any other, Keen's prints show.
+- **No mask:** Keen's masks are all black, and the game works out what shows from the slopes: 4 x (1 - the normal's z) [HARD, `PixelUtils.hlsli`]. Slopes gentler than about 1 in 3 are nearly invisible.
+- Marks stay off the same rock and ice as Keen's do.
+
 ## Limits
 
 - **Tire type no longer shows, and doesn't matter:** regular and offroad suspensions have the same power, steering and height range, and their tires share cost and collision sphere.
 - **Not on the 7x7 suspensions.**
-- **Every look leaves the stock tire's tracks on the ground.** The game picks the track pattern by the wheel block's subtype [HARD, `MyWheel.cs:565`, `MyWheel.AddTrails`], and mods can't reach the wheel's trail (`IMyTrackTrails` is not whitelisted). A script could lay its own marks with `MyDecals.HandleAddDecal`, which is allowed, but the stock marks would have to be turned off and redrawn by it too. Turned down (owner, 2026-12-25: "i don't want to essentially be rewriting the vanilla wheel tracks unless we are doing it better somehow").
+- **Every look leaves the same ruts on the ground** (see "Ruts on the ground").
 - **One look per wheel at a time.** On a track, the track style's swap shows; the picker's choice waits.
 
 ## Settled
