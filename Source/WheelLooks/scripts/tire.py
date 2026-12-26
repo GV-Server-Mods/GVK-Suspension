@@ -1,7 +1,7 @@
 """Tire skins of the wheel looks: cross-section, tread layout and the low-poly triangles for one side of a tile.
 
 Units: tire radius 1. u = arc length across the tire from the center line, a = angle round it (radians). A tile is
-two pitches long, because the LAV's wear bars sit in every other row. Layout and its reasons:
+two pitches long, because the wear bars and rock ejectors sit in every other row. Layout and its reasons:
 Docs/design/wheel-look-picker.md. Needs shapely.
 """
 import math
@@ -429,7 +429,15 @@ def baserunner_layout(pitch: float, u_end: float, d: Detail, depth: float, sprea
             rings = [Ring(-0.0060, 1.0), replace(rings[0], zone="edge")] + rings[1:]
         more = repeat(*loft(capsule, rings, depth), 0.38, offsets)
         cells, floors = cells + more[0], floors + more[1]
-    return Layout(pitch, cells, floors)
+    bars: list[Cell] = []
+    if d.bars:                                                                          # rock ejectors, in every other groove
+        u0, u1, wide = bed_u + 0.043, u_end - 0.136, 0.0145
+        rect = np.array([[u0, -wide], [u1, -wide], [u1, wide], [u0, wide]])
+        rings = [Ring(-0.0030, 0.0), Ring(0, 0.09, "foot"), Ring(0.0045, 0.41, "wall"), Ring(0.0075, 0.50, "edge")] if d.foot else [Ring(0, 0.0), Ring(0.0060, 0.50, "wall")]
+        sides, lid = loft(rect, rings, depth, 0.4 * d.cut)
+        sides.append(flat_cell(lid, 0.50))
+        bars = [c for k in range(-1, 5, 2) for c in shifted(sides, k * pitch)]
+    return Layout(pitch, cells, floors, bars)
 
 
 def flat_cell(corners: Array, height: float) -> Cell:
@@ -585,7 +593,8 @@ def join_flats(pts: list[tuple[float, float]], faces: list[tuple[int, ...]], gro
     out, names = [], []
     for island in islands.values():
         loop = outline([faces[f] for f in island])
-        joined = [loop] if loop else [faces[f] for f in island]
+        # a longer outline bends round the tire, and every program cuts it up its own way
+        joined = [loop] if 0 < len(loop) < 20 else [faces[f] for f in island]
         out += joined
         names += [groups[island[0]][0]] * len(joined)
     return out, names

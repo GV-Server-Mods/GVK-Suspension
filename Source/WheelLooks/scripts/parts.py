@@ -18,6 +18,7 @@ BEVEL = 60.0                            # smoothing angle that marks a bevel: it
 PAINT, STEEL, DARK, MOUNT, WHITE, DECALS = "PaintedMetal_Colorable", "Metal_Dull", "PaintedMetal_VeryDark", "PaintedMetal_Darker", "PlasticWhite", "Decals"
 V3 = tuple[float, float, float]
 Profile = list[tuple[float, float]]     # (radius, distance out along the axle from the tire's middle), in tire radii
+OutlinePoint = tuple[float, float, float, float]   # place and the direction its side faces
 
 LIFT = 0.0015                           # metres a decal floats over its surface
 GROOVE = ((0.4834, 0.5166), 34 / 1024)  # Atlas4 piece 3, a V-groove panel seam: its V range and height over length
@@ -37,6 +38,7 @@ class Size:
     grow: float = 1.0       # how much bigger the tread pattern is for its height than on the 3x3
     fine: float = 1.0       # its bevels' width for its height, against the 3x3's
     curve: float = 1.0      # how far its straight strips may stray from the tire's curve, against the 3x3's
+    lift: float = LIFT      # metres its decals float over their surface
     crease: float = 30.0    # degrees between two groove walls that still share their light; big walls show more
 
     @property
@@ -123,7 +125,7 @@ def add_lathe(m: Mesh, prof: Profile, mat: str, n: int, size: Size, shape: objec
 def add_face_seam(m: Mesh, radius: float, height: float, tiles: int, sides: int, size: Size) -> None:
     """A painted panel seam decal in a ring on a flat outer face; more tiles round the ring make it slimmer."""
     (v0, v1), shape = GROOVE
-    half, up = TAU * radius * shape / tiles / 2, size.middle + height * size.radius + LIFT
+    half, up = TAU * radius * shape / tiles / 2, size.middle + height * size.radius + size.lift
     for s in range(sides):
         a0, a1 = TAU * s / sides, TAU * (s + 1) / sides
         corners = [(radius - half, a0, v0), (radius + half, a0, v1), (radius + half, a1, v1), (radius - half, a1, v0)]
@@ -138,7 +140,7 @@ def add_back_nut(m: Mesh, r: float, th: float, height: float, radius: float, siz
     corners = [(-1, -1), (-1, 1), (1, 1), (1, -1)]
     cos, sin = math.cos(th), math.sin(th)
     pts = [((r * cos + radius * pad * (x * cos - y * sin)) * size.radius, (r * sin + radius * pad * (x * sin + y * cos)) * size.radius,
-            size.middle + height * size.radius - LIFT) for x, y in corners]
+            size.middle + height * size.radius - size.lift) for x, y in corners]
     m.face(pts, DECALS, [(u + solid * pad * x, v + solid * pad * y) for x, y in corners])
 
 
@@ -151,5 +153,44 @@ def add_bolt(m: Mesh, at: tuple[float, float], base: float, radius: float, heigh
     for pts in [[low[i - 1], low[i], top[i], top[i - 1]] for i in range(sides)] + [top]:
         m.face(pts, STEEL, planar_uv(pts))
     u, v, r = WASHER_NUT
-    lift = LIFT / size.radius
+    lift = size.lift / size.radius
     m.face(ring(radius, base + height + lift), DECALS, [(u + r * math.cos(TAU * i / sides), v + r * math.sin(TAU * i / sides)) for i in range(sides)])
+
+
+def round_outline(radius: float, turn: float, sides: int) -> list[OutlinePoint]:
+    angles = [turn + TAU * i / sides for i in range(sides)]
+    return [(radius * math.cos(a), radius * math.sin(a), math.cos(a), math.sin(a)) for a in angles]
+
+
+def hex_outline(radius: float, turn: float, cut: float) -> list[OutlinePoint]:
+    """A hexagon with its corners cut off. Each point takes the light of the flat it ends."""
+    flat, half = radius * math.cos(TAU / 12), radius / 2 - cut
+    out = []
+    for i in range(6):
+        c, s = math.cos(turn + TAU * i / 6), math.sin(turn + TAU * i / 6)
+        out += [(flat * c - e * s, flat * s + e * c, c, s) for e in (-half, half)]
+    return out
+
+
+def add_prism(m: Mesh, at: V3, outline: list[OutlinePoint], height: float, bevel: float, mat: str) -> None:
+    """A standing prism, metres. The bevel round its top, if any, bends the light from the sides to it, so both stay flat."""
+    def ring(inset: float, up: float) -> list[V3]:
+        return [(at[0] + x - inset * nx, at[1] + y - inset * ny, at[2] + up) for x, y, nx, ny in outline]
+    side: list[V3] = [(nx, ny, 0.0) for _, _, nx, ny in outline]
+    top: list[V3] = [(0.0, 0.0, 1.0)] * len(outline)
+    rings = [(ring(0, 0), side), (ring(0, height - bevel), side)] + ([(ring(bevel, height), top)] if bevel else [])
+    for (low, dark), (high, light) in zip(rings, rings[1:]):
+        for i in range(len(outline)):
+            pts = [low[i - 1], low[i], high[i], high[i - 1]]
+            m.face(pts, mat, planar_uv(pts), [dark[i - 1], dark[i], light[i], light[i - 1]])
+    m.face(rings[-1][0], mat, planar_uv(rings[-1][0]), top)
+
+
+def add_modelled_bolt(m: Mesh, at: tuple[float, float], base: float, radius: float, turn: float, full: bool, size: Size) -> None:
+    """A washer, a hex nut and the end of the stud, for a wheel so big that a nut decal looks coarse."""
+    w = radius * size.radius
+    x, y, z = at[0] * size.radius, at[1] * size.radius, size.middle + base * size.radius
+    washer, nut, bevel = 0.16 * w, 0.44 * w, 0.07 * w if full else 0.0
+    add_prism(m, (x, y, z), round_outline(w, turn, 16 if full else 10), washer, 0.7 * bevel, DARK)
+    add_prism(m, (x, y, z + washer), hex_outline(0.76 * w, turn, (0.07 if full else 0.03) * w), nut, bevel, STEEL)
+    add_prism(m, (x, y, z + washer + nut), round_outline(0.36 * w, turn, 10 if full else 6), 0.18 * w, bevel, MOUNT)

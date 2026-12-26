@@ -6,14 +6,14 @@ until r/Suspension attached=true within=20
 expect r/Suspension controls~Strength controls~Height controls~GVK_WheelLook
 expect "r/=Wheel Suspension 3x3 Right" GVK_WheelLook=0 looklist=true
 expect "r/=Offroad Wheel Suspension 3x3 Right" looklist=true
-expect "r/=Wheel Suspension 1x1 Left" looklist=false
+expect "r/=Wheel Suspension 1x1 Left" looklist=true
 expect */=RealWheel model~WheelSuspension3x3.mwm collisionmodel~WheelSuspension3x3.mwm
 set r/Suspension GVK_WheelLook=1
 expect */=RealWheel model~WheelBaserunner3x3.mwm collisionmodel~WheelSuspension3x3.mwm
 expect */=RealWheelmirrored model~WheelBaserunner3x3mirrored.mwm
 expect */=OffroadRealWheel model~WheelBaserunner3x3.mwm collisionmodel~WheelSuspension3x3_Racing.mwm
-expect */=RealWheel1x1mirrored model~WheelSuspension1x1mirrored.mwm
-expect "r/=Wheel Suspension 1x1 Left" GVK_WheelLook=0
+expect */=RealWheel1x1mirrored model~WheelBaserunner1x1mirrored.mwm
+expect "r/=Wheel Suspension 1x1 Left" GVK_WheelLook=1
 set r/Suspension GVK_WheelLook=2
 expect */=RealWheel model~WheelLAV3x3.mwm
 expect */=RealWheelmirrored model~WheelLAV3x3mirrored.mwm

@@ -1,0 +1,93 @@
+# The "Wheel look" list on every small-grid suspension (hub #922): every look shows on both sides, plain and offroad, with the stock collision
+clear
+build r1x1 SmallBlockArmorBlock@0,0,0 SmallBlockArmorBlock@0,0,1 SmallBlockArmorBlock@0,0,2 SmallBlockArmorBlock@0,0,3 SmallBlockArmorBlock@0,0,4 SmallBlockArmorBlock@0,0,5 SmallBlockArmorBlock@0,0,6 SmallBlockArmorBlock@0,0,7 SmallBlockArmorBlock@0,0,8 SmallBlockBatteryBlock@0,1,0 SmallSuspension1x1@1,-1,0:Forward,Right SmallSuspension1x1mirrored@-1,-1,0:Forward,Left OffroadSmallSuspension1x1@1,-1,7:Forward,Right OffroadSmallSuspension1x1mirrored@-1,-1,7:Forward,Left at=space ship noplate
+build r2x2 SmallBlockArmorBlock@0,0,0 SmallBlockArmorBlock@0,0,1 SmallBlockArmorBlock@0,0,2 SmallBlockArmorBlock@0,0,3 SmallBlockArmorBlock@0,0,4 SmallBlockArmorBlock@0,0,5 SmallBlockArmorBlock@0,0,6 SmallBlockArmorBlock@0,0,7 SmallBlockArmorBlock@0,0,8 SmallBlockBatteryBlock@0,1,0 SmallSuspension2x2@1,-1,0:Forward,Right SmallSuspension2x2Mirrored@-1,-1,0:Forward,Left OffroadSmallSuspension2x2@1,-1,7:Forward,Right OffroadSmallSuspension2x2Mirrored@-1,-1,7:Forward,Left at=r1x1+0,60,0 ship noplate
+build r3x3 SmallBlockArmorBlock@0,0,0 SmallBlockArmorBlock@0,0,1 SmallBlockArmorBlock@0,0,2 SmallBlockArmorBlock@0,0,3 SmallBlockArmorBlock@0,0,4 SmallBlockArmorBlock@0,0,5 SmallBlockArmorBlock@0,0,6 SmallBlockArmorBlock@0,0,7 SmallBlockArmorBlock@0,0,8 SmallBlockBatteryBlock@0,1,0 SmallSuspension3x3@1,-1,0:Forward,Right SmallSuspension3x3mirrored@-1,-1,0:Forward,Left OffroadSmallSuspension3x3@1,-1,7:Forward,Right OffroadSmallSuspension3x3mirrored@-1,-1,7:Forward,Left at=r1x1+0,120,0 ship noplate
+build r5x5 SmallBlockArmorBlock@0,0,0 SmallBlockArmorBlock@0,0,1 SmallBlockArmorBlock@0,0,2 SmallBlockArmorBlock@0,0,3 SmallBlockArmorBlock@0,0,4 SmallBlockArmorBlock@0,0,5 SmallBlockArmorBlock@0,0,6 SmallBlockArmorBlock@0,0,7 SmallBlockArmorBlock@0,0,8 SmallBlockBatteryBlock@0,1,0 SmallSuspension5x5@1,-2,0:Forward,Right SmallSuspension5x5mirrored@-2,-2,0:Forward,Left OffroadSmallSuspension5x5@1,-2,7:Forward,Right OffroadSmallSuspension5x5mirrored@-2,-2,7:Forward,Left at=r1x1+0,180,0 ship noplate
+until r1x1/Suspension attached=true within=20
+until r2x2/Suspension attached=true within=20
+until r3x3/Suspension attached=true within=20
+until r5x5/Suspension attached=true within=20
+expect r1x1/Suspension GVK_WheelLook=0 looklist=true controls~Strength controls~GVK_WheelLook
+expect r2x2/Suspension GVK_WheelLook=0 looklist=true controls~Strength controls~GVK_WheelLook
+expect r3x3/Suspension GVK_WheelLook=0 looklist=true controls~Strength controls~GVK_WheelLook
+expect r5x5/Suspension GVK_WheelLook=0 looklist=true controls~Strength controls~GVK_WheelLook
+set r1x1/Suspension GVK_WheelLook=1
+set r2x2/Suspension GVK_WheelLook=1
+set r3x3/Suspension GVK_WheelLook=1
+set r5x5/Suspension GVK_WheelLook=1
+expect */=SmallRealWheel1x1 model~SmallWheelBaserunner1x1.mwm collisionmodel~WheelSuspension1x1
+expect */=SmallRealWheel1x1mirrored model~SmallWheelBaserunner1x1mirrored.mwm collisionmodel~WheelSuspension1x1
+expect */=OffroadSmallRealWheel1x1 model~SmallWheelBaserunner1x1.mwm collisionmodel~WheelSuspension1x1
+expect */=OffroadSmallRealWheel1x1mirrored model~SmallWheelBaserunner1x1mirrored.mwm collisionmodel~WheelSuspension1x1
+expect */=SmallRealWheel2x2 model~SmallWheelBaserunner2x2.mwm collisionmodel~WheelSuspension2x2
+expect */=SmallRealWheel2x2Mirrored model~SmallWheelBaserunner2x2mirrored.mwm collisionmodel~WheelSuspension2x2
+expect */=OffroadSmallRealWheel2x2 model~SmallWheelBaserunner2x2.mwm collisionmodel~WheelSuspension2x2
+expect */=OffroadSmallRealWheel2x2Mirrored model~SmallWheelBaserunner2x2mirrored.mwm collisionmodel~WheelSuspension2x2
+expect */=SmallRealWheel model~SmallWheelBaserunner3x3.mwm collisionmodel~WheelSuspension3x3
+expect */=SmallRealWheelmirrored model~SmallWheelBaserunner3x3mirrored.mwm collisionmodel~WheelSuspension3x3
+expect */=OffroadSmallRealWheel model~SmallWheelBaserunner3x3.mwm collisionmodel~WheelSuspension3x3
+expect */=OffroadSmallRealWheelmirrored model~SmallWheelBaserunner3x3mirrored.mwm collisionmodel~WheelSuspension3x3
+expect */=SmallRealWheel5x5 model~SmallWheelBaserunner5x5.mwm collisionmodel~WheelSuspension5x5
+expect */=SmallRealWheel5x5mirrored model~SmallWheelBaserunner5x5mirrored.mwm collisionmodel~WheelSuspension5x5
+expect */=OffroadSmallRealWheel5x5 model~SmallWheelBaserunner5x5.mwm collisionmodel~WheelSuspension5x5
+expect */=OffroadSmallRealWheel5x5mirrored model~SmallWheelBaserunner5x5mirrored.mwm collisionmodel~WheelSuspension5x5
+set r1x1/Suspension GVK_WheelLook=2
+set r2x2/Suspension GVK_WheelLook=2
+set r3x3/Suspension GVK_WheelLook=2
+set r5x5/Suspension GVK_WheelLook=2
+expect */=SmallRealWheel1x1 model~SmallWheelLAV1x1.mwm collisionmodel~WheelSuspension1x1
+expect */=SmallRealWheel1x1mirrored model~SmallWheelLAV1x1mirrored.mwm collisionmodel~WheelSuspension1x1
+expect */=OffroadSmallRealWheel1x1 model~SmallWheelLAV1x1.mwm collisionmodel~WheelSuspension1x1
+expect */=OffroadSmallRealWheel1x1mirrored model~SmallWheelLAV1x1mirrored.mwm collisionmodel~WheelSuspension1x1
+expect */=SmallRealWheel2x2 model~SmallWheelLAV2x2.mwm collisionmodel~WheelSuspension2x2
+expect */=SmallRealWheel2x2Mirrored model~SmallWheelLAV2x2mirrored.mwm collisionmodel~WheelSuspension2x2
+expect */=OffroadSmallRealWheel2x2 model~SmallWheelLAV2x2.mwm collisionmodel~WheelSuspension2x2
+expect */=OffroadSmallRealWheel2x2Mirrored model~SmallWheelLAV2x2mirrored.mwm collisionmodel~WheelSuspension2x2
+expect */=SmallRealWheel model~SmallWheelLAV3x3.mwm collisionmodel~WheelSuspension3x3
+expect */=SmallRealWheelmirrored model~SmallWheelLAV3x3mirrored.mwm collisionmodel~WheelSuspension3x3
+expect */=OffroadSmallRealWheel model~SmallWheelLAV3x3.mwm collisionmodel~WheelSuspension3x3
+expect */=OffroadSmallRealWheelmirrored model~SmallWheelLAV3x3mirrored.mwm collisionmodel~WheelSuspension3x3
+expect */=SmallRealWheel5x5 model~SmallWheelLAV5x5.mwm collisionmodel~WheelSuspension5x5
+expect */=SmallRealWheel5x5mirrored model~SmallWheelLAV5x5mirrored.mwm collisionmodel~WheelSuspension5x5
+expect */=OffroadSmallRealWheel5x5 model~SmallWheelLAV5x5.mwm collisionmodel~WheelSuspension5x5
+expect */=OffroadSmallRealWheel5x5mirrored model~SmallWheelLAV5x5mirrored.mwm collisionmodel~WheelSuspension5x5
+set r1x1/Suspension GVK_WheelLook=3
+set r2x2/Suspension GVK_WheelLook=3
+set r3x3/Suspension GVK_WheelLook=3
+set r5x5/Suspension GVK_WheelLook=3
+expect */=SmallRealWheel1x1 model~SmallWheelMecanum1x1.mwm collisionmodel~WheelSuspension1x1
+expect */=SmallRealWheel1x1mirrored model~SmallWheelMecanum1x1mirrored.mwm collisionmodel~WheelSuspension1x1
+expect */=OffroadSmallRealWheel1x1 model~SmallWheelMecanum1x1.mwm collisionmodel~WheelSuspension1x1
+expect */=OffroadSmallRealWheel1x1mirrored model~SmallWheelMecanum1x1mirrored.mwm collisionmodel~WheelSuspension1x1
+expect */=SmallRealWheel2x2 model~SmallWheelMecanum2x2.mwm collisionmodel~WheelSuspension2x2
+expect */=SmallRealWheel2x2Mirrored model~SmallWheelMecanum2x2mirrored.mwm collisionmodel~WheelSuspension2x2
+expect */=OffroadSmallRealWheel2x2 model~SmallWheelMecanum2x2.mwm collisionmodel~WheelSuspension2x2
+expect */=OffroadSmallRealWheel2x2Mirrored model~SmallWheelMecanum2x2mirrored.mwm collisionmodel~WheelSuspension2x2
+expect */=SmallRealWheel model~SmallWheelMecanum3x3.mwm collisionmodel~WheelSuspension3x3
+expect */=SmallRealWheelmirrored model~SmallWheelMecanum3x3mirrored.mwm collisionmodel~WheelSuspension3x3
+expect */=OffroadSmallRealWheel model~SmallWheelMecanum3x3.mwm collisionmodel~WheelSuspension3x3
+expect */=OffroadSmallRealWheelmirrored model~SmallWheelMecanum3x3mirrored.mwm collisionmodel~WheelSuspension3x3
+expect */=SmallRealWheel5x5 model~SmallWheelMecanum5x5.mwm collisionmodel~WheelSuspension5x5
+expect */=SmallRealWheel5x5mirrored model~SmallWheelMecanum5x5mirrored.mwm collisionmodel~WheelSuspension5x5
+expect */=OffroadSmallRealWheel5x5 model~SmallWheelMecanum5x5.mwm collisionmodel~WheelSuspension5x5
+expect */=OffroadSmallRealWheel5x5mirrored model~SmallWheelMecanum5x5mirrored.mwm collisionmodel~WheelSuspension5x5
+save
+reload
+until r1x1/Suspension attached=true within=20
+until r2x2/Suspension attached=true within=20
+until r3x3/Suspension attached=true within=20
+until r5x5/Suspension attached=true within=20
+until */=SmallRealWheel1x1 model~SmallWheelMecanum1x1.mwm within=5
+until */=SmallRealWheel2x2 model~SmallWheelMecanum2x2.mwm within=5
+until */=SmallRealWheel model~SmallWheelMecanum3x3.mwm within=5
+until */=SmallRealWheel5x5 model~SmallWheelMecanum5x5.mwm within=5
+# Stock gives the wheels back
+set r1x1/Suspension GVK_WheelLook=0
+set r2x2/Suspension GVK_WheelLook=0
+set r3x3/Suspension GVK_WheelLook=0
+set r5x5/Suspension GVK_WheelLook=0
+expect */=SmallRealWheel1x1 model~WheelSuspension1x1.mwm
+expect */=SmallRealWheel2x2 model~WheelSuspension2x2.mwm
+expect */=SmallRealWheel model~WheelSuspension3x3.mwm
+expect */=SmallRealWheel5x5 model~WheelSuspension5x5.mwm

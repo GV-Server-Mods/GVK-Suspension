@@ -9,7 +9,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from parts import DECALS, GROOVE, LIFT, MOUNT, PAINT, PAINT_GROOVE, TAU, UV_PER_M, Mesh, Profile, Size, add_back_nut, add_face_seam, add_lathe, planar_uv, simplify
+from parts import DECALS, GROOVE, MOUNT, PAINT, PAINT_GROOVE, TAU, UV_PER_M, Mesh, Profile, Size, add_back_nut, add_face_seam, add_lathe, planar_uv, simplify
 
 Array = np.ndarray
 ROLLER, CRADLE = "Rubber", "BlackMetal"      # the art's rollers are smooth, plain and dark
@@ -160,7 +160,7 @@ def rubber_profile(shape: str, form: Form) -> Profile:
 def add_seam(m: Mesh, frame: Frame, size: Size, sides: int, form: Form) -> None:
     """A V-groove decal round the rubber, one flat piece on each of its facets."""
     seam, ((v0, v1), shape) = SEAM * form.half_length, GROOVE
-    lift = LIFT / size.radius / math.cos(math.pi / sides)
+    lift = size.lift / size.radius / math.cos(math.pi / sides)
     taper = (form.reach(seam - SEAM_HALF) - form.reach(seam + SEAM_HALF)) / (2 * SEAM_HALF)
     tiles = round(TAU * form.reach(seam) * shape / (2 * SEAM_HALF))
     for s in range(sides):
@@ -180,7 +180,7 @@ def add_round_decal(m: Mesh, frame: Frame, along: float, radius: float, decal: D
     """A round decal just over a flat face across the frame's axis. radius: where its solid part ends."""
     corner = decal.pad / math.cos(math.pi / decal.sides)
     angles = [TAU * (i + 0.5) / decal.sides for i in range(decal.sides)]
-    pts = [to_metres(frame.point(along + LIFT / size.radius, radius * corner, a), size) for a in angles]
+    pts = [to_metres(frame.point(along + size.lift / size.radius, radius * corner, a), size) for a in angles]
     m.face(pts, decal.material, [(decal.u + decal.radius * corner * math.cos(a), decal.v + decal.radius * corner * math.sin(a)) for a in angles])
 
 
@@ -328,7 +328,7 @@ def add_cap_seams(m: Mesh, sides: int, size: Size, form: Form) -> None:
     add_face_seam(m, CAP_SEAM * form.hub, form.cap_front, 4, sides, size)
     (v0, v1), shape = GROOVE
     tiles = 5
-    rim, lift = CAP_WALL * form.hub, LIFT / size.radius
+    rim, lift = CAP_WALL * form.hub, size.lift / size.radius
     wall, half = rim + lift / math.cos(math.pi / sides), TAU * rim * shape / tiles / 2
     for s in range(sides):
         a0, a1 = TAU * s / sides, TAU * (s + 1) / sides
@@ -341,7 +341,7 @@ def add_slot(m: Mesh, share: float, turn: int, size: Size, form: Form) -> None:
     """A slot decal on the cap's rim, folded at the edge between two facets this share of the way round."""
     mat, (u0, v0, u1, v1) = SLOT
     middle, reach_a, facet = share * TAU, SLOT_HALF / (CAP_WALL * form.hub), math.pi / turn
-    flat = CAP_WALL * form.hub * math.cos(facet) + LIFT / size.radius
+    flat = CAP_WALL * form.hub * math.cos(facet) + size.lift / size.radius
     tall = SLOT_HALF * (v1 - v0) / (u1 - u0)
     half_way = (u0 + u1) / 2
     for (a0, ua), (a1, ub) in (((-reach_a, u0), (0.0, half_way)), ((0.0, half_way), (reach_a, u1))):

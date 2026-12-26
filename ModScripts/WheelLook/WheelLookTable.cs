@@ -4,8 +4,8 @@ using System.Collections.Generic;
 namespace GVK.WheelLook
 {
     /// <summary>
-    /// The looks a player can pick and the wheels that have them. A look's model is
-    /// Models\Wheel[look][size].mwm, so a new size needs its models and a line in SIZES.
+    /// The looks a player can pick and the wheels that have them: every 1x1 to 5x5 tire on both grid sizes.
+    /// A look's model is Models\[Small]Wheel[look][size][mirrored].mwm.
     /// </summary>
     public class WheelLookTable
     {
@@ -14,22 +14,7 @@ namespace GVK.WheelLook
         // A look's place in this list is saved on suspensions: add at the end, never reorder or remove
         public static readonly string[] NAMES = { "Stock", "Baserunner", "LAV", "Mecanum" };
 
-        // Wheel subtype -> size part of the model name. Keen's plain wheel is the right-hand one, and so is ours
-        private static readonly Dictionary<string, string> SIZES = new Dictionary<string, string>
-        {
-            { "RealWheel2x2", "2x2" },
-            { "RealWheel2x2Mirrored", "2x2mirrored" },
-            { "OffroadRealWheel2x2", "2x2" },
-            { "OffroadRealWheel2x2Mirrored", "2x2mirrored" },
-            { "RealWheel", "3x3" },
-            { "RealWheelmirrored", "3x3mirrored" },
-            { "OffroadRealWheel", "3x3" },
-            { "OffroadRealWheelmirrored", "3x3mirrored" },
-            { "RealWheel5x5", "5x5" },
-            { "RealWheel5x5mirrored", "5x5mirrored" },
-            { "OffroadRealWheel5x5", "5x5" },
-            { "OffroadRealWheel5x5mirrored", "5x5mirrored" }
-        };
+        private static readonly string[] SIZES = { "1x1", "2x2", "3x3", "5x5" };
 
         private readonly Dictionary<string, string[]> _models = new Dictionary<string, string[]>();
 
@@ -37,11 +22,30 @@ namespace GVK.WheelLook
         {
             foreach (var size in SIZES)
             {
-                var models = new string[NAMES.Length];
-                for (int look = STOCK + 1; look < NAMES.Length; look++)
-                    models[look] = modPath + @"\Models\Wheel" + NAMES[look] + size.Value + ".mwm";
-                _models[size.Key] = models;
+                AddGrid(modPath, "", size);
+                AddGrid(modPath, "Small", size);
             }
+        }
+
+        // Keen's names: RealWheel is the 3x3, Mirrored has a capital only on the 2x2, and its plain wheel is the right-hand one, as ours is
+        private void AddGrid(string modPath, string grid, string size)
+        {
+            string wheel = grid + "RealWheel" + (size == "3x3" ? "" : size);
+            string mirrored = wheel + (size == "2x2" ? "Mirrored" : "mirrored");
+            string[] right = Models(modPath, grid, size);
+            string[] left = Models(modPath, grid, size + "mirrored");
+            _models[wheel] = right;
+            _models[mirrored] = left;
+            _models["Offroad" + wheel] = right;
+            _models["Offroad" + mirrored] = left;
+        }
+
+        private static string[] Models(string modPath, string grid, string size)
+        {
+            var models = new string[NAMES.Length];
+            for (int look = STOCK + 1; look < NAMES.Length; look++)
+                models[look] = modPath + @"\Models\" + grid + "Wheel" + NAMES[look] + size + ".mwm";
+            return models;
         }
 
         /// <summary>A wheel's model per look (null for Stock), or null when that wheel has no looks.</summary>

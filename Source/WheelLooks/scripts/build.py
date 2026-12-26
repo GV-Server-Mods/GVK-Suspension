@@ -24,6 +24,7 @@ ARGS.add_argument("out")
 ARGS.add_argument("--shapely", default="")
 ARGS.add_argument("--only", default="")
 ARGS.add_argument("--size", default="3x3")
+ARGS.add_argument("--small", action="store_true", help="for make_small_looks.py: five times the small-grid wheel, exported beside the .blend")
 OPT = ARGS.parse_args(sys.argv[sys.argv.index("--") + 1:])
 sys.path[:0] = [p for p in (str(Path(__file__).parent), OPT.shapely) if p]
 
@@ -33,11 +34,11 @@ from shapely import LineString, Point, Polygon, box  # noqa: E402
 from shapely.affinity import scale, translate  # noqa: E402
 
 from mecanum import LODS, RollerLod, mecanum_mesh  # noqa: E402
-from parts import (BEVEL, DARK, EDGE, MOUNT, PAINT, RUBBER, STEEL, TAU, UV_PER_M, V3, WALL, WHITE, Lod, Mesh, Profile, Size, add_bolt, add_face_seam, add_back_nut, add_lathe,  # noqa: E402
+from parts import (BEVEL, DARK, EDGE, MOUNT, PAINT, RUBBER, STEEL, TAU, UV_PER_M, V3, WALL, WHITE, Lod, Mesh, Profile, Size, add_bolt, add_modelled_bolt, add_face_seam, add_back_nut, add_lathe,  # noqa: E402
                    planar_uv, simplify)
 from tire import Detail, Facets, Layout, Section, SectionSpec, Shoulder, baserunner_layout, join_flats, lav_layout, triangulate  # noqa: E402
 
-CONTENT = Path(__file__).resolve().parents[3] / "Content"
+CONTENT = Path(OPT.out).resolve().parent / "Content" if OPT.small else Path(__file__).resolve().parents[3] / "Content"
 MATERIALS = r"C:\SE_Assets\Materials\Materials.blend"
 ZONE_MATERIAL = {"top": RUBBER, "side": RUBBER, "floor": RUBBER, "wall": WALL, "edge": EDGE, "foot": WALL, "bar": RUBBER, "corner": WALL}
 SIZES = {s.name: s for s in (
@@ -45,6 +46,12 @@ SIZES = {s.name: s for s in (
     Size("2x2", 2.567, 1.059, 0.584, -1.129, [(0.0, -1.49), (0.18, -1.49), (0.207, -1.465), (0.207, -1.18), (0.333, -1.18), (0.367, -1.147), (0.367, -0.72), (0.40, -0.667)]),
     Size("3x3", 3.85, 1.588, 0.8765, -1.711, [(0.0, -2.24), (0.27, -2.24), (0.31, -2.20), (0.31, -1.77), (0.50, -1.77), (0.55, -1.72), (0.55, -1.08), (0.60, -1.00)]),
     Size("5x5", 6.335, 3.334, 0.768, -4.071, [(0.0, -5.05), (0.52, -5.05), (0.58, -4.97), (0.58, -4.30), (0.87, -4.30), (0.92, -4.23), (0.92, -3.20), (1.0, -3.05)], fine=0.75, curve=0.95, crease=8.0))}
+# Keen's small tires sit elsewhere on the arm than its large ones, on their own axles: attach point and axle at large size
+SMALL: dict[str, tuple[float, Profile]] = {
+    "1x1": (-1.566, [(0.0, -2.55), (0.16, -2.55), (0.255, -2.49), (0.255, -1.25)]),
+    "2x2": (-1.175, [(0.0, -1.46), (0.34, -1.46), (0.38, -1.42), (0.38, -0.72), (0.40, -0.667)]),
+    "3x3": (-1.772, [(0.0, -2.19), (0.50, -2.19), (0.56, -2.13), (0.56, -1.08), (0.60, -1.00)]),
+    "5x5": (-4.657, [(0.0, -5.00), (0.40, -5.00), (0.46, -4.94), (0.46, -3.32), (0.87, -3.32), (0.92, -3.27), (0.92, -3.20), (1.0, -3.05)])}
 DUMMY_SIZE = 0.659          # Keen's attach point, the same on every wheel
 COLLISION = 0.88312           # the stock collision's radius, share of the tire's
 
@@ -60,6 +67,7 @@ class Style:
     lods: list[Lod]
     ridges: tuple[float, ...]
     wider: float            # tire width, share of the stock tire's
+    detailed: str = ""      # the one size with rock ejectors in its grooves and modelled bolts
 
     def fit(self, size: Size) -> Size:
         """All the extra width goes outward: the side toward the suspension stays where Keen's is."""
@@ -89,9 +97,13 @@ def add_tire(m: Mesh, style: Style, size: Size, sec: Section, lod: Lod, turn: in
     count = style.count(size)
     pitch, grow = TAU / count, style.pitches / count
     detail = replace(lod.detail, chamfer=lod.detail.chamfer * size.fine, tolerance=lod.detail.tolerance * size.curve)
+    ejectors = style.detailed == size.name
+    if ejectors and detail.grooves == "all":
+        detail = replace(detail, bars=True)
     uv_turn = round(TAU * size.radius * UV_PER_M) / TAU                 # whole tiles round the tire, so the UVs close
     tread = 1 + 1.2 * (size.spread / style.wider - 1)                   # its width against the 3x3's: the shoulders take the same share
     for side in (1, -1):                                                # 1 = outer face
+        step = 1 if ejectors and side == -1 else 0                      # the two sides take turns
         facets = skin(style, size, sec, lod) if side == 1 else Facets(sec, detail.tolerance, [])
         layout: Layout = style.layout(pitch / grow, sec.u_lug_end / grow, detail, sec.spec.lug_height / grow, tread / grow).enlarged(grow)
         patch = triangulate(layout, facets, detail)
@@ -111,7 +123,7 @@ def add_tire(m: Mesh, style: Style, size: Size, sec: Section, lod: Lod, turn: in
                 for i in t:
                     r, y, a = spot[i]
                     u = patch.points[i][0]
-                    th = turn * (a + 2 * k * pitch)
+                    th = turn * (a + (2 * k + step) * pitch)
                     pts.append((r * math.cos(th), r * math.sin(th), size.middle + side * y))
                     if cell:                                            # the texture runs along the lug's edge
                         along, inward = cell.uv(np.array(patch.points[i]))
@@ -120,7 +132,7 @@ def add_tire(m: Mesh, style: Style, size: Size, sec: Section, lod: Lod, turn: in
                         row = round(lug[1] / pitch + 2 * k) % count
                         uvs.append(((a - lug[1]) * scale + 0.4 + 0.2 * (0.618 * row % 1), side * (u - lug[0]) * scale + 0.4 + 0.2 * (0.382 * row % 1)))
                     else:
-                        uvs.append(((a + 2 * k * pitch) * uv_turn, 0.5 + side * u * scale))
+                        uvs.append(((a + (2 * k + step) * pitch) * uv_turn, 0.5 + side * u * scale))
                     if zone in level:
                         nr, ny = facets.normal(u, level[zone])
                         normals.append((nr * math.cos(th), nr * math.sin(th), side * ny))
@@ -270,7 +282,11 @@ def baserunner_metal(m: Mesh, size: Size, lod: Lod) -> None:
             for i in range(12):
                 th = TAU * i / 12
                 turn = 0.618 * i % 1 * TAU / 6                          # each one stopped at its own angle
-                add_bolt(m, (r * k * math.cos(th), r * k * math.sin(th)), y, wide * k, 0.006, turn, 12 if lod.bolts == "full" else 8, size)
+                at = (r * k * math.cos(th), r * k * math.sin(th))
+                if size.name == BASERUNNER.detailed:
+                    add_modelled_bolt(m, at, y, wide * k, turn, lod.bolts == "full", size)
+                else:
+                    add_bolt(m, at, y, wide * k, 0.006, turn, 12 if lod.bolts == "full" else 8, size)
     barrel = [(0.462, -f + 0.030), (0.471, -f + 0.012), (0.482, -f - 0.018), (0.493, -f - 0.022), (0.503, -f - 0.017), (0.506, -f - 0.006)]
     add_mount(m, [(r * k, y) for r, y in barrel], f, lod, size)
 
@@ -351,7 +367,7 @@ BASERUNNER = Style(
      Lod(Detail(0.0080, 1, 1, "all", False, 0.0080, 0.26), 32, 0.003, "plain", "flat", 10, buried=1),
      Lod(Detail(0.020, 1, 1, "main", False, 0.0), 20, 0.010, "none", "flat", 45),
      Lod(Detail(0.030, 1, 1, "none", False, 0.0), 12, 0.025, "none", "big", 110)],
-    (), 1.12)
+    (), 1.12, "5x5")
 LAV = Style(
     "LAV", 20,
     SectionSpec(0.592, 0.67, Shoulder(0.055, 0.022, 0.080), Shoulder(0.044, 0.020, 0.089), 0.025, 0.880, 0.026, 0),
@@ -415,17 +431,20 @@ def to_object(m: Mesh, name: str) -> bpy.types.Object:
     names = sorted(set(m.materials))
     slots: list[int] = []
     for f in range(len(m.materials)):
-        ids = []
+        ids: list[int] = []
+        used = []
         first, last = m.starts[f], m.starts[f + 1] if f + 1 < len(m.starts) else len(m.corners)
         for i in range(first, last):
             key = tuple(round(v * 20000) for v in m.corners[i])
             if key not in index:
                 index[key] = len(verts)
                 verts.append(m.corners[i])
-            ids.append(index[key])
-        if len(set(ids)) == last - first:
+            if index[key] not in ids:                                   # corners in one place are one corner
+                ids.append(index[key])
+                used.append(i)
+        if len(ids) > 2:
             faces.append(ids)
-            corner += range(first, last)
+            corner += used
             slots.append(names.index(m.materials[f]))
     me = bpy.data.meshes.new(name)
     me.from_pydata(verts, [], faces)
@@ -484,7 +503,7 @@ def dummy_name(look: Look, turn: int) -> str:
 
 
 def make_scene(look: Look, size: Size, turn: int) -> None:
-    name = "Wheel%s%s%s" % (look.name, size.name, "" if turn == 1 else "mirrored")
+    name = ("Small" if OPT.small else "") + "Wheel%s%s%s" % (look.name, size.name, "" if turn == 1 else "mirrored")
     s = bpy.data.scenes.new(name)
     s.seut.sceneType, s.seut.subtypeId, s.seut.gridScale = "mainScene", name, "large"
     s = bpy.data.scenes[name]
@@ -515,10 +534,14 @@ def make_scene(look: Look, size: Size, turn: int) -> None:
 
 
 def main() -> None:
+    size = SIZES[OPT.size]
+    if OPT.small:
+        dummy, axle = SMALL[size.name]
+        size = replace(size, dummy=dummy, axle=axle, lift=5 * size.lift)        # the usual decal gap once shrunk
     for look in LOOKS:
         if OPT.only in ("", look.name):
             for turn in (1, -1):
-                make_scene(look, SIZES[OPT.size], turn)
+                make_scene(look, size, turn)
     bpy.ops.wm.save_as_mainfile(filepath=OPT.out)
 
 
