@@ -1,4 +1,4 @@
-"""Mitre Keen's seam network (se-dev-seut atlas-regions.md, "Joins and ends", "Inherited seams").
+"""Mitre Keen's seam network (se-dev-blender atlas-regions.md, "Joins and ends", "Inherited seams").
 
 Strips come from seam_map.build(). nodes(S) groups strip ends; normalize(S, ed) maps Atlas4 strips' V exactly onto
 piece 3's box; mitre(), tip() and apply_tris() do the joins. seam_driver.run() runs the whole pass in that order.

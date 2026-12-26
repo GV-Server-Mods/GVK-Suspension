@@ -1,0 +1,67 @@
+# Where every model in Content/Models comes from; a check reads this on each pull request.
+# Format: https://github.com/GV-Server-Mods/.github/tree/main/model-sources
+
+# Our own
+KharakDoubleTread = Source/KharakTread/KharakTread.blend
+KharakDoubleTread_Construction = Source/KharakTread/KharakTread.blend
+KharakTread = Source/KharakTread/KharakTread.blend
+KharakTread_Construction = Source/KharakTread/KharakTread.blend
+KharakTreadMk2 = Source/KharakTreadMk2/KharakTreadMk2.blend
+KharakTreadMk2_5x5 = Source/KharakTreadMk2/KharakTreadMk2.blend
+KharakTreadMk2_5x5_Construction = Source/KharakTreadMk2/KharakTreadMk2.blend
+KharakTreadMk2_Construction = Source/KharakTreadMk2/KharakTreadMk2.blend
+LiftedMotorSuspensionCompact = Source/LiftedShortCompact/LiftedShortCompact.blend
+SmallLiftedMotorSuspensionCompact = Source/LiftedShortSmall/SmallLiftedCompact.blend
+SmallLiftedMotorSuspensionCompactLarge = Source/LiftedShortSmall/SmallLiftedCompactLarge.blend
+LiftedMotorSuspensionCompactLarge = Source/LiftedShortSuspension5x5/LiftedShortSuspension5x5.blend
+RubberTrack = Source/RubberTread/RubberTrack.blend
+RubberTrack_Construction = Source/RubberTread/RubberTrack.blend
+RubberTrack5x5 = Source/RubberTread/RubberTrack5x5.blend
+RubberTrack5x5_Construction = Source/RubberTread/RubberTrack5x5.blend
+TankWheel1x1 = Source/TrackWheels/TrackWheelStudy.blend
+TankWheel2x2 = Source/TrackWheels/TrackWheelStudy.blend
+TankWheel3x3 = Source/TrackWheels/TrackWheelStudy.blend
+TankWheel5x5 = Source/TrackWheels/TrackWheelStudy.blend
+TankWheelBlock1x1 = Source/TrackWheels/TrackWheelStudy.blend
+TankWheelBlock3x3 = Source/TrackWheels/TrackWheelStudy.blend
+TankWheelBlockDouble1x1 = Source/TrackWheels/TrackWheelStudy.blend
+TankWheelBlockDouble3x3 = Source/TrackWheels/TrackWheelStudy.blend
+TankWheelDouble1x1 = Source/TrackWheels/TrackWheelStudy.blend
+TankWheelDouble2x2 = Source/TrackWheels/TrackWheelStudy.blend
+TankWheelDouble3x3 = Source/TrackWheels/TrackWheelStudy.blend
+TankWheelDouble5x5 = Source/TrackWheels/TrackWheelStudy.blend
+WheelBaserunner1x1* = Source/WheelLooks/Baserunner-1x1.blend
+WheelBaserunner2x2* = Source/WheelLooks/Baserunner-2x2.blend
+WheelBaserunner3x3* = Source/WheelLooks/Baserunner-3x3.blend
+WheelBaserunner5x5* = Source/WheelLooks/Baserunner-5x5.blend
+WheelLAV1x1* = Source/WheelLooks/LAV-1x1.blend
+WheelLAV2x2* = Source/WheelLooks/LAV-2x2.blend
+WheelLAV3x3* = Source/WheelLooks/LAV-3x3.blend
+WheelLAV5x5* = Source/WheelLooks/LAV-5x5.blend
+WheelMecanum1x1* = Source/WheelLooks/Mecanum-1x1.blend
+WheelMecanum2x2* = Source/WheelLooks/Mecanum-2x2.blend
+WheelMecanum3x3* = Source/WheelLooks/Mecanum-3x3.blend
+WheelMecanum5x5* = Source/WheelLooks/Mecanum-5x5.blend
+SmallWheelBaserunner1x1* = Source/WheelLooks/SmallBaserunner-1x1.blend
+SmallWheelBaserunner2x2* = Source/WheelLooks/SmallBaserunner-2x2.blend
+SmallWheelBaserunner3x3* = Source/WheelLooks/SmallBaserunner-3x3.blend
+SmallWheelBaserunner5x5* = Source/WheelLooks/SmallBaserunner-5x5.blend
+SmallWheelLAV1x1* = Source/WheelLooks/SmallLAV-1x1.blend
+SmallWheelLAV2x2* = Source/WheelLooks/SmallLAV-2x2.blend
+SmallWheelLAV3x3* = Source/WheelLooks/SmallLAV-3x3.blend
+SmallWheelLAV5x5* = Source/WheelLooks/SmallLAV-5x5.blend
+SmallWheelMecanum1x1* = Source/WheelLooks/SmallMecanum-1x1.blend
+SmallWheelMecanum2x2* = Source/WheelLooks/SmallMecanum-2x2.blend
+SmallWheelMecanum3x3* = Source/WheelLooks/SmallMecanum-3x3.blend
+SmallWheelMecanum5x5* = Source/WheelLooks/SmallMecanum-5x5.blend
+
+# Made from the models above by a script
+SmallTankWheel* = script: Source/TrackWheels/scripts/make_small_wheels.py
+TankWheelBlock*_Wheel1x1 = script: Source/TrackWheels/scripts/shift_mwm.py
+
+# From other mods
+*_ZANTULO* = other mod: Lifted Wheel Suspension by Zantulo, Workshop 2727185097
+theimmersion/* = other mod: 7x7 wheels by theimmersion
+
+[scripts]
+SuspensionIcons.blend = written by build_icon_scenes.py

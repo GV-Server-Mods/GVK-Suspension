@@ -8,6 +8,7 @@ Collision is two boxes inside the bounding box, as the large 5x5: the base (full
 plate (its width, up to the top). The plate past the block has none: collision outside the bounding box makes the
 game fall back to cube collision. Exports for the scene's grid size only, no SBC (the definitions are hand written).
 """
+import os
 import sys
 
 import bmesh
@@ -43,8 +44,9 @@ for name, lo, hi in (("Collision_Base", (-ex, -ey, -e), (ex, ey, zp)), ("Collisi
 s = scn.seut
 s.export_largeGrid = s.gridScale == 'large'
 s.export_smallGrid = s.gridScale == 'small'
-s.mod_path = r"C:\Users\blayl\source\repos\MDK2 Mods\GVK_Suspension\Content"
-s.export_exportPath = r"C:\Users\blayl\source\repos\MDK2 Mods\GVK_Suspension\Content\Models"
+REPO = os.path.abspath(globals().get("__file__") or bpy.data.filepath).rpartition(os.sep + "Source" + os.sep)[0]
+s.mod_path = os.path.join(REPO, "Content")
+s.export_exportPath = os.path.join(REPO, "Content", "Models")
 s.export_sbc_type = 'none'
 s.export_deleteLooseFiles = True
 print("LODS", [getattr(s, "export_lod%dDistance" % i) for i in (1, 2, 3)], s.export_bs_lodDistance)

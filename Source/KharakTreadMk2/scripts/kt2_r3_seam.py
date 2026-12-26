@@ -3,7 +3,7 @@
     exec(open(r"...\\kt2_r3_seam.py").read(), {"__name__": "__main__"})
 
 One closed panel line where the dark end cap meets the painted plate (owner, 2026-11-24: "add a seam decal all the
-way around to split the line between the metal end cap and the painted metal"), by the se-dev-seut seam rules:
+way around to split the line between the metal end cap and the painted metal"), by the se-dev-blender seam rules:
 - Atlas4 piece 3 (Keen's newer panel line), 16 mm wide, in Atlas4_Colorable so it takes some of the paint
   (first tried in Atlas4_VeryDark, the cap's metal).
 - Centred on the material border at |x| = END_X, half on each side ("Lines on a material border"); the loop is
@@ -16,6 +16,7 @@ The model stays inside 1.4 m of its origin, so the game's vertex rounding (about
 no decal_snap pass.
 """
 import math
+import os
 import bmesh
 import bpy
 from mathutils import Vector
@@ -23,7 +24,8 @@ from mathutils.bvhtree import BVHTree
 
 LIB = next(bpy.path.abspath(lb.filepath) for lb in bpy.data.libraries if lb.filepath.endswith("Materials.blend"))
 MAT = "Atlas4_Colorable"       # takes part of the paint (owner, 2026-11-24: "i want it to take some of the paint color")
-HERE = r"C:\Users\blayl\source\repos\MDK2 Mods\GVK_Suspension\Source\KharakTreadMk2\scripts"
+REPO = os.path.abspath(globals().get("__file__") or bpy.data.filepath).rpartition(os.sep + "Source" + os.sep)[0]
+HERE = os.path.join(REPO, "Source", "KharakTreadMk2", "scripts")
 LINK = globals().get("LINK", "small")        # "small" or "5x5" (kt2_r3_geom.py)
 GEO = {"__name__": "kt2_r3_geom_lib", "LINK": LINK, "LEVEL": globals().get("LEVEL", "main")}   # main and LOD1
 exec(open(HERE + r"\kt2_r3_geom.py").read(), GEO)
@@ -139,7 +141,7 @@ BARY = ((.96, .02, .02), (.02, .96, .02), (.02, .02, .96), (1 / 3, 1 / 3, 1 / 3)
 
 
 def tri_gap(bvh, me, t):
-    """Lowest gap over a triangle, from 7 samples cast back along its normal (se-dev-seut decal_snap.py gaps())."""
+    """Lowest gap over a triangle, from 7 samples cast back along its normal (se-dev-blender decal_snap.py gaps())."""
     lo = None
     for b in BARY:
         p = sum((me.vertices[v].co * w for v, w in zip(t.vertices, b)), Vector())
@@ -152,7 +154,7 @@ def tri_gap(bvh, me, t):
 def lift_dips(ob, bvh, keep=0.001, to=0.0012, passes=4):
     """Where the end taper's corners twist, a flat triangle of the strip passes under the surface between its
     corners (0.1 mm left on the small link, touching on the 5x5). Lift each triangle under `keep` out along its
-    normal to `to`, moving every copy of a corner together (se-dev-seut bpy-recipes.md, "Dips the snap leaves")."""
+    normal to `to`, moving every copy of a corner together (se-dev-blender bpy-recipes.md, "Dips the snap leaves")."""
     me = ob.data
     groups = {}
     for v in me.vertices:

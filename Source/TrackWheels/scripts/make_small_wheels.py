@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MODELS = os.path.join(HERE, "..", "..", "..", "Content", "Models")
 K = 0.2
 # `wheel` dummy y of the large GVK track wheels (= Keen's large tires) and of Keen's small tires
-# (Models\Cubes\{Large,Small}\WheelSuspension<size>.mwm, read with se-dev-seut mwm_dummies.py)
+# (Models\Cubes\{Large,Small}\WheelSuspension<size>.mwm, read with se-dev-blender mwm_dummies.py)
 LARGE = {"1x1": -1.901, "2x2": -1.129, "3x3": -1.711, "5x5": -4.071}
 SMALL = {"1x1": -0.308, "2x2": -0.231, "3x3": -0.348, "5x5": -0.936}
 

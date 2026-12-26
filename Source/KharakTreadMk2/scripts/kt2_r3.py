@@ -17,7 +17,8 @@ import bmesh
 import bpy
 from mathutils import Matrix, Vector
 
-HERE = r"C:\Users\blayl\source\repos\MDK2 Mods\GVK_Suspension\Source\KharakTreadMk2\scripts"
+REPO = os.path.abspath(globals().get("__file__") or bpy.data.filepath).rpartition(os.sep + "Source" + os.sep)[0]
+HERE = os.path.join(REPO, "Source", "KharakTreadMk2", "scripts")
 LINK = globals().get("LINK", "small")      # "small" or "5x5" (kt2_r3_geom.py)
 LEVEL = globals().get("LEVEL", "main")     # level of detail (kt2_r3_geom.py LEVELS)
 _lv = "" if LEVEL == "main" else "_" + LEVEL

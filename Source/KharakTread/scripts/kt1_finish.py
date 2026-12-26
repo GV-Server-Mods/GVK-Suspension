@@ -13,11 +13,13 @@ KharakTread.blend:
    does not export.
 Re-runnable: the rubber step skips pads already finished (restore KharakTread_before_rubber.blend to redo it).
 """
+import os
 import bmesh
 import bpy
 from mathutils import Matrix, Vector
 
-MK2 = r"C:\Users\blayl\source\repos\MDK2 Mods\GVK_Suspension\Source\KharakTreadMk2\scripts\kt2_r3_detail.py"
+REPO = os.path.abspath(globals().get("__file__") or bpy.data.filepath).rpartition(os.sep + "Source" + os.sep)[0]
+MK2 = os.path.join(REPO, "Source", "KharakTreadMk2", "scripts", "kt2_r3_detail.py")
 PLATE_T = 0.14          # the plate's top, where the pads sit
 BEVEL = 0.02
 ROD_R = 0.045

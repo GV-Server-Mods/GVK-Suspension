@@ -3,7 +3,7 @@ electric_motor dummy (wheel's "wheel*" dummy on it), linked SEUT vanilla materia
 Left icons are the Right scene mirrored. Run in a background Blender 4.5 with SEUT enabled:
     blender.exe -b --python build_icon_scenes.py -- <json dir> <out.blend>
 JSON files come from GVK_Settings tools/models/mwm_mesh.py (vanilla models: read the _LOD0 file).
-Render each scene with se-dev-seut scripts/icon_render_bg.py <out.png> 128 Icon_<name>.
+Render each scene with se-dev-blender scripts/icon_render_bg.py <out.png> 128 Icon_<name>.
 """
 import bpy, json, math, os, re, sys
 from mathutils import Matrix, Vector

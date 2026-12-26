@@ -17,6 +17,7 @@ The plate, slice and horn take PaintedMetal_Colorable, the plate's and slice's 1
 PaintedMetalScratched_Colorable, with box UVs at 0.5 UV per metre.
 """
 import math
+import os
 import bmesh
 import bpy
 from mathutils import Vector
@@ -28,7 +29,8 @@ METAL = ("PaintedMetal_Colorable",)
 # The plate's end caps in unpainted dark steel, their chamfers scratched (owner, 2026-11-24: "I want to make those end
 # caps a dark metal with scratched metal chamfers"); neither takes paint, so the scratches show
 CAP = ("PaintedMetal_VeryDark", "PaintedMetalScratched_VeryDark")
-HERE = r"C:\Users\blayl\source\repos\MDK2 Mods\GVK_Suspension\Source\KharakTreadMk2\scripts"
+REPO = os.path.abspath(globals().get("__file__") or bpy.data.filepath).rpartition(os.sep + "Source" + os.sep)[0]
+HERE = os.path.join(REPO, "Source", "KharakTreadMk2", "scripts")
 LINK = globals().get("LINK", "small")        # "small" or "5x5" (kt2_r3_geom.py)
 LEVEL = globals().get("LEVEL", "main")      # level of detail (kt2_r3_geom.py LEVELS)
 GEO = {"__name__": "kt2_r3_geom_lib", "LINK": LINK, "LEVEL": LEVEL}
@@ -102,7 +104,7 @@ def uv_rubber(ob, s=0.245):
 
 
 def keen_normals(ob, sharp_deg=65.0):
-    """Keen's shading rule (se-dev-seut bpy-recipes.md, "Matching vanilla shading"; owner, 2026-11-24: "keen-style
+    """Keen's shading rule (se-dev-blender bpy-recipes.md, "Matching vanilla shading"; owner, 2026-11-24: "keen-style
     shade smoothing on the rubber chamfers"): smooth across edges under 65 degrees, hard over it; each corner's
     normal is the sum of the face normals in its smooth fan, each weighted by its flat region's area cubed (a region
     counted once per corner), so the big flat faces stay flat and the chamfers beside them shade round."""
