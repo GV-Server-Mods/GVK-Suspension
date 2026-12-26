@@ -32,9 +32,9 @@ TEXTURES = "Textures/Decals/Trails/"
 N = 1024                                # pixels while drawing; the file is half that
 STEP_SQUARED = 1.1                      # between two prints, metres squared; below 1, big wheels lose prints after a jump
 MARK = 0.147                            # one mark's share of the way the wheel rolls, in decal widths
-SIDE = 0.105                            # middle of the rut's side, share of the decal's width in from its edge
-SIDE_SLOPE = 0.51                       # steepest slopes; what shows grows with about their cube
-FLOOR_SLOPE = 0.52
+EDGE = 0.105                            # the rut's edge, share of the decal's width in from its side
+BAR_SLOPE = 0.50                        # steepest slopes; what shows grows with about their cube
+EDGE_SLOPE = 0.36                       # much stronger edges look like a flat tire rolling on its rim
 
 # Ground materials on the GVK planets. Keen's own prints still show on any other.
 GROUNDS = ("Sand", "Soil", "SoilDry", "Grass", "GrassDry", "Snow", "Rock", "Ice")
@@ -75,22 +75,20 @@ def bump(x: np.ndarray, flat: float, soft: float) -> np.ndarray:
 
 
 def rut(marks: int) -> np.ndarray:
-    """Normals. Columns run across the rut, rows along the way the wheel rolls."""
+    """Normals: soft bars across the whole tread, deepest in the middle, between two faint edges. Rows run along the way the wheel rolls."""
     middles = (np.arange(N) + 0.5) / N - 0.5
     across, along = np.meshgrid(middles, middles)
     slope_across, slope_along = np.zeros((N, N)), np.zeros((N, N))
     for i in range(marks):
         y = along - MARK * (i - (marks - 1) / 2)
+        bent = y + MARK * (0.13 * np.cos(2 * np.pi * across) + 0.05 * np.sin(14 * across + 2 * i) - 0.02)
+        press = (0.76 + 0.24 * np.cos(np.pi * across / 0.8) ** 2) * bump(across, 0.30, 0.10) * (0.90 + 0.10 * np.sin(21 * across + 2.4 * i + 0.6))
+        slope_along += BAR_SLOPE * press * (bump(bent - 0.17 * MARK, 0.06 * MARK, 0.13 * MARK) - bump(bent + 0.17 * MARK, 0.06 * MARK, 0.13 * MARK))
         for side in (-1, 1):
-            inward = 0.5 - side * across
-            sway = 0.010 * np.cos(2 * np.pi * y / MARK)             # the side bulges out a little at each mark
-            dash = bump(y, 0.33 * MARK, 0.19 * MARK)
-            down, up = bump(inward - SIDE + sway, 0.006, 0.054), bump(inward - SIDE - 0.062 + sway, 0.006, 0.054)
-            slope_across -= side * SIDE_SLOPE * dash * (down - up)  # a groove: a slope facing the sun nearly vanishes, the other half doesn't
-        ripple = y + 0.12 * MARK * np.cos(2 * np.pi * across) + 0.04 * MARK * np.sin(17 * across + 2 * i)
-        worn = 0.80 + 0.20 * np.sin(21 * across + 2.4 * i + 0.6) * np.cos(8 * across - i)
-        floor = bump(across, 0.17, 0.13) * bump(ripple, 0.36 * MARK, 0.14 * MARK)
-        slope_along += FLOOR_SLOPE * worn * floor * np.sin(2 * np.pi * ripple / MARK)
+            inward = 0.5 - side * across - EDGE
+            # a groove, not one slope: a slope facing the sun nearly vanishes, the groove's other half doesn't
+            groove = bump(inward, 0.004, 0.045) - bump(inward - 0.05, 0.004, 0.045)
+            slope_across -= side * EDGE_SLOPE * bump(y, 0.33 * MARK, 0.19 * MARK) * groove
     n = np.stack([slope_across, slope_along, np.ones((N, N))], -1)
     return n / np.linalg.norm(n, axis=-1, keepdims=True)
 
