@@ -24,7 +24,7 @@ LIFT = 0.0015                           # metres a decal floats over its surface
 GROOVE = ((0.4834, 0.5166), 34 / 1024)  # Atlas4 piece 3, a V-groove panel seam: its V range and height over length
 PAINT_GROOVE = "Atlas4_Colorable"
 WASHER_NUT = (0.3279, 0.98435, 0.0138)  # Decals_Atlas_A_01 piece 11, a hex nut on a round washer: middle and the radius it is solid to
-HEX_HEAD = (0.10933, 0.98433, 0.01167)  # piece 4 beside it, a hex bolt head, corners left and right: middle and distance to its flats
+HEX_HEAD = (0.10933, 0.98433, 0.01085)  # piece 4 beside it, a hex bolt head, corners left and right: middle and distance to its flats
 
 
 @dataclass
@@ -188,16 +188,18 @@ def add_prism(m: Mesh, at: V3, outline: list[OutlinePoint], height: float, bevel
 
 
 def add_modelled_bolt(m: Mesh, at: tuple[float, float], base: float, radius: float, turn: float, full: bool, size: Size) -> None:
-    """A washer and a hex bolt head whose top is a hex head decal to its edges, for a wheel so big that a nut decal looks coarse."""
+    """A washer and a hex bolt head whose top is a hex head decal, for a wheel so big that a nut decal looks coarse.
+
+    The head's top edge has no bevel: any rim outside the decal makes the head look bigger than it (owner, 2026-12-25).
+    The decal stands off further than others, since the game's rounding moves points at an edge by up to 4 mm."""
     w = radius * size.radius
     x, y, z = at[0] * size.radius, at[1] * size.radius, size.middle + base * size.radius
-    washer, head, bevel = 0.16 * w, 0.44 * w, 0.05 * w if full else 0.0
-    add_prism(m, (x, y, z), round_outline(w, turn, 16 if full else 10), washer, bevel, DARK)
+    washer, head = 0.16 * w, 0.44 * w
+    add_prism(m, (x, y, z), round_outline(w, turn, 16 if full else 10), washer, 0.05 * w if full else 0.0, DARK)
     outline = hex_outline(0.76 * w, turn, (0.07 if full else 0.03) * w)
-    add_prism(m, (x, y, z + washer), outline, head, bevel, STEEL)
+    add_prism(m, (x, y, z + washer), outline, head, 0.0, STEEL)
     u, v, flat = HEX_HEAD
-    inset = bevel + 0.006           # metres inside the edge: the game rounds points by up to 4 mm out here
-    scale, spin = flat / (0.76 * w * math.cos(TAU / 12) - inset), TAU / 12 - turn
+    scale, spin = flat / (0.76 * w * math.cos(TAU / 12)), TAU / 12 - turn
     cos, sin = scale * math.cos(spin), scale * math.sin(spin)
-    top = [(px - inset * nx, py - inset * ny) for px, py, nx, ny in outline]
-    m.face([(x + a, y + b, z + washer + head + size.lift) for a, b in top], DECALS, [(u + a * cos - b * sin, v + a * sin + b * cos) for a, b in top])
+    m.face([(x + a, y + b, z + washer + head + 2.7 * size.lift) for a, b, _, _ in outline], DECALS,
+           [(u + a * cos - b * sin, v + a * sin + b * cos) for a, b, _, _ in outline])
