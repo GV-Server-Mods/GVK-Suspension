@@ -67,7 +67,10 @@ class Style:
     lods: list[Lod]
     ridges: tuple[float, ...]
     wider: float            # tire width, share of the stock tire's
-    detailed: str = ""      # the one size with rock ejectors in its grooves and modelled bolts
+    detailed: str = ""      # the one large-grid size with rock ejectors in its grooves and modelled bolts
+
+    def is_detailed(self, size: Size) -> bool:
+        return size.name == self.detailed and not OPT.small
 
     def fit(self, size: Size) -> Size:
         """All the extra width goes outward: the side toward the suspension stays where Keen's is."""
@@ -97,7 +100,7 @@ def add_tire(m: Mesh, style: Style, size: Size, sec: Section, lod: Lod, turn: in
     count = style.count(size)
     pitch, grow = TAU / count, style.pitches / count
     detail = replace(lod.detail, chamfer=lod.detail.chamfer * size.fine, tolerance=lod.detail.tolerance * size.curve)
-    ejectors = style.detailed == size.name
+    ejectors = style.is_detailed(size)
     if ejectors and detail.grooves == "all":
         detail = replace(detail, bars=True)
     uv_turn = round(TAU * size.radius * UV_PER_M) / TAU                 # whole tiles round the tire, so the UVs close
@@ -283,7 +286,7 @@ def baserunner_metal(m: Mesh, size: Size, lod: Lod) -> None:
                 th = TAU * i / 12
                 turn = 0.618 * i % 1 * TAU / 6                          # each one stopped at its own angle
                 at = (r * k * math.cos(th), r * k * math.sin(th))
-                if size.name == BASERUNNER.detailed:
+                if BASERUNNER.is_detailed(size):
                     add_modelled_bolt(m, at, y, wide * k, turn, lod.bolts == "full", size)
                 else:
                     add_bolt(m, at, y, wide * k, 0.006, turn, 12 if lod.bolts == "full" else 8, size)
