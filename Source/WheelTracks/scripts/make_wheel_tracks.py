@@ -37,7 +37,8 @@ TEXTURES = "Textures/Decals/Trails/"
 N = 1024                                # pixels while drawing; the file is half that
 STEP_SQUARED = 1.1                      # between two prints, metres squared; below 1, big wheels lose prints after a jump
 MARK = 0.147                            # one mark's share of the way the wheel rolls, in decal widths
-SLOPE = 0.62                            # steepest slope; what shows grows with about its cube
+SHOULDER_ANGLE = np.radians(8)
+SLOPE = 0.66                            # steepest slope; what shows grows with about its cube
 SHADED_FROM = 35.0                      # metres from the camera; past it the marks darken, or light and shadow would blend to nothing
 
 # Ground materials on the GVK planets. Keen's own prints still show on any other.
@@ -73,23 +74,40 @@ WHEELS = [Wheel("RealWheel1x1", 2.5, -0.1), Wheel("RealWheel2x2", 2.3, -0.6), Wh
 
 # ---- the picture ----------------------------------------------------------
 
-def bump(x: np.ndarray, flat: float, soft: float) -> np.ndarray:
-    """1 up to flat on both sides of 0, then easing to 0 over soft."""
-    return np.cos(np.clip((np.abs(x) - flat) / soft, 0, 1) * np.pi / 2) ** 2
+def noise(seed: int, spots: int) -> np.ndarray:
+    """Smooth bumps, -1 to 1."""
+    coarse = np.fft.fft2(np.random.default_rng(seed).random((spots, spots)) * 2 - 1)
+    full = np.zeros((N, N), complex)
+    where = np.fft.fftfreq(spots, 1 / spots).astype(int) % N
+    full[np.ix_(where, where)] = coarse
+    smooth = np.fft.ifft2(full).real
+    return smooth / np.abs(smooth).max()
+
+
+def block(across: np.ndarray, along: np.ndarray, half_width: float) -> np.ndarray:
+    """Depth, 0 to 1, of one tread block's dent: a rounded rectangle with soft walls, softest at its ends."""
+    half_length, wall, corner = 0.045, 0.060, 0.035
+    x = (np.abs(across) - half_width) / 1.25 + corner      # steep ends add up to dark lines behind many wheels
+    y = np.abs(along) - half_length + corner
+    outside = np.hypot(np.maximum(x, 0), np.maximum(y, 0)) + np.minimum(np.maximum(x, y), 0) - corner
+    t = np.clip(0.5 - outside / wall, 0, 1)
+    return t * t * (3 - 2 * t)
 
 
 def rut(marks: int) -> np.ndarray:
-    """Normals: soft waves across the whole tread. A real height, so each has as much slope to the sun as away from it."""
+    """Normals: rows of three blocks. A real height, so each has as much slope to the sun as away from it."""
     middles = (np.arange(N) + 0.5) / N - 0.5
     across, along = np.meshgrid(middles, middles)
-    height = np.zeros((N, N))
-    press = bump(across, 0.29, 0.13) * (0.8 + 0.2 * np.cos(np.pi * across / 0.84))
-    turn = 2 * np.pi * across / 0.30
-    lean = 0.36 * MARK * 2 * np.pi / 0.30 * np.cos(turn)
+    across, along = across + 0.006 * noise(3, 9), along + 0.006 * noise(4, 9)      # uneven sand
+    depth = np.zeros((N, N))
+    cos, sin = np.cos(SHOULDER_ANGLE), np.sin(SHOULDER_ANGLE)
     for i in range(marks):
-        wave = along - MARK * (i - (marks - 1) / 2) + 0.36 * MARK * np.sin(turn)
-        height -= press * bump(wave / np.sqrt(1 + 0.55 * lean ** 2), 0.03 * MARK, 0.30 * MARK)
-    down, right = np.gradient(height)
+        forward = along - MARK * (i - (marks - 1) / 2)
+        depth = np.maximum(depth, block(across, forward, 0.135))
+        for side in (-1, 1):
+            out = side * across - 0.285
+            depth = np.maximum(depth, block(cos * out - sin * forward, sin * out + cos * forward, 0.105))
+    down, right = np.gradient(-depth * (1 + 0.18 * noise(5, 14)))
     scale = SLOPE / np.hypot(down, right).max()
     n = np.stack([-right * scale, down * scale, np.ones((N, N))], -1)
     return n / np.linalg.norm(n, axis=-1, keepdims=True)
