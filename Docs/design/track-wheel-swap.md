@@ -1,6 +1,6 @@
 ---
 title: Track wheel swap (few suspension blocks, track wheels shown on demand)
-checked: 2026-12-19
+checked: 2026-12-26
 covers:
   - Content/Models/TankWheel*.mwm
   - Content/Models/SmallTankWheel*.mwm
@@ -102,7 +102,7 @@ Each wheel's `wheel` dummy moves to the vanilla tire's spot. The mesh moves by t
 
 ## Part B: roll the swap out
 
-Keen's own suspension blocks keep their SBC. Since the Morue pack was replaced ([gvk-treads.md](gvk-treads.md)), TankTracks.ini gives the large ones the Kharak swap styles.
+Keen's own suspension blocks keep their SBC. Since the Morue pack was replaced ([gvk-treads.md](gvk-treads.md)), TankTracks.ini gives the large ones the Kharak swap styles. `Content/Data/TankTracks.ini` also fixes the track `Width` of Keen's 2x2, 3x3 and 5x5 tires ([gvk-treads.md](gvk-treads.md), "Wheels, radii and drops").
 
 | Suspension | Sizes | Styles |
 |---|---|---|
