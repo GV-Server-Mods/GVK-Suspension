@@ -24,6 +24,7 @@ LIFT = 0.0015                           # metres a decal floats over its surface
 GROOVE = ((0.4834, 0.5166), 34 / 1024)  # Atlas4 piece 3, a V-groove panel seam: its V range and height over length
 PAINT_GROOVE = "Atlas4_Colorable"
 WASHER_NUT = (0.3279, 0.98435, 0.0138)  # Decals_Atlas_A_01 piece 11, a hex nut on a round washer: middle and the radius it is solid to
+HEX_SOCKET = (0.2654, 0.98435, 0.0138)  # piece 9 beside it, a round bolt head with a hex socket
 
 
 @dataclass
@@ -187,10 +188,15 @@ def add_prism(m: Mesh, at: V3, outline: list[OutlinePoint], height: float, bevel
 
 
 def add_modelled_bolt(m: Mesh, at: tuple[float, float], base: float, radius: float, turn: float, full: bool, size: Size) -> None:
-    """A washer, a hex nut and the end of the stud, for a wheel so big that a nut decal looks coarse."""
+    """A washer and a hex bolt head with a hex socket decal on top, for a wheel so big that a nut decal looks coarse."""
     w = radius * size.radius
     x, y, z = at[0] * size.radius, at[1] * size.radius, size.middle + base * size.radius
-    washer, nut, bevel = 0.16 * w, 0.44 * w, 0.07 * w if full else 0.0
+    washer, head, bevel = 0.16 * w, 0.44 * w, 0.07 * w if full else 0.0
     add_prism(m, (x, y, z), round_outline(w, turn, 16 if full else 10), washer, 0.7 * bevel, DARK)
-    add_prism(m, (x, y, z + washer), hex_outline(0.76 * w, turn, (0.07 if full else 0.03) * w), nut, bevel, STEEL)
-    add_prism(m, (x, y, z + washer + nut), round_outline(0.36 * w, turn, 10 if full else 6), 0.18 * w, bevel, MOUNT)
+    add_prism(m, (x, y, z + washer), hex_outline(0.76 * w, turn, (0.07 if full else 0.03) * w), head, bevel, STEEL)
+    u, v, solid = HEX_SOCKET
+    corner, up = 1.10 / math.cos(TAU / 12), z + washer + head + size.lift
+    unit = [(corner * math.cos(a), corner * math.sin(a)) for a in (TAU * (i + 0.5) / 6 for i in range(6))]
+    cos, sin = 0.50 * w * math.cos(turn), 0.50 * w * math.sin(turn)
+    m.face([(x + a * cos - b * sin, y + a * sin + b * cos, up) for a, b in unit], DECALS,
+           [(u + solid * a, v + solid * b) for a, b in unit])
