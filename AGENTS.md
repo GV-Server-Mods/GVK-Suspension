@@ -19,4 +19,6 @@ Triggers, loaded only when your task hits them:
 
 ## Design and reference files
 
-Keep design notes, tool data, final renders, icons and reference images up to about 5 MB each in `Docs/design/<item>/`; put bigger sources (`.blend` work files, high-resolution reference sheets, videos) in `C:\Users\blayl\source\reference\GVK_Suspension\<item>\` and link them from the design doc, never only in a session scratchpad. Full rule: `~/.agents/AGENTS.md` §7.
+Commit the source of every live model under `Source/<item>/`, whatever its size, in the same pull request as the model: its finished `.blend`, small-grid version included, and its build scripts (owner, 2026-12-26). This repo is public, so check each `.blend` for packed images: the owner's concept art stays local.
+
+Keep design notes, tool data, final renders, icons and reference images up to about 5 MB each in `Docs/design/<item>/`; put trial `.blend` files, high-resolution reference sheets and videos in `C:\Users\blayl\source\reference\GVK_Suspension\<item>\` and link them from the design doc, never only in a session scratchpad. Full rule for everything but model sources: `~/.agents/AGENTS.md` §7.

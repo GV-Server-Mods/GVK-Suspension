@@ -541,6 +541,7 @@ def main() -> None:
     if OPT.small:
         dummy, axle = SMALL[size.name]
         size = replace(size, dummy=dummy, axle=axle, lift=5 * size.lift)        # the usual decal gap once shrunk
+        (CONTENT / "Models").mkdir(parents=True, exist_ok=True)         # SEUT's missing-folder popup crashes background Blender
     for look in LOOKS:
         if OPT.only in ("", look.name):
             for turn in (1, -1):
