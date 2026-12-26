@@ -2,8 +2,8 @@
 
     python Source/WheelTracks/scripts/make_wheel_tracks.py [--preview <file.png>]
 
-Writes Content/Textures/Decals/Trails/WheelRut<marks>_ng.dds and Content/Data/Decals_wheel_ruts.sbc. With --preview it
-only draws a turning 3x3 with Keen's prints and with the ruts, shaded the way the game's Decals.hlsl does it.
+Writes the pictures (Content/Textures/Decals/Trails/WheelRut*.dds) and Content/Data/Decals_wheel_ruts.sbc. With --preview
+it only draws Keen's 3x3 print and the rut on a bend under four suns, shaded the way the game's Decals.hlsl does it.
 
 How the ruts win over Keen's prints: a wheel first looks for a print made for the ground's own material (Sand, Soil,
 ...) and only then for GenericMaterial (MyWheel.ProcessTrails). Keen's are all GenericMaterial, and a second one for
@@ -11,11 +11,16 @@ that would be mixed with Keen's at random, so ours name the material.
 
 Why a print every metre: the game holds the distance between prints squared (size x Spacing), but after a skipped print
 MyWheel.CheckTrail steps by that squared number. With Keen's 3.2 m it steps 10.4 m, overshoots and strews prints far off
-the path; near 1 m both numbers are the same. So a picture only has marks in a short band across its middle, and they
-stop short of the band's ends, so no line runs across a joint between two prints.
+the path; near 1 m both numbers are the same. So a picture only has marks in a short band across its middle, and none
+runs along the track, so none has a joint between two prints to kink at.
+
+Why three pictures: with only a normal map, the game darkens every slope, lit ones too (z^4), so a rut is all shadow and
+rovers with many wheels leave black tracks. WheelRut_add.dds is a shading map that says "not darkened". WheelRut_cm.dds
+paints nothing: the game reads the shading map only from a print that has a colour map as well.
 """
 import argparse
 import re
+import struct
 import subprocess
 import tempfile
 from dataclasses import dataclass
@@ -32,9 +37,8 @@ TEXTURES = "Textures/Decals/Trails/"
 N = 1024                                # pixels while drawing; the file is half that
 STEP_SQUARED = 1.1                      # between two prints, metres squared; below 1, big wheels lose prints after a jump
 MARK = 0.147                            # one mark's share of the way the wheel rolls, in decal widths
-EDGE = 0.105                            # the rut's edge, share of the decal's width in from its side
-BAR_SLOPE = 0.50                        # steepest slopes; what shows grows with about their cube
-EDGE_SLOPE = 0.36                       # much stronger edges look like a flat tire rolling on its rim
+SLOPE = 0.62                            # steepest slope; what shows grows with about its cube
+SHADED_FROM = 35.0                      # metres from the camera; past it the marks darken, or light and shadow would blend to nothing
 
 # Ground materials on the GVK planets. Keen's own prints still show on any other.
 GROUNDS = ("Sand", "Soil", "SoilDry", "Grass", "GrassDry", "Snow", "Rock", "Ice")
@@ -75,21 +79,19 @@ def bump(x: np.ndarray, flat: float, soft: float) -> np.ndarray:
 
 
 def rut(marks: int) -> np.ndarray:
-    """Normals: soft bars across the whole tread, deepest in the middle, between two faint edges. Rows run along the way the wheel rolls."""
+    """Normals: soft waves across the whole tread. A real height, so each has as much slope to the sun as away from it."""
     middles = (np.arange(N) + 0.5) / N - 0.5
     across, along = np.meshgrid(middles, middles)
-    slope_across, slope_along = np.zeros((N, N)), np.zeros((N, N))
+    height = np.zeros((N, N))
+    press = bump(across, 0.29, 0.13) * (0.8 + 0.2 * np.cos(np.pi * across / 0.84))
+    turn = 2 * np.pi * across / 0.30
+    lean = 0.36 * MARK * 2 * np.pi / 0.30 * np.cos(turn)
     for i in range(marks):
-        y = along - MARK * (i - (marks - 1) / 2)
-        bent = y + MARK * (0.13 * np.cos(2 * np.pi * across) + 0.05 * np.sin(14 * across + 2 * i) - 0.02)
-        press = (0.76 + 0.24 * np.cos(np.pi * across / 0.8) ** 2) * bump(across, 0.30, 0.10) * (0.90 + 0.10 * np.sin(21 * across + 2.4 * i + 0.6))
-        slope_along += BAR_SLOPE * press * (bump(bent - 0.17 * MARK, 0.06 * MARK, 0.13 * MARK) - bump(bent + 0.17 * MARK, 0.06 * MARK, 0.13 * MARK))
-        for side in (-1, 1):
-            inward = 0.5 - side * across - EDGE
-            # a groove, not one slope: a slope facing the sun nearly vanishes, the groove's other half doesn't
-            groove = bump(inward, 0.004, 0.045) - bump(inward - 0.05, 0.004, 0.045)
-            slope_across -= side * EDGE_SLOPE * bump(y, 0.33 * MARK, 0.19 * MARK) * groove
-    n = np.stack([slope_across, slope_along, np.ones((N, N))], -1)
+        wave = along - MARK * (i - (marks - 1) / 2) + 0.36 * MARK * np.sin(turn)
+        height -= press * bump(wave / np.sqrt(1 + 0.55 * lean ** 2), 0.03 * MARK, 0.30 * MARK)
+    down, right = np.gradient(height)
+    scale = SLOPE / np.hypot(down, right).max()
+    n = np.stack([-right * scale, down * scale, np.ones((N, N))], -1)
     return n / np.linalg.norm(n, axis=-1, keepdims=True)
 
 
@@ -105,6 +107,20 @@ def write_texture(marks: int) -> None:
         subprocess.run([str(TEXCONV), "-nologo", "-y", "-sepalpha", "-w", str(N // 2), "-h", str(N // 2), "-f", "BC7_UNORM",
                         "-o", str(out), str(png)], check=True, stdout=subprocess.DEVNULL)
     (out / f"WheelRut{marks}_ng.DDS").rename(out / f"WheelRut{marks}_ng.dds")      # texconv writes the ending in capitals
+
+
+def write_flat(name: str, four_cc: int, pixel: bytes) -> None:
+    """A one-colour 64 x 64 picture with all its smaller sizes. four_cc 113 is four half floats, 0 is four bytes."""
+    sizes = [64 >> i for i in range(7)]
+    kind = struct.pack("<8I", 32, 4, four_cc, 0, 0, 0, 0, 0) if four_cc else struct.pack("<8I", 32, 0x41, 0, 32, 0xFF, 0xFF00, 0xFF0000, 0xFF000000)
+    header = struct.pack("<7I", 124, 0x2100F, 64, 64, 64 * len(pixel), 0, len(sizes)) + bytes(44) + kind + struct.pack("<5I", 0x401008, 0, 0, 0, 0)
+    (ROOT / "Content" / TEXTURES / name).write_bytes(b"DDS " + header + b"".join(pixel * size * size for size in sizes))
+
+
+def write_shading() -> None:
+    """The game multiplies the shading map by (14 m / distance)^2 and cuts it at 1, so a value above 1 keeps marks undarkened further out."""
+    write_flat("WheelRut_add.dds", 113, np.array([(SHADED_FROM / 14) ** 2, 0, 0, 0], np.float16).tobytes())
+    write_flat("WheelRut_cm.dds", 0, bytes(4))
 
 
 # ---- the definitions ------------------------------------------------------
@@ -125,8 +141,10 @@ def keen_blacklist() -> dict[str, list[str]]:
 
 def definition(wheel: Wheel, source: str, ground: str, banned: list[str]) -> str:
     lines = ["<Decal>", "\t<Id>", "\t\t<TypeId>DecalDefinition</TypeId>", f"\t\t<SubtypeId>Rut_{source}_{ground}</SubtypeId>", "\t</Id>",
-             f"\t<Target>{ground}</Target>", f"\t<Source>{source}</Source>", "\t<Material>", "\t\t<DecalType>NormalMap</DecalType>",
+             f"\t<Target>{ground}</Target>", f"\t<Source>{source}</Source>", "\t<Material>", "\t\t<DecalType>NormalColorExtMap</DecalType>",
              f"\t\t<NormalmapTexture>{TEXTURES}WheelRut{wheel.marks}_ng.dds</NormalmapTexture>",
+             f"\t\t<ColorMetalTexture>{TEXTURES}WheelRut_cm.dds</ColorMetalTexture>",
+             f"\t\t<ExtensionsTexture>{TEXTURES}WheelRut_add.dds</ExtensionsTexture>",
              f"\t\t<AlphamaskTexture>{TEXTURES}Wheel3x3_alphamask.dds</AlphamaskTexture>", "\t</Material>", "\t<Rotation>0</Rotation>",
              f"\t<MinSize>{wheel.size}</MinSize>", f"\t<MaxSize>{wheel.size}</MaxSize>", f"\t<Spacing>{wheel.step_squared / wheel.size:.4f}</Spacing>",
              f"\t<XOffset>{wheel.offset}</XOffset>", "\t<Depth>0.2</Depth>", f"\t<RenderDistance>{wheel.seen_from}</RenderDistance>"]
@@ -151,55 +169,54 @@ def write_definitions() -> int:
 
 # ---- the preview ----------------------------------------------------------
 
-METRE = 60                              # pixels
+METRE = 70                              # pixels
 
 def picture(name: str) -> np.ndarray:
     n = np.array(Image.open(name).convert("RGB")).astype(float) / 127.5 - 1
     return n / np.linalg.norm(n, axis=-1, keepdims=True)
 
 
-def track(prints: np.ndarray, size: float, step: float, sun_from: float = 0) -> Image.Image:
-    """A bend on sand in a low sun. Slopes show as in PixelUtils.hlsli: 4 x (1 - z), darkened by z^4. The sun turns by sun_from, degrees."""
-    high, wide, bend = 17 * METRE, 9 * METRE, 11.0
+def track(prints: np.ndarray, size: float, step: float, shaded: bool, sun_from: float, sun_height: float, wheels: int = 1) -> Image.Image:
+    """A bend on sand, seen from above. shaded: the game's own darkening, z^4, as on Keen's prints. The sun is in degrees."""
+    high, wide, bend = 448, 420, 14.0
     rows, cols = np.mgrid[0:high, 0:wide]
-    x, y = cols / METRE + 0.5, (high - rows) / METRE
-    ground = np.zeros((high, wide, 3))
+    x, y = (cols - wide / 2) / METRE + 0.5, (high - rows) / METRE
+    ground, light = np.zeros((high, wide, 3)), np.ones((high, wide, 1))
     ground[..., 2] = 1
-    dark = np.ones((high, wide, 1))
-    turns = np.arange(-2.0, 19.0, step) / bend
-    for turn in turns:
-        right, ahead = np.array([np.cos(turn), -np.sin(turn)]), np.array([np.sin(turn), np.cos(turn)])
-        dx, dy = x - 3.0 - bend * (1 - np.cos(turn)), y - bend * np.sin(turn)
-        u, v = (dx * right[0] + dy * right[1]) / size + 0.5, 0.5 - (dx * ahead[0] + dy * ahead[1]) / size
-        inside = (abs(u - 0.5) < 0.5) & (abs(v - 0.5) < 0.5)
-        pixels = len(prints)
-        n = prints[(v[inside] * pixels).astype(int), (u[inside] * pixels).astype(int)]
-        shows = np.clip((1 - n[:, 2:]) * 4, 0, 1)
-        world = np.column_stack([n[:, 0] * right[0] + n[:, 1] * ahead[0], n[:, 0] * right[1] + n[:, 1] * ahead[1], n[:, 2]])
-        ground[inside] = ground[inside] * (1 - shows) + world * shows
-        dark[inside] = dark[inside] * (1 - shows) + n[:, 2:] ** 4 * shows
+    for wheel in range(wheels):
+        for turn in np.arange(-size + 0.37 * wheel, high / METRE + size, step) / bend:
+            right, ahead = np.array([np.cos(turn), -np.sin(turn)]), np.array([np.sin(turn), np.cos(turn)])
+            dx, dy = x - 0.04 * wheel - bend * (1 - np.cos(turn)), y - bend * np.sin(turn)
+            u, v = (dx * right[0] + dy * right[1]) / size + 0.5, 0.5 - (dx * ahead[0] + dy * ahead[1]) / size
+            inside = (abs(u - 0.5) < 0.5) & (abs(v - 0.5) < 0.5)
+            n = prints[(v[inside] * len(prints)).astype(int), (u[inside] * len(prints)).astype(int)]
+            shows = np.clip((1 - n[:, 2:]) * 4, 0, 1)
+            world = np.column_stack([n[:, 0] * right[0] + n[:, 1] * ahead[0], n[:, 0] * right[1] + n[:, 1] * ahead[1], n[:, 2]])
+            ground[inside] = ground[inside] * (1 - shows) + world * shows
+            light[inside] = light[inside] * (1 - shows) + (n[:, 2:] ** 4 if shaded else 1.0) * shows
     rng = np.random.default_rng(9)
     grain = np.zeros((high, wide))
-    for cell, share in ((4, 0.5), (16, 0.3), (64, 0.25)):
+    for cell, share in ((3, 0.5), (12, 0.3), (50, 0.25)):
         dots = Image.fromarray((rng.random((high // cell + 2, wide // cell + 2)) * 255).astype(np.uint8)).resize((wide, high), Image.Resampling.BICUBIC)
         grain += share * (np.array(dots) / 255 - 0.5)
-    gy, gx = np.gradient(grain * 0.6)
+    gy, gx = np.gradient(grain * 0.5)
     ground += np.stack([-gx, gy, np.zeros_like(gx)], -1)
     ground /= np.linalg.norm(ground, axis=-1, keepdims=True)
-    turn, up = np.radians(35 + sun_from), np.radians(45)
-    sun = np.clip(ground @ np.array([-np.cos(up) * np.cos(turn), np.cos(up) * np.sin(turn), np.sin(up)]), 0, 1)[..., None]
-    sand = np.array([0.60, 0.44, 0.28]) * (1 + 0.25 * grain[..., None])
-    lit = 1.15 * sand * dark * (sun * np.array([1, 0.96, 0.88]) + 0.30 * np.array([0.9, 0.95, 1.0]))
-    return Image.fromarray((np.clip(lit, 0, 1) ** 0.5 * 255).astype(np.uint8))
+    up, turn = np.radians(sun_height), np.radians(sun_from)
+    sun = np.clip(ground @ np.array([np.cos(up) * np.cos(turn), np.cos(up) * np.sin(turn), np.sin(up)]), 0, None)[..., None]
+    lit = light * (sun * np.array([1, 0.95, 0.85]) + 0.13 * np.array([0.9, 0.95, 1])) / (np.sin(up) + 0.13)
+    sand = np.array([0.42, 0.30, 0.19]) * (1 + 0.2 * grain[..., None])
+    return Image.fromarray((np.clip(sand * lit, 0, 1) ** 0.5 * 255).astype(np.uint8))
 
 
 def preview(path: str) -> None:
     wheel = WHEELS[2]
-    keen = [track(picture(str(KEEN / TEXTURES / name)), wheel.size, 3.2) for name in ("Wheel3x3_ng.dds", "Wheel3x3_Racing_ng.dds")]
-    views = keen + [track(rut(wheel.marks), wheel.size, wheel.step_squared ** 0.5)]
-    sheet = Image.new("RGB", ((views[0].width + 10) * len(views), views[0].height), (24, 24, 28))
-    for i, view in enumerate(views):
-        sheet.paste(view, ((view.width + 10) * i, 0))
+    keen, ours = picture(str(KEEN / TEXTURES / "Wheel3x3_ng.dds")), rut(wheel.marks)
+    sheet = Image.new("RGB", (430 * 4, 458 * 4), (24, 24, 28))
+    for column, (sun_from, sun_height) in enumerate(((180, 20), (270, 20), (180, 45), (225, 45))):
+        for row, wheels in enumerate((1, 5)):
+            sheet.paste(track(keen, wheel.size, 3.2, True, sun_from, sun_height, wheels), (430 * column, 916 * row))
+            sheet.paste(track(ours, wheel.size, wheel.step_squared ** 0.5, False, sun_from, sun_height, wheels), (430 * column, 916 * row + 458))
     sheet.save(path)
 
 
@@ -213,6 +230,7 @@ def main() -> None:
     pictures = sorted({wheel.marks for wheel in WHEELS})
     for marks in pictures:
         write_texture(marks)
+    write_shading()
     print("wrote pictures with %s marks and %d definitions" % (pictures, write_definitions()))
 
 

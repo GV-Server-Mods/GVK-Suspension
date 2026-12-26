@@ -10,8 +10,10 @@
 			<Target>GenericMaterial</Target>
 			<Source>RealWheel7x7</Source>
 			<Material>
-				<DecalType>NormalMap</DecalType>
+				<DecalType>NormalColorExtMap</DecalType>
 				<NormalmapTexture>Textures/Decals/Trails/WheelRut1_ng.dds</NormalmapTexture>
+				<ColorMetalTexture>Textures/Decals/Trails/WheelRut_cm.dds</ColorMetalTexture>
+				<ExtensionsTexture>Textures/Decals/Trails/WheelRut_add.dds</ExtensionsTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel5x5_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>180</Rotation>
@@ -67,8 +69,10 @@
 			<Target>GenericMaterial</Target>
 			<Source>RealWheel7x7mirrored</Source>
 			<Material>
-				<DecalType>NormalMap</DecalType>
+				<DecalType>NormalColorExtMap</DecalType>
 				<NormalmapTexture>Textures/Decals/Trails/WheelRut1_ng.dds</NormalmapTexture>
+				<ColorMetalTexture>Textures/Decals/Trails/WheelRut_cm.dds</ColorMetalTexture>
+				<ExtensionsTexture>Textures/Decals/Trails/WheelRut_add.dds</ExtensionsTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel5x5_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
@@ -124,8 +128,10 @@
 			<Target>GenericMaterial</Target>
 			<Source>SmallRealWheel7x7</Source>
 			<Material>
-				<DecalType>NormalMap</DecalType>
+				<DecalType>NormalColorExtMap</DecalType>
 				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
+				<ColorMetalTexture>Textures/Decals/Trails/WheelRut_cm.dds</ColorMetalTexture>
+				<ExtensionsTexture>Textures/Decals/Trails/WheelRut_add.dds</ExtensionsTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel5x5_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>180</Rotation>
@@ -181,8 +187,10 @@
 			<Target>GenericMaterial</Target>
 			<Source>SmallRealWheel7x7mirrored</Source>
 			<Material>
-				<DecalType>NormalMap</DecalType>
+				<DecalType>NormalColorExtMap</DecalType>
 				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
+				<ColorMetalTexture>Textures/Decals/Trails/WheelRut_cm.dds</ColorMetalTexture>
+				<ExtensionsTexture>Textures/Decals/Trails/WheelRut_add.dds</ExtensionsTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel5x5_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
@@ -239,8 +247,10 @@
             <Target>GenericMaterial</Target>
             <Source>RealTrackWheel</Source>
             <Material>
-                <DecalType>NormalMap</DecalType>
+                <DecalType>NormalColorExtMap</DecalType>
                 <NormalmapTexture>Textures/Decals/Trails/WheelRut2_ng.dds</NormalmapTexture>
+                <ColorMetalTexture>Textures/Decals/Trails/WheelRut_cm.dds</ColorMetalTexture>
+                <ExtensionsTexture>Textures/Decals/Trails/WheelRut_add.dds</ExtensionsTexture>
                 <AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
             </Material>
             <Rotation>0</Rotation>
@@ -296,8 +306,10 @@
             <Target>GenericMaterial</Target>
             <Source>RealTrackWheel5x5</Source>
             <Material>
-                <DecalType>NormalMap</DecalType>
+                <DecalType>NormalColorExtMap</DecalType>
                 <NormalmapTexture>Textures/Decals/Trails/WheelRut1_ng.dds</NormalmapTexture>
+                <ColorMetalTexture>Textures/Decals/Trails/WheelRut_cm.dds</ColorMetalTexture>
+                <ExtensionsTexture>Textures/Decals/Trails/WheelRut_add.dds</ExtensionsTexture>
                 <AlphamaskTexture>Textures/Decals/Trails/Wheel5x5_alphamask.dds</AlphamaskTexture>
             </Material>
             <Rotation>0</Rotation>
@@ -353,8 +365,10 @@
             <Target>GenericMaterial</Target>
             <Source>RealTrackWheel1x1</Source>
             <Material>
-                <DecalType>NormalMap</DecalType>
+                <DecalType>NormalColorExtMap</DecalType>
                 <NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
+                <ColorMetalTexture>Textures/Decals/Trails/WheelRut_cm.dds</ColorMetalTexture>
+                <ExtensionsTexture>Textures/Decals/Trails/WheelRut_add.dds</ExtensionsTexture>
                 <AlphamaskTexture>Textures/Decals/Trails/Wheel1x1_alphamask.dds</AlphamaskTexture>
             </Material>
             <Rotation>0</Rotation>
@@ -410,8 +424,10 @@
             <Target>GenericMaterial</Target>
             <Source>RealTrackWheel2x2</Source>
             <Material>
-                <DecalType>NormalMap</DecalType>
+                <DecalType>NormalColorExtMap</DecalType>
                 <NormalmapTexture>Textures/Decals/Trails/WheelRut3_ng.dds</NormalmapTexture>
+                <ColorMetalTexture>Textures/Decals/Trails/WheelRut_cm.dds</ColorMetalTexture>
+                <ExtensionsTexture>Textures/Decals/Trails/WheelRut_add.dds</ExtensionsTexture>
                 <AlphamaskTexture>Textures/Decals/Trails/Wheel3x3_alphamask.dds</AlphamaskTexture>
             </Material>
             <Rotation>0</Rotation>
@@ -468,8 +484,10 @@
 			<Target>GenericMaterial</Target>
 			<Source>SG_1x1_Offroad_Wheel_Left</Source>
 			<Material>
-				<DecalType>NormalMap</DecalType>
+				<DecalType>NormalColorExtMap</DecalType>
 				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
+				<ColorMetalTexture>Textures/Decals/Trails/WheelRut_cm.dds</ColorMetalTexture>
+				<ExtensionsTexture>Textures/Decals/Trails/WheelRut_add.dds</ExtensionsTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel1x1_Racing_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>180</Rotation>
@@ -525,8 +543,10 @@
 			<Target>GenericMaterial</Target>
 			<Source>SG_1x1_Offroad_Wheel_Right</Source>
 			<Material>
-				<DecalType>NormalMap</DecalType>
+				<DecalType>NormalColorExtMap</DecalType>
 				<NormalmapTexture>Textures/Decals/Trails/WheelRut6_ng.dds</NormalmapTexture>
+				<ColorMetalTexture>Textures/Decals/Trails/WheelRut_cm.dds</ColorMetalTexture>
+				<ExtensionsTexture>Textures/Decals/Trails/WheelRut_add.dds</ExtensionsTexture>
 				<AlphamaskTexture>Textures/Decals/Trails/Wheel1x1_Racing_alphamask.dds</AlphamaskTexture>
 			</Material>
 			<Rotation>0</Rotation>
