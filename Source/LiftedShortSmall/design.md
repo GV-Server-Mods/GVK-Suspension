@@ -38,4 +38,4 @@ Keen's small models differ from the large ones, so they are stretched themselves
 
 1. Lift direction and shape, from mock renders. The owner's review on 2026-12-04 fixed the direction and the 5x5 ramp; the final shape is confirmed in the in-game test.
 2. Built models: no faces missing on export; dummies and bounds read back from the `.mwm`. Done 2026-12-04.
-3. In-game test: `Docs/design/track-wheel-swap.md`, "Small grid", step 6. Passed with the damper joint fix (owner, 2026-12-04: "these look great").
+3. In-game test: passed with the damper joint fix (owner, 2026-12-04: "these look great").

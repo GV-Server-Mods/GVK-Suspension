@@ -1,6 +1,6 @@
 """Kharak Tread Mk II: blockouts of the 5x5 link, and their renders on the 5x5 track wheel.
 
-Plan: Docs/design/gvk-treads.md, "Mk II 5x5 link". Run in Blender with KharakTreadMk2.blend open (ONLY names one
+The picked link: Docs/design/gvk-treads.md, "Mk II round 3: the 5x5 link". Run in Blender with KharakTreadMk2.blend open (ONLY names one
 option, or several split by commas; without it every option is built and rendered):
     exec(open(r"...\\kt2_5x5.py").read(), {"__name__": "__main__", "ONLY": "S1"})
 

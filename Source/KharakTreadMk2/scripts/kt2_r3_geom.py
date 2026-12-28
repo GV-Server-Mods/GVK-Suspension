@@ -191,7 +191,7 @@ def knuckle_yz(n=None, whole=False):  # 8 arc steps of 10 degrees on the main mo
     the tongue. Owner, 2026-11-24, of round 2's knuckle: "the curve is hidden when the track is straight, and hides
     the split/gap when it is wrapped around a wheel"; then, drawing on the joint section: "make the tongue slice
     knuckle straight across at the center of hinge point, and add a more gradual curve that intersects with the
-    trailing plate, see green lines on my mockup" (review/seam_markup_owner_2026-11-24.png).
+    trailing plate, see green lines on my mockup".
     Its top is an arc tangent to the slice's top at the seam, curving down behind the hinge; its back is a straight
     line from the arc's end down to the plate's underside, under the front edge of the plate behind.
     Straight, it is hidden in the plate and front pad behind; bent, it fills the split, and the part behind the hinge
