@@ -1,0 +1,12 @@
+# On Linux without Proton, Pulsar gives the script a stock wheel path with / in one place and \ in another: the look must still show (hub #981)
+clear
+build r LargeBlockArmorBlock@0,0,0 LargeBlockBatteryBlock@0,1,0 Suspension3x3@1,0,0:Right,Up Suspension3x3mirrored@-1,0,0:Left,Up at=space ship noplate
+until r/Suspension attached=true looklist=true within=20
+expect */=RealWheel model~Large\WheelSuspension3x3.mwm
+wheel-slashes forward
+set r/Suspension GVK_WheelLook=1
+expect */=RealWheel model~WheelBaserunner3x3.mwm collisionmodel~WheelSuspension3x3.mwm
+expect */=RealWheelmirrored model~WheelBaserunner3x3mirrored.mwm
+set r/Suspension GVK_WheelLook=0
+expect */=RealWheel model~Large/WheelSuspension3x3.mwm
+wheel-slashes back

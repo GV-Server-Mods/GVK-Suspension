@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 
 namespace GVK.WheelLook
 {
@@ -55,9 +56,15 @@ namespace GVK.WheelLook
             return _models.TryGetValue(wheelSubtype, out models) ? models : null;
         }
 
+        /// <summary>
+        /// Compares full paths: Pulsar's native Linux build gives scripts one model as Models/x, Models\x or /home/x (#981).
+        /// </summary>
         public static bool SameModel(string a, string b)
         {
-            return string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
+            if (string.Equals(a, b, StringComparison.OrdinalIgnoreCase))
+                return true;
+            return !string.IsNullOrEmpty(a) && !string.IsNullOrEmpty(b)
+                && string.Equals(Path.GetFullPath(a), Path.GetFullPath(b), StringComparison.OrdinalIgnoreCase);
         }
 
         public static bool IsLookModel(string[] models, string model)
