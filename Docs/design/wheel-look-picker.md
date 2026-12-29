@@ -1,6 +1,6 @@
 ---
 title: Wheel look picker (players choose a wheel's look on the suspension)
-checked: 2026-12-28
+checked: 2026-12-29
 covers:
   - ModScripts/WheelLook/*.cs
   - Content/Data/EntityComponents_WheelLook.sbc
@@ -38,6 +38,7 @@ A "Wheel look" list in the suspension's terminal picks how its wheel looks: Stoc
 - Only players' games swap; a dedicated server never does.
 - The client sends the pick to the server, which checks access, saves it in mod storage and sends it to everyone; a refused player gets the old pick back. Late joiners get it with the grid. The storage GUID must be declared in `EntityComponents_WheelLook.sbc`, or the game doesn't save it.
 - The game puts the stock model back on painting, build stages, merging and grid changes and raises `OnModelRefresh`; the script applies the look again, and hooks a new wheel on attach. It never updates per frame.
+- Model paths are compared as full paths, never as raw text. On Linux without Proton, Pulsar's [linux-compat](https://github.com/CometWorks/linux-compat) gives scripts `\` paths from some calls and `/` paths from others, so a plain compare never recognised the stock wheel and no look showed (hub [#981](https://github.com/GV-Server-Mods/GVK-Settings/issues/981)).
 - The list is added only once a suspension exists: a control added earlier makes the game skip all of the block type's own controls.
 
 ## Working with Tank Tracks
@@ -117,4 +118,4 @@ Every 1x1 to 5x5 tire and the mod's own wheels leave one plain, soft rut in plac
 
 ## Tests
 
-`setk test wheel-look`, `-sizes`, `-small`, `-tracks`, `-players`, `-players-dedicated`, `-projector` (scenarios in `tests/live/scenarios/`).
+`setk test wheel-look`, `-sizes`, `-small`, `-tracks`, `-players`, `-players-dedicated`, `-projector`, `-linux-paths` (scenarios in `tests/live/scenarios/`).

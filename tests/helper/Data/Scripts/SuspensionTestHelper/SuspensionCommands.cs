@@ -234,6 +234,20 @@ namespace SETestKit
 				return controls.Count(c => c.Id == "GVK_WheelLook" && c.Visible(block)) == 1;
 			});
 
+			On("wheel-slashes", "wheel-slashes <forward|back>", "writes every wheel definition's model path with one kind of slash, as Pulsar's native Linux build does with / while a placed wheel's model reads with \\", words =>
+			{
+				bool forward = words[0] == "forward";
+				int count = 0;
+				foreach (var definition in MyDefinitionManager.Static.GetAllDefinitions().OfType<MyCubeBlockDefinition>())
+				{
+					if (definition.Model == null || !definition.Id.SubtypeName.Contains("RealWheel"))
+						continue;
+					definition.Model = forward ? definition.Model.Replace('\\', '/') : definition.Model.Replace('/', '\\');
+					count++;
+				}
+				return count + " wheel definitions changed";
+			});
+
 			On("group-check", "group-check <subtype> <icon0> <icon1> <csvBlocks>", "checks a BlockVariantGroup's icons and member order in the engine", words =>
 			{
 				MyBlockVariantGroup group;
