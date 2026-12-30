@@ -479,8 +479,8 @@ def tire_mesh(style: Style, size: Size, lod: Lod, turn: int) -> Mesh:
     return m
 
 
-def to_worn_object(m: Mesh, name: str) -> bpy.types.Object:
-    """Keen's shading for worn edges: every strip takes the light of the bigger faces beside it, and only corners near 90 degrees stay hard."""
+def to_beveled_object(m: Mesh, name: str) -> bpy.types.Object:
+    """Keen's shading for bevels: every strip takes the light of the bigger faces beside it, and only corners near 90 degrees stay hard."""
     names = sorted(set(m.materials))
     ends = m.starts[1:] + [len(m.corners)]
     me = bpy.data.meshes.new(name)
@@ -491,32 +491,36 @@ def to_worn_object(m: Mesh, name: str) -> bpy.types.Object:
     me.uv_layers.new(name="UVMap").data.foreach_set("uv", np.array(m.uvs, np.float32).ravel())
     bm = bmesh.new()
     bm.from_mesh(me)
+    strip = bm.faces.layers.int.new("bevel")
+    for f, limit in zip(bm.faces, m.limits):
+        f[strip] = limit == BEVEL or names[f.material_index] == EDGE
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=2.5e-4)
     bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=1e-4)
     bm.normal_update()
     for f in bm.faces:
         f.smooth = True
     for e in bm.edges:
-        e.smooth = len(e.link_faces) < 2 or (len(e.link_faces) == 2 and not is_hard(e, names))
-    normals = worn_normals(bm, names, m.ground)
+        e.smooth = len(e.link_faces) < 2 or (len(e.link_faces) == 2 and not is_hard(e, names, strip))
+    normals = bevel_normals(bm, names, m.ground)
+    bm.faces.layers.int.remove(bm.faces.layers.int["bevel"])
     bm.to_mesh(me)
     bm.free()
     me.normals_split_custom_set(normals)
     return bpy.data.objects.new(name, me)
 
 
-def worn_normals(bm: bmesh.types.BMesh, names: list[str], ground: Callable[[Vector], Vector] | None) -> list[Vector]:
-    """Each corner's light: the mean of the faces round it up to the hard edges, each by its share of the point. Worn strips count only where nothing else meets,
+def bevel_normals(bm: bmesh.types.BMesh, names: list[str], ground: Callable[[Vector], Vector] | None) -> list[Vector]:
+    """Each corner's light: the mean of the faces round it up to the hard edges, each by its share of the point. Bevels count only where nothing else meets,
     and where a curve runs into a flat face across the axle, the flat face's light holds, so the face stays even. The foot of a tread block takes the tyre's."""
     out: list[Vector] = []
-    worn, rubber = {i for i, n in enumerate(names) if "Scratched" in n}, {i for i, n in enumerate(names) if n == EDGE}
+    strip, rubber = bm.faces.layers.int["bevel"], {i for i, n in enumerate(names) if n == EDGE}
     for face in bm.faces:
         for loop in face.loops:
             if ground and loop.vert.is_boundary and all(f.material_index in rubber for f in loop.vert.link_faces):
                 out.append(ground(loop.vert.co))
                 continue
             fan = smooth_fan(loop)
-            plain = [near for near in fan if near.face.material_index not in worn] or fan
+            plain = [near for near in fan if not near.face[strip]] or fan
             plain = [near for near in plain if abs(near.face.normal.z) > 0.99999] or plain
             out.append(sum((near.face.normal * near.calc_angle() for near in plain), Vector()).normalized())
     even_seams(bm, rubber, out)
@@ -553,10 +557,10 @@ def smooth_fan(loop: bmesh.types.BMLoop) -> list[bmesh.types.BMLoop]:
     return [at[f] for f in fan]
 
 
-def is_hard(edge: bmesh.types.BMEdge, names: list[str]) -> bool:
+def is_hard(edge: bmesh.types.BMEdge, names: list[str], strip: bmesh.types.BMLayerItem) -> bool:
     a, b = edge.link_faces
     materials = [names[f.material_index] for f in (a, b)]
-    if all(n.startswith("Painted") for n in materials):
+    if all(n.startswith("Painted") for n in materials) and not (a[strip] or b[strip]):
         flat = sorted(abs(f.normal.z) for f in (a, b))
         if flat[1] > 0.99999 > 0.97 > flat[0]:                          # flat disc and hub faces keep their own light
             return True
@@ -574,8 +578,8 @@ class Look:
     stage: str = ""                     # "_BS1" and up: a build stage, the same for both sides
 
 
-LOOKS = [Look(s.name, s.lods, partial(tire_mesh, s)) for s in (BASERUNNER, LAV)] + [Look("Mecanum", LODS, mecanum_mesh), Look("Monster", monster.LODS, partial(monster.monster_mesh, small=OPT.small), to_worn_object)]
-STAGES = [Look("Monster", monster.LODS, partial(monster.monster_mesh, stage=s, small=OPT.small), to_worn_object, "_BS%d" % (i + 1)) for i, s in enumerate(monster.STAGES)]
+LOOKS = [Look(s.name, s.lods, partial(tire_mesh, s)) for s in (BASERUNNER, LAV)] + [Look("Mecanum", LODS, mecanum_mesh), Look("Monster", monster.LODS, partial(monster.monster_mesh, small=OPT.small), to_beveled_object)]
+STAGES = [Look("Monster", monster.LODS, partial(monster.monster_mesh, stage=s, small=OPT.small), to_beveled_object, "_BS%d" % (i + 1)) for i, s in enumerate(monster.STAGES)]
 
 
 def collision_radius(size: Size) -> float:

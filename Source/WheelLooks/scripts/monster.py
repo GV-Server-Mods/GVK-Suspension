@@ -12,11 +12,10 @@ import numpy as np
 from mathutils import Vector
 from mathutils.geometry import tessellate_polygon
 
-from parts import DARK, EDGE, MOUNT, PAINT, RUBBER, STEEL, TAU, UV_PER_M, WALL, Mesh, Size, planar_uv
+from parts import BEVEL, DARK, EDGE, MOUNT, PAINT, RUBBER, STEEL, TAU, UV_PER_M, WALL, Mesh, Size, planar_uv
 
 UV = tuple[float, float]
 Outline = list[tuple[float, float]]             # (radius, distance out along the axle)
-PAINT_WORN, DARK_WORN, MOUNT_WORN = "PaintedMetalScratched_Colorable", "PaintedMetalScratched_VeryDark", "PaintedMetalScratched_Darker"
 
 GAME_R = 9.02                                   # the 7x7's radius, which the rim's measures are for
 RIM_IN = 0.461                                  # metres the lip and barrel moved in on the 7x7: the owner's "whole rim 10% smaller"
@@ -28,7 +27,7 @@ FOOT_SLOPE = math.tan(math.radians(57.5))       # the bevel at a block's foot: h
 FOOT_LONG = math.hypot(1, FOOT_SLOPE)           # its width for each metre it climbs
 FOOT_WIDTH = 0.95                               # share of the top bevel's
 SINK, FOOT_SINK = 0.030, 0.0003                 # how far a plain wall and a bevelled foot end under the tyre
-WORN_METAL = 0.017                              # metres: the worn strip on metal edges
+METAL_BEVEL = 0.017                             # metres across the bevel on metal edges
 SPOKE = 0.40                                    # the metal between two windows, metres on the 7x7
 TAIL = 0.014                                    # the bars' last stretch, which slips under the skin so no lip shows
 RUBBER_SEAM = 0.047                             # the row where dry and smooth rubber are the same picture
@@ -71,7 +70,7 @@ class MonsterLod:
     bar: int                # pieces along a bar on the tread, then down the shoulder
     run: int
     cut: bool               # bevels on the tread blocks
-    worn: bool              # worn strips on metal edges
+    fine: bool              # bevels on metal edges
     folds: bool             # turn the texture back at its repeats, so none shows as a line
     corner: int             # pieces round a window's corner; 0: square
     share: float            # rim sides, share of the close-up wheel's
@@ -162,7 +161,7 @@ class Tread:
     """The bars' path, width and height.
 
     Seen from the front a bar is straight, so its angle round the tyre comes from a flat cut through it. Its top keeps
-    one height to the shoulder's hard corner, then runs straight down and meets the sidewall at a tangent."""
+    one height to the shoulder's hard corner, then turns, runs straight toward the axle and meets the sidewall at a tangent."""
 
     def __init__(self, skin: Skin, spec: Spec, half: float) -> None:
         self.skin, self.spec = skin, spec
@@ -210,10 +209,18 @@ class Tread:
         self.corner = root(lambda s: self.fall(s) - self.height, rough, self.foot)
 
     def angle(self, s: float) -> float:
-        return float(np.interp(s, self.places, self.angles))
+        return float(np.interp(min(s, self.corner), self.places, self.angles))
 
     def slant(self, s: float) -> float:
-        return math.atan(float(np.interp(s, self.places, self.slants)))
+        return math.atan(float(np.interp(s, self.places, self.slants))) if s <= self.corner else 0.0
+
+    def top_half(self, s: float) -> float:
+        """Half a bar's top. Below the corner its sloped sides run on as flat planes, so its face opens as far as they do (owner, 2026-12-30)."""
+        if s > self.corner:
+            normal = np.array(self.skin.normal(self.corner))
+            tops = [np.array(self.skin.at(at)) + self.tall(at) * np.array(self.skin.normal(at)) for at in (self.corner, s)]
+            return self.top_half(self.corner) / math.cos(self.slant(self.corner)) + WALL_SLOPE * float((tops[0] - tops[1]) @ normal)
+        return self.half_width(s) - WALL_SLOPE * 0.16 * min(self.half_width(s), self.height)
 
     def tall(self, s: float) -> float:
         if s <= self.corner:
@@ -237,7 +244,7 @@ class Wheel:
         self.spec = SPECS[self.size.name]
         self.radius, self.half = self.size.radius, self.size.half_width / self.size.radius
         self.scale = self.radius / GAME_R
-        self.worn_metal = WORN_METAL * min(1.0, self.radius / 3.861)        # it keeps its real width down to the 3x3
+        self.metal_bevel = METAL_BEVEL * min(1.0, self.radius / 3.861)        # it keeps its real width down to the 3x3
         self.bevel = self.spec.bevel / self.radius
         self.chamfer = self.bevel / math.sqrt(2)            # how far a 45-degree one cuts into its edge
         self.skin = Skin(self.half - 0.044)
@@ -258,27 +265,27 @@ class Wheel:
         normal = self.skin.place(*self.ground.spot(spot))[1]
         return Vector((normal.x, normal.y * self.turn, normal.z))
 
-    def rubber(self, points: list[Vector], material: str, uvs: list[UV]) -> None:
-        """A face of the tyre in tyre radii. It looks away from the middle of the rubber."""
+    def rubber(self, points: list[Vector], material: str, uvs: list[UV], bevel: bool = False, toward: Vector | None = None) -> None:
+        """A face of the tyre in tyre radii. It looks toward the given way, or else away from the middle of the rubber."""
         for piece in fold(points, uvs) if self.lod.folds else [(points, uvs)]:
-            self._rubber(*piece, material)
+            way = toward or self._outward(piece[0])
+            spots = [(p.x * self.radius, p.y * self.radius * self.turn, p.z * self.radius) for p in piece[0]]
+            self.metal(spots, material, (way.x, way.y * self.turn, way.z), piece[1], bevel)
 
-    def _rubber(self, points: list[Vector], uvs: list[UV], material: str) -> None:
+    def _outward(self, points: list[Vector]) -> Vector:
         middle = sum(points, Vector()) / len(points)
-        out = Vector((middle.x, middle.y, 0)).normalized() * CROWN
-        toward = middle - out
-        toward.z -= max(-0.28, min(0.28, toward.z))
-        spots = [(p.x * self.radius, p.y * self.radius * self.turn, p.z * self.radius) for p in points]
-        self.metal(spots, material, (toward.x, toward.y * self.turn, toward.z), uvs)
+        out = middle - Vector((middle.x, middle.y, 0)).normalized() * CROWN
+        out.z -= max(-0.28, min(0.28, out.z))
+        return out
 
-    def metal(self, points: list[tuple[float, float, float]], material: str, toward: tuple[float, float, float], uvs: list[UV] | None = None) -> None:
+    def metal(self, points: list[tuple[float, float, float]], material: str, toward: tuple[float, float, float], uvs: list[UV] | None = None, bevel: bool = False) -> None:
         """A face in metres that must look toward the given way."""
         uvs = uvs or planar_uv(points)
         p = np.array(points)
         looks = np.cross(p - p[0], np.roll(p, -1, 0) - p[0]).sum(0)
         if looks @ np.array(toward) < 0:
             points, uvs = points[::-1], uvs[::-1]
-        self.mesh.face([(x, y, z + self.size.middle) for x, y, z in points], material, uvs)
+        self.mesh.face([(x, y, z + self.size.middle) for x, y, z in points], material, uvs, limit=BEVEL if bevel else 38.0)
 
 
 class Texture:
@@ -482,16 +489,19 @@ class Block:
         self.bevel, self.chamfer = (self.wheel.bevel, self.wheel.chamfer) if self.wheel.lod.cut else (0.0, 0.0)
         self.sides = [[self._side(i, j) for j in (0, self.last)] for i in range(len(self.rows))]
 
-    def _along(self, i: int, j: int) -> Vector:
-        return self.rows[min(i + 1, len(self.rows) - 1)].points[j] - self.rows[max(i - 1, 0)].points[j]
+    def _ways(self, i: int, j: int) -> list[Vector]:
+        """The edge's way before and after a row. The shoulder corner's two rows share theirs, so the wall turns there as one."""
+        first, second = (self.corner, self.corner + 1) if i in (self.corner, self.corner + 1) and self.corner > 0 else (i, i)
+        pairs = [(a, b) for a, b in ((first - 1, first), (second, second + 1)) if a >= 0 and b < len(self.rows)]
+        return [self.rows[b].points[j] - self.rows[a].points[j] for a, b in pairs]
 
     def _side(self, i: int, j: int) -> Column:
         row = self.rows[i]
-        normal, along = row.normals[j], self._along(i, j)
-        out = normal.cross(along - normal * along.dot(normal)).normalized()
-        if out.dot(row.points[j] - row.middle) < 0:
-            out = -out
-        return Column(row.top(j), normal, out, row.heights[j])
+        normal, outs = row.normals[j], list[Vector]()
+        for way in self._ways(i, j):
+            out = normal.cross(way - normal * way.dot(normal)).normalized()
+            outs.append(-out if out.dot(row.points[j] - row.middle) < 0 else out)
+        return Column(row.top(j), normal, (outs[0] + outs[-1]) / (1 + outs[0].dot(outs[-1])), row.heights[j])
 
     def uv(self, i: int, j: int, piece: int) -> UV:
         return self.rows[i].top_uvs[j] if piece < self.bend else self.rows[i].skin_uvs[j]
@@ -516,16 +526,18 @@ class Block:
             edge = self.bevel and (j in (0, self.last - 1) or i == self.corner)
             self._face([(a.top(j), self.uv(i, j, i)), (a.top(j + 1), self.uv(i, j + 1, i)), (b.top(j + 1), self.uv(i + 1, j + 1, i)), (b.top(j), self.uv(i + 1, j, i))], EDGE if edge else RUBBER)
         for side in (0, 1):
-            self._wall(self.side(i, side, i), self.side(i + 1, side, i))
+            self._wall(self.side(i, side, i), self.side(i + 1, side, i), turns=i == self.corner)
 
-    def _face(self, corners: list[tuple[Vector, UV]], material: str) -> None:
-        self.wheel.rubber([p for p, _ in corners], material, [uv for _, uv in corners])
+    def _face(self, corners: list[tuple[Vector, UV]], material: str, bevel: bool = False, toward: Vector | None = None) -> None:
+        self.wheel.rubber([p for p, _ in corners], material, [uv for _, uv in corners], bevel, toward)
 
-    def _wall(self, a: Column, b: Column, material: str = WALL) -> None:
-        """The wall between two columns. Its foot bevel bends wherever the tyre's faces do, so it runs along them as one even line."""
+    def _wall(self, a: Column, b: Column, material: str = WALL, turns: bool = False) -> None:
+        """The wall between two columns. Its foot bevel bends wherever the tyre's faces do, so it runs along them as one even line.
+        turns: the strip where the wall rounds the shoulder corner, so the flat walls beside it keep their own light."""
         first, second = (a.top, a.uv), (b.top, b.uv)
+        out = a.out + a.beside + b.out + b.beside
         if not self.bevel:
-            self._face([first, second, b.plain_end(), a.plain_end()], material)
+            self._face([first, second, b.plain_end(), a.plain_end()], material, toward=out)
             return
         ground = self.wheel.ground
         ends = a.foot(ground, self.bevel), b.foot(ground, self.bevel)
@@ -533,9 +545,9 @@ class Block:
         feet = [ends[0], *(a.toward(b, share).foot(ground, self.bevel) for share in shares), ends[1]]
         middle = len(feet) // 2
         for i, (one, two) in enumerate(zip(feet, feet[1:])):
-            self._face([first if i < middle else second, one[0], two[0]], material)
-            self._face([one[0], two[0], two[1], one[1]], EDGE)
-        self._face([first, second, feet[middle][0]], material)
+            self._face([first if i < middle else second, one[0], two[0]], material, turns, out)
+            self._face([one[0], two[0], two[1], one[1]], EDGE, toward=out + a.normal + b.normal)
+        self._face([first, second, feet[middle][0]], material, turns, out)
 
     def _end(self, i: int, inward: int) -> None:
         """The wall across a block's end, with its bevels and the two corners."""
@@ -585,9 +597,9 @@ def bar_row(w: Wheel, s: float, turned: float, side: int, middle: float) -> tupl
     tread, low = w.tread, 6e-4
     height = max(low, tread.tall(s))
     chamfer = min(w.chamfer, 0.45 * height)
-    half = tread.half_width(s) - WALL_SLOPE * (0.16 * min(tread.half_width(s), height) - chamfer)
-    edge = half - WALL_SLOPE * chamfer
-    offsets = [-half, -half + chamfer, *([0.0] if w.lod.worn else []), half - chamfer, half] if w.lod.cut else [-edge, edge]
+    edge = tread.top_half(s)
+    half = edge + WALL_SLOPE * chamfer
+    offsets = [-half, -half + chamfer, *([0.0] if w.lod.fine else []), half - chamfer, half] if w.lod.cut else [-edge, edge]
     row, spots = Row([], [], [], []), []
     for j, x in enumerate(offsets):
         at = s - turned * x * math.sin(tread.slant(s))
@@ -675,7 +687,7 @@ def add_ejector(w: Wheel, side: int, middle: float, look: np.random.Generator) -
     chamfer = w.chamfer
     half = 0.040 * w.spec.bar_width - WALL_SLOPE * (top - chamfer)
     grown = (top - chamfer) * (1 - WALL_SLOPE)
-    places = np.linspace(0.44 * tread.turn, 0.82 * tread.turn, 4 if w.lod.worn else 3 if w.lod.cut else 2)
+    places = np.linspace(0.44 * tread.turn, 0.82 * tread.turn, 4 if w.lod.fine else 3 if w.lod.cut else 2)
     places[0] -= 0.9 * grown
     places[-1] += 0.9 * grown
     centres = [w.skin.place(side * s, middle + tread.angle(s)) for s in places]
@@ -692,47 +704,37 @@ def add_ejector(w: Wheel, side: int, middle: float, look: np.random.Generator) -
 
 # ---- wheel ----------------------------------------------------------------
 
-@dataclass(frozen=True)
-class Finish:
-    material: str
-    worn: str
-
-
-PAINTED, BLACK, MOUNTING = Finish(PAINT, PAINT_WORN), Finish(DARK, DARK_WORN), Finish(MOUNT, MOUNT_WORN)
-
-
 @dataclass
 class Turned:
     """An outline spun round the axle, in metres. Open air is on its right, going along it with radius to the right and height up."""
     outline: Outline
-    finish: Finish
+    material: str
     sides: int
     facing: int = 1         # -1: turned over, for the suspension's side
 
-    def strips(self, worn: float) -> list[tuple[np.ndarray, bool]]:
-        """The outline with a 45-degree strip across each hard corner, and whether a worn one starts at each point."""
+    def strips(self, bevel: float) -> list[tuple[np.ndarray, bool]]:
+        """The outline with a 45-degree bevel across each hard corner, and whether an outer corner's starts at each point."""
         points = [np.array(p, float) for p in self.outline]
         out: list[tuple[np.ndarray, bool]] = [(points[0], False)]
         for a, b, c in zip(points, points[1:], points[2:]):
             before, after = np.linalg.norm(b - a), np.linalg.norm(c - b)
             u, v = (b - a) / before, (c - b) / after
             bend = math.acos(max(-1.0, min(1.0, float(u @ v))))
-            if bend < math.radians(28) or not worn:
+            if bend < math.radians(28) or not bevel:
                 out.append((b, False))
                 continue
-            cut = min(worn / (2 * math.cos(bend / 2)), 0.35 * before, 0.35 * after)
+            cut = min(bevel / (2 * math.cos(bend / 2)), 0.35 * before, 0.35 * after)
             outer = u[0] * v[1] - u[1] * v[0] > 0
             out += [(b - u * cut, bool(outer)), (b + v * cut, False)]
         return out + [(points[-1], False)]
 
     def add(self, w: Wheel) -> None:
-        worn = w.worn_metal if w.lod.worn else 0.0
-        line = self.strips(worn)
+        line = self.strips(w.metal_bevel if w.lod.fine else 0.0)
         for (a, edge), (b, _) in zip(line, line[1:]):
             if math.dist(a, b) > 1e-6:
-                self._ring(w, a, b, self.finish.worn if edge else self.finish.material)
+                self._ring(w, a, b, edge)
 
-    def _ring(self, w: Wheel, a: np.ndarray, b: np.ndarray, material: str) -> None:
+    def _ring(self, w: Wheel, a: np.ndarray, b: np.ndarray, bevel: bool) -> None:
         long = math.dist(a, b)
         nr, nz = (b[1] - a[1]) / long, -(b[0] - a[0]) / long
         repeats = max(1, round(TAU * max(a[0], b[0]) * UV_PER_M))
@@ -743,7 +745,7 @@ class Turned:
             points = [(p[0] * math.cos(t), p[0] * math.sin(t), p[1] * self.facing) for p, t in corners]
             uvs = [(x * UV_PER_M, y * UV_PER_M) for x, y, _ in points] if abs(nz) > 0.6 else [(t / TAU * repeats, p[1] * UV_PER_M) for p, t in corners]
             middle = (t0 + t1) / 2
-            w.metal(points, material, (nr * math.cos(middle), nr * math.sin(middle), nz * self.facing), uvs)
+            w.metal(points, self.material, (nr * math.cos(middle), nr * math.sin(middle), nz * self.facing), uvs, bevel)
 
 
 @dataclass
@@ -788,7 +790,7 @@ def window(w: Wheel, wider: float) -> list[tuple[float, float]]:
 def disc_edge(w: Wheel) -> float:
     """Radius where the barrel's curve meets the spoke face: as near the windows as it goes without cutting into them."""
     step, reach = TAU / w.sides, 0.0
-    for x, y in window(w, w.worn_metal / math.sqrt(2)):
+    for x, y in window(w, w.metal_bevel / math.sqrt(2)):
         off = abs(math.atan2(y, x)) % step - step / 2           # the edge is a polygon, nearer the axle between corners
         reach = max(reach, math.hypot(x, y) * math.cos(off) / math.cos(step / 2))
     return reach + 0.04 * w.scale
@@ -801,7 +803,7 @@ def turned_by(point: tuple[float, float], angle: float) -> tuple[float, float]:
 def add_disc(w: Wheel, at: Heights, side: int, edge: float) -> None:
     """One flat face of the wheel with its windows. Both faces' window walls meet halfway, so you see through."""
     k, count = w.scale * RIM_GROW, w.sides // w.spec.windows
-    chamfer = w.worn_metal / math.sqrt(2) if w.lod.worn else 0.0
+    chamfer = w.metal_bevel / math.sqrt(2) if w.lod.fine else 0.0
     inner, outer = window(w, 0.0), window(w, chamfer)
     top, low = side * at.disc, side * (at.disc - chamfer)
     for i in range(w.spec.windows):
@@ -819,7 +821,7 @@ def add_disc(w: Wheel, at: Heights, side: int, edge: float) -> None:
             into = np.array(middle) - (np.array(a[j]) + np.array(a[n])) / 2
             into = into / np.linalg.norm(into)
             if chamfer:
-                w.metal([(*b[j], top), (*b[n], top), (*a[n], low), (*a[j], low)], PAINT_WORN, (*into, side))
+                w.metal([(*b[j], top), (*b[n], top), (*a[n], low), (*a[j], low)], PAINT, (*into, side), bevel=True)
             w.metal([(*a[j], low), (*a[n], low), (*a[n], 0), (*a[j], 0)], DARK, (*into, 0))
 
 
@@ -900,13 +902,13 @@ def rim_outline(w: Wheel, at: Heights) -> Rim:
         return Rim(lip, [lip[-1], (2.36 * RIM_GROW * k, at.disc)], [(wall * k, 0), p(wall, 0.40), lip[0]])
     out, inner = edge + SHEET, edge - SHEET
     rolled = [p(out, 0.60), p(out, 0.957), p(inner, 0.957)] if w.lod.lip > 1 else [p(out, 0.60), p(edge, 0.957)]
-    foot = Bend(p(inner, step + 0.080), p(inner, step), p(inner - 0.078, step))
-    top = Bend(p(wall + 0.125, step), p(wall + 0.010, step), p(wall + 0.004, step - 0.289))
+    foot = Bend(p(inner, step + 0.115), p(inner, step), p(inner - 0.115, step))
+    top = Bend(p(wall + 0.170, step), p(wall + 0.010, step), p(wall + 0.004, step - 0.289))
     lip = rolled + foot.points(max(1, w.lod.lip - 2)) + top.points(w.lod.lip)
     face, curve = disc_edge(w), 0.95 * k
-    low, ledge = -0.92, wall - 0.40
-    bends = [Bend(p(wall, low + 0.36), p(wall, low), p(wall - 0.21, low)),
-             Bend(p(ledge + 0.19, low), p(ledge, low), p(ledge, low - 0.36))]
+    low, ledge, lean = -0.92, wall - 0.40, 0.07             # the step's ledge leans a little, which leaves its two bends more room
+    bends = [Bend(p(wall, low + lean + 0.40), p(wall, low + lean), p(wall - 0.20, low)),
+             Bend(p(wall - 0.20, low), p(ledge, low - lean), p(ledge, low - lean - 0.40))]
     last = Bend(((ledge - 0.03) * k, at.disc + curve), ((ledge - 0.03) * k, at.disc), (face, at.disc))
     first, second = (bend.even(w.lod.lip) for bend in bends)
     barrel = first + (second[1:] if w.lod.lip > 1 else second)              # the step's two bends meet in one point
@@ -923,15 +925,15 @@ def add_face(w: Wheel, at: Heights, side: int, stage: Stage) -> None:
     if stage.rim:
         rim = rim_outline(w, at)
         for outline in (rim.lip, rim.barrel) if stage.tyre else (rim.lip, rim.barrel, rim.back):
-            Turned(outline, PAINTED, w.sides, side).add(w)
+            Turned(outline, PAINT, w.sides, side).add(w)
     else:
-        Turned([(edge, 0), (edge, at.disc)], PAINTED, w.sides, side).add(w)
+        Turned([(edge, 0), (edge, at.disc)], PAINT, w.sides, side).add(w)
     if not w.lod.windows:
         add_far_disc(w, at, side)
         return
     add_disc(w, at, side, edge)
     hub = [(1.08 * r, at.disc - .02 * min(1.0, k * 2)), (1.08 * r, at.hub - .12 * k), (.96 * r, at.hub), (.50 * r, at.hub)]
-    Turned(hub, PAINTED, round(1.25 * w.lod.round_parts), side).add(w)
+    Turned(hub, PAINT, round(1.25 * w.lod.round_parts), side).add(w)
 
 
 def add_outer_parts(w: Wheel, at: Heights) -> None:
@@ -940,7 +942,7 @@ def add_outer_parts(w: Wheel, at: Heights) -> None:
         return
     k, r = w.scale, w.scale * RIM_GROW
     top, under = at.hub + .26 * k, at.hub - .02 * min(1.0, k * 2)
-    Turned([(.62 * r, under), (.62 * r, top - .08 * k), (.54 * r, top), (0, top)], BLACK, w.lod.round_parts).add(w)
+    Turned([(.62 * r, under), (.62 * r, top - .08 * k), (.54 * r, top), (0, top)], DARK, w.lod.round_parts).add(w)
     if w.lod.nuts == "none":
         return
     for i in range(w.spec.nuts):
@@ -982,13 +984,13 @@ def add_axle(w: Wheel, at: Heights, axle: Axle) -> None:
     e = axle.wide / .26
     attach = w.size.middle - w.size.dummy
     if not w.lod.windows:
-        Turned([(tube, at.disc), (tube, attach)], PAINTED, w.lod.round_parts, -1).add(w)
+        Turned([(tube, at.disc), (tube, attach)], PAINT, w.lod.round_parts, -1).add(w)
         return
-    parts = [([(tube, at.hub - .02), (tube, attach - axle.collar - .26 * e)], PAINTED),
-             ([(tube - .02, attach - axle.collar - .28 * e), (tube + .14 * k, attach - axle.collar - .28 * e), (tube + .14 * k, attach - axle.collar), (axle.neck, attach - axle.collar)], BLACK),
-             ([(axle.neck, attach - axle.collar - .02 * e)] + [(r, attach - out) for r, out in axle.end[::-1]], MOUNTING)]
-    for outline, finish in parts:
-        Turned(outline, finish, w.lod.round_parts, -1).add(w)
+    parts = [([(tube, at.hub - .02), (tube, attach - axle.collar - .26 * e)], PAINT),
+             ([(tube - .02, attach - axle.collar - .28 * e), (tube + .14 * k, attach - axle.collar - .28 * e), (tube + .14 * k, attach - axle.collar), (axle.neck, attach - axle.collar)], DARK),
+             ([(axle.neck, attach - axle.collar - .02 * e)] + [(r, attach - out) for r, out in axle.end[::-1]], MOUNT)]
+    for outline, material in parts:
+        Turned(outline, material, w.lod.round_parts, -1).add(w)
 
 
 def fit(size: Size) -> Size:
