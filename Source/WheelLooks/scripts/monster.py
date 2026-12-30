@@ -664,11 +664,20 @@ def window(w: Wheel, wider: float) -> list[tuple[float, float]]:
     return out
 
 
+def disc_edge(w: Wheel) -> float:
+    """Radius where the barrel's curve meets the spoke face: as near the windows as it goes without cutting into them."""
+    step, reach = TAU / w.sides, 0.0
+    for x, y in window(w, w.worn_metal / math.sqrt(2)):
+        off = abs(math.atan2(y, x)) % step - step / 2           # the edge is a polygon, nearer the axle between corners
+        reach = max(reach, math.hypot(x, y) * math.cos(off) / math.cos(step / 2))
+    return reach + 0.04 * w.scale
+
+
 def turned_by(point: tuple[float, float], angle: float) -> tuple[float, float]:
     return point[0] * math.cos(angle) - point[1] * math.sin(angle), point[0] * math.sin(angle) + point[1] * math.cos(angle)
 
 
-def add_disc(w: Wheel, at: Heights, side: int) -> None:
+def add_disc(w: Wheel, at: Heights, side: int, edge: float) -> None:
     """One flat face of the wheel with its windows. Both faces' window walls meet halfway, so you see through."""
     k, count = w.scale * RIM_GROW, w.sides // w.spec.windows
     chamfer = w.worn_metal / math.sqrt(2) if w.lod.worn else 0.0
@@ -676,7 +685,7 @@ def add_disc(w: Wheel, at: Heights, side: int) -> None:
     top, low = side * at.disc, side * (at.disc - chamfer)
     for i in range(w.spec.windows):
         angle = TAU * (i + .5) / w.spec.windows
-        arcs = [[(r * k * math.cos(t), r * k * math.sin(t)) for t in (angle + TAU * (j - count / 2) / w.sides for j in range(count + 1))] for r in (2.60, 1.00)]
+        arcs = [[(r * math.cos(t), r * math.sin(t)) for t in (angle + TAU * (j - count / 2) / w.sides for j in range(count + 1))] for r in (edge, 1.00 * k)]
         sector = arcs[0] + arcs[1][::-1]
         a, b = [turned_by(p, angle) for p in inner], [turned_by(p, angle) for p in outer]
         corners = sector + b
@@ -757,19 +766,18 @@ def rim_outline(w: Wheel, at: Heights) -> Rim:
     foot = Bend(p(inner, step + 0.080), p(inner, step), p(inner - 0.078, step))
     top = Bend(p(wall + 0.125, step), p(wall + 0.010, step), p(wall + 0.004, step - 0.289))
     lip = rolled + foot.points(max(1, w.lod.lip - 2)) + top.points(w.lod.lip)
-    face = 2.60 * RIM_GROW
-    if w.spec.big:      # a step halfway, then round into the spoke face
+    face, curve = disc_edge(w), 0.95 * k
+    if w.spec.big:      # a step halfway, then one big curve into the spoke face
         low = -0.95 + SHEET
         bends = [Bend(p(wall, -0.42), p(wall, low), p(3.978 - SHEET, low)),
-                 Bend(p(3.74, low), p(3.51, low), p(3.51, low - 0.26)),
-                 Bend((3.48 * k, at.disc + .55 * k), (3.48 * k, at.disc), (face * k, at.disc))]
+                 Bend(p(3.74, low), p(3.51, low), p(3.51, low - 0.26))]
+        last = Bend((3.48 * k, at.disc + curve), (3.48 * k, at.disc), (face, at.disc))
     else:
         slant = (wall - 3.43) * k / (at.bead - .95 * k - at.disc)
-        bends = [Bend(p(wall, -0.42), p(wall, -0.95), (wall * k - 0.52 * k * slant, at.bead - 1.47 * k)),
-                 Bend((3.43 * k + 0.55 * k * slant, at.disc + .55 * k), (3.43 * k, at.disc), (face * k, at.disc))]
+        bends = [Bend(p(wall, -0.42), p(wall, -0.95), (wall * k - 0.52 * k * slant, at.bead - 1.47 * k))]
+        last = Bend((3.43 * k + curve * slant, at.disc + curve), (3.43 * k, at.disc), (face, at.disc))
     barrel = [point for bend in bends for point in bend.points(w.lod.lip)]
-    if w.lod.lip == 1:
-        barrel.append((face * k, at.disc))
+    barrel += last.points(w.lod.lip) if w.lod.lip > 1 else [last.start, last.end]
     behind = p(wall + 2 * SHEET, 0.60)
     back = [(behind[0], 0), behind, rolled[0]]
     return Rim(lip, [lip[-1], *barrel], back)
@@ -778,17 +786,17 @@ def rim_outline(w: Wheel, at: Heights) -> Rim:
 def add_face(w: Wheel, at: Heights, side: int, stage: Stage) -> None:
     """One side of the wheel, the same shapes on both."""
     k, r = w.scale, w.scale * RIM_GROW
+    edge = (disc_edge(w) if stage.rim else 2.60 * r) if w.lod.windows else 2.36 * r
     if stage.rim:
         rim = rim_outline(w, at)
         for outline in (rim.lip, rim.barrel) if stage.tyre else (rim.lip, rim.barrel, rim.back):
             Turned(outline, PAINTED, w.sides, side).add(w)
     else:
-        edge = 2.60 * r if w.lod.windows else 2.36 * r
         Turned([(edge, 0), (edge, at.disc)], PAINTED, w.sides, side).add(w)
     if not w.lod.windows:
         add_far_disc(w, at, side)
         return
-    add_disc(w, at, side)
+    add_disc(w, at, side, edge)
     hub = [(1.08 * r, at.disc - .02 * min(1.0, k * 2)), (1.08 * r, at.hub - .12 * k), (.96 * r, at.hub), (.50 * r, at.hub)]
     Turned(hub, PAINTED, round(1.25 * w.lod.round_parts), side).add(w)
 

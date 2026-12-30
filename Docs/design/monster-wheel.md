@@ -1,6 +1,6 @@
 ---
 title: Monster truck tire (the 7x7 wheel, and a look on every other size)
-checked: 2026-12-29
+checked: 2026-12-30
 covers:
   - Source/WheelLooks/scripts/monster.py
   - Source/WheelLooks/*Monster-*.blend
@@ -40,7 +40,7 @@ A round balloon tire with straight worn bars on a plain windowed wheel, in the b
 
 - **Bigger wheels get more of the same shapes**, not bigger or new ones. 3x3 and smaller have a little less detail.
 - **Tire:** the tread and sidewall are one round curve. Bars are straight seen from the front, keep one height to a hard shoulder corner, then run down into the sidewall at a tangent; their walls slope 25 degrees. Keen's rubber, with worn edges. The 7x7 has the 5x5's bar count and proportions (owner: "it should have the same qty as 5x5"), at 85% height.
-- **Rim:** a J lip on both faces (owner: "I want a J lip rather than a bead lock looking rim"): the barrel sweeps into an upright wall, steps out flat over the tire's bead and turns up again at its edge, never curling back down. It takes the grid's paint. On 5x5 and 7x7 the barrel has a step. The barrel rounds into the spoke face.
+- **Rim:** a J lip on both faces (owner: "I want a J lip rather than a bead lock looking rim"): the barrel sweeps into an upright wall, steps out flat over the tire's bead and turns up again at its edge, never curling back down. It takes the grid's paint. On 5x5 and 7x7 the barrel has a step. One big curve takes the barrel into the spoke face and ends just outside the windows, on both faces (owner: "Bigger curve, up close to the windows").
 - **Middle:** spokes of one width, one hub, one cap. The arm side has no nuts or cap: a plain axle with one collar.
 - Extra width goes outward, so the arm side stays where Keen's is. The 1x1 also sits 0.10 m farther out, and its collar is slimmer than Keen's axle, or it hits the arm's joint.
 
