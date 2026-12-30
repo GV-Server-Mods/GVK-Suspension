@@ -540,6 +540,8 @@ def is_hard(edge: bmesh.types.BMEdge, names: list[str]) -> bool:
         flat = sorted(abs(f.normal.z) for f in (a, b))
         if flat[1] > 0.99999 > 0.97 > flat[0]:                          # flat disc and hub faces keep their own light
             return True
+    if materials.count(EDGE) == 1 and all(n in (RUBBER, WALL, EDGE) for n in materials):
+        return True                                                     # a tread chamfer is a flat face of its own, not a fade
     bend = math.degrees(edge.calc_face_angle(0))
     return bend > 62 or (bend > 27 and materials[0] == materials[1] and materials[0] in (RUBBER, WALL, EDGE, STEEL))
 
