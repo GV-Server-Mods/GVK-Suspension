@@ -18,10 +18,10 @@ C = Matrix(((1, 0, 0), (0, 0, -1), (0, 1, 0)))      # mwm (+Y up, -Z forward) ->
 ICONS = {
     "3x3_Lifted_Suspension": ("large", "LG_3x3_Lifted_Suspension_ZANTULO", "WheelSuspension3x3_Large"),
     "5x5_Lifted_Suspension": ("large", "LG_5x5_Lifted_Suspension_ZANTULO", "WheelSuspension5x5_Large"),
-    "1x1_Lifted_Suspension": ("small", "SG_1x1_Lifted_Suspension_ZANTULO", "WheelSuspension1x1_Small"),
+    "1x1_Lifted_Suspension": ("small", "SG_3x3_Lifted_Suspension_ZANTULO", "WheelSuspension1x1_Small"),
     "3x3_Lifted_Offroad_Suspension": ("large", "LG_3x3_Lifted_Suspension_ZANTULO", "WheelSuspension3x3_Racing_Large"),
     "5x5_Lifted_Offroad_Suspension": ("large", "LG_5x5_Lifted_Suspension_ZANTULO", "WheelSuspension5x5_Racing_Large"),
-    "1x1_Lifted_Offroad_Suspension": ("small", "SG_1x1_Lifted_Suspension_ZANTULO", "WheelSuspension1x1_Racing_Small"),
+    "1x1_Lifted_Offroad_Suspension": ("small", "SG_3x3_Lifted_Suspension_ZANTULO", "WheelSuspension1x1_Racing_Small"),
     "1x1_Lifted_Short_Track_Suspension": ("large", "LiftedMotorSuspensionCompact", "TankWheel1x1"),
     "2x2_Lifted_Short_Track_Suspension": ("large", "LiftedMotorSuspensionCompact", "TankWheel2x2"),
     "3x3_Lifted_Short_Track_Suspension": ("large", "LiftedMotorSuspensionCompact", "TankWheel3x3"),
