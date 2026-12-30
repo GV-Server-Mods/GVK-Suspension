@@ -768,10 +768,10 @@ def rim_outline(w: Wheel, at: Heights) -> Rim:
     lip = rolled + foot.points(max(1, w.lod.lip - 2)) + top.points(w.lod.lip)
     face, curve = disc_edge(w), 0.95 * k
     if w.spec.big:      # a step halfway, then one big curve into the spoke face
-        low = -0.95 + SHEET
-        bends = [Bend(p(wall, -0.42), p(wall, low), p(3.978 - SHEET, low)),
-                 Bend(p(3.74, low), p(3.51, low), p(3.51, low - 0.26))]
-        last = Bend((3.48 * k, at.disc + curve), (3.48 * k, at.disc), (face, at.disc))
+        low, ledge = -0.95 + SHEET, wall - 0.38
+        bends = [Bend(p(wall, low + 0.25), p(wall, low), p(wall - 0.161, low)),
+                 Bend(p(ledge + 0.115, low), p(ledge, low), p(ledge, low - 0.13))]
+        last = Bend(((ledge - 0.03) * k, at.disc + curve), ((ledge - 0.03) * k, at.disc), (face, at.disc))
     else:
         slant = (wall - 3.43) * k / (at.bead - .95 * k - at.disc)
         bends = [Bend(p(wall, -0.42), p(wall, -0.95), (wall * k - 0.52 * k * slant, at.bead - 1.47 * k))]
