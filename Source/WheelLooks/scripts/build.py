@@ -498,24 +498,44 @@ def to_worn_object(m: Mesh, name: str) -> bpy.types.Object:
         f.smooth = True
     for e in bm.edges:
         e.smooth = len(e.link_faces) < 2 or (len(e.link_faces) == 2 and not is_hard(e, names))
-    normals = worn_normals(bm, {i for i, n in enumerate(names) if "Scratched" in n})
+    normals = worn_normals(bm, names, m.ground)
     bm.to_mesh(me)
     bm.free()
     me.normals_split_custom_set(normals)
     return bpy.data.objects.new(name, me)
 
 
-def worn_normals(bm: bmesh.types.BMesh, worn: set[int]) -> list[Vector]:
+def worn_normals(bm: bmesh.types.BMesh, names: list[str], ground: Callable[[Vector], Vector] | None) -> list[Vector]:
     """Each corner's light: the mean of the faces round it up to the hard edges, each by its share of the point. Worn strips count only where nothing else meets,
-    and where a curve runs into a flat face across the axle, the flat face's light holds, so the face stays even."""
+    and where a curve runs into a flat face across the axle, the flat face's light holds, so the face stays even. The foot of a tread block takes the tyre's."""
     out: list[Vector] = []
+    worn, rubber = {i for i, n in enumerate(names) if "Scratched" in n}, {i for i, n in enumerate(names) if n == EDGE}
     for face in bm.faces:
         for loop in face.loops:
+            if ground and loop.vert.is_boundary and all(f.material_index in rubber for f in loop.vert.link_faces):
+                out.append(ground(loop.vert.co))
+                continue
             fan = smooth_fan(loop)
             plain = [near for near in fan if near.face.material_index not in worn] or fan
             plain = [near for near in plain if abs(near.face.normal.z) > 0.99999] or plain
             out.append(sum((near.face.normal * near.calc_angle() for near in plain), Vector()).normalized())
+    even_seams(bm, rubber, out)
     return out
+
+
+def even_seams(bm: bmesh.types.BMesh, rubber: set[int], normals: list[Vector]) -> None:
+    """Where a texture seam cuts through the middle of a rubber bevel, the new point takes its light from the bevel's edges, or it would glint."""
+    bm.verts.index_update()
+    bm.verts.ensure_lookup_table()
+    corners = [loop.vert.index for face in bm.faces for loop in face.loops]
+    light = dict(zip(corners, normals))
+    inside = {v.index for v in bm.verts if len(v.link_faces) == 4 and not v.is_boundary and all(f.material_index in rubber and f.normal.angle(light[v.index]) < 0.1 for f in v.link_faces)}
+    even: dict[int, Vector] = {}
+    for i in inside:
+        ends = [(edge.other_vert(bm.verts[i]).index, edge.calc_length()) for edge in bm.verts[i].link_edges]
+        even[i] = sum((light[end] / length ** 2 for end, length in ends if end not in inside), Vector()).normalized()
+    for k, corner in enumerate(corners):
+        normals[k] = even.get(corner, normals[k])
 
 
 def smooth_fan(loop: bmesh.types.BMLoop) -> list[bmesh.types.BMLoop]:
@@ -540,10 +560,8 @@ def is_hard(edge: bmesh.types.BMEdge, names: list[str]) -> bool:
         flat = sorted(abs(f.normal.z) for f in (a, b))
         if flat[1] > 0.99999 > 0.97 > flat[0]:                          # flat disc and hub faces keep their own light
             return True
-    if materials.count(EDGE) == 1 and all(n in (RUBBER, WALL, EDGE) for n in materials):
-        return True                                                     # a tread chamfer is a flat face of its own, not a fade
     bend = math.degrees(edge.calc_face_angle(0))
-    return bend > 62 or (bend > 27 and materials[0] == materials[1] and materials[0] in (RUBBER, WALL, EDGE, STEEL))
+    return bend > 62 or (bend > 27 and materials[0] == materials[1] == STEEL)
 
 
 @dataclass

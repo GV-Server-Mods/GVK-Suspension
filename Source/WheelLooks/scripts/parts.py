@@ -3,9 +3,11 @@
 Lengths in tire radii unless a name says metres. The wheel's axle is Z, its outer face +Z.
 """
 import math
+from collections.abc import Callable
 from dataclasses import dataclass, field
 
 import numpy as np
+from mathutils import Vector
 from shapely import LineString
 
 from tire import Detail
@@ -72,6 +74,7 @@ class Mesh:
     uvs: list[tuple[float, float]] = field(default_factory=list)
     materials: list[str] = field(default_factory=list)
     limits: list[float] = field(default_factory=list)       # smoothing angle of each face's worked-out normals
+    ground: Callable[[Vector], Vector] | None = None        # the light of the tyre under a tread block's foot
 
     def face(self, pts: list[V3], mat: str, uvs: list[tuple[float, float]], normals: list[V3 | None] | None = None,
             limit: float = 38.0) -> None:
