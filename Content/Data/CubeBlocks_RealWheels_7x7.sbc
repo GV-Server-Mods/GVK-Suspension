@@ -16,7 +16,7 @@
 			<BlockTopology>TriangleMesh</BlockTopology>
 			<Size x="7" y="5" z="7"/>
 			<ModelOffset x="0" y="0" z="0"/>
-			<Model>Models\theimmersion\small\ATSuspensionWheel5x5x5.mwm</Model>
+			<Model>Models\SmallWheelMonster7x7.mwm</Model>
 			<UseModelIntersection>true</UseModelIntersection>
 			<PhysicalMaterial>Wheel</PhysicalMaterial>
 			<Components>
@@ -27,8 +27,8 @@
 			</Components>
 			<CriticalComponent Subtype="LargeTube" Index="0"/>
 			<BuildProgressModels>
-				<Model BuildPercentUpperBound="0.5" File="Models\Cubes\Small\WheelSuspension5x5Construction_1.mwm"/>
-				<Model BuildPercentUpperBound="1" File="Models\Cubes\Small\WheelSuspension5x5Construction_2.mwm"/>
+				<Model BuildPercentUpperBound="0.5" File="Models\SmallWheelMonster7x7_BS1.mwm"/>
+				<Model BuildPercentUpperBound="1" File="Models\SmallWheelMonster7x7_BS3.mwm"/>
 			</BuildProgressModels>
 			<VoxelPlacement>
 				<!--Possible settings Both,InVoxel,OutsideVoxel,Volumetric. If volumetric set than MaxAllowed and MinAllowed will be used.-->
@@ -86,7 +86,7 @@
 			<BlockTopology>TriangleMesh</BlockTopology>
 			<Size x="7" y="5" z="7"/>
 			<ModelOffset x="0" y="0" z="0"/>
-			<Model>Models\theimmersion\large\ATSuspensionWheel5x5x5.mwm</Model>
+			<Model>Models\WheelMonster7x7.mwm</Model>
 			<UseModelIntersection>true</UseModelIntersection>
 			<PhysicalMaterial>Wheel</PhysicalMaterial>
 			<Components>
@@ -97,9 +97,9 @@
 			</Components>
 			<CriticalComponent Subtype="LargeTube" Index="0"/>
 			<BuildProgressModels>
-				<Model BuildPercentUpperBound="0.33" File="Models\Cubes\Large\WheelSuspension5x5Construction_1.mwm"/>
-				<Model BuildPercentUpperBound="0.66" File="Models\Cubes\Large\WheelSuspension5x5Construction_2.mwm"/>
-				<Model BuildPercentUpperBound="1.00" File="Models\Cubes\Large\WheelSuspension5x5Construction_3.mwm"/>
+				<Model BuildPercentUpperBound="0.33" File="Models\WheelMonster7x7_BS1.mwm"/>
+				<Model BuildPercentUpperBound="0.66" File="Models\WheelMonster7x7_BS2.mwm"/>
+				<Model BuildPercentUpperBound="1.00" File="Models\WheelMonster7x7_BS3.mwm"/>
 			</BuildProgressModels>
 			<VoxelPlacement>
 				<!--Possible settings Both,InVoxel,OutsideVoxel,Volumetric. If volumetric set than MaxAllowed and MinAllowed will be used.-->
@@ -157,7 +157,7 @@
 			<BlockTopology>TriangleMesh</BlockTopology>
 			<Size x="7" y="5" z="7"/>
 			<ModelOffset x="0" y="0" z="0"/>
-			<Model>Models\theimmersion\small\ATSuspensionWheel5x5x5mirrored.mwm</Model>
+			<Model>Models\SmallWheelMonster7x7mirrored.mwm</Model>
 			<UseModelIntersection>true</UseModelIntersection>
 			<PhysicalMaterial>Wheel</PhysicalMaterial>
 			<Components>
@@ -168,8 +168,8 @@
 			</Components>
 			<CriticalComponent Subtype="LargeTube" Index="0"/>
 			<BuildProgressModels>
-				<Model BuildPercentUpperBound="0.5" File="Models\Cubes\Small\WheelSuspension5x5Construction_1.mwm"/>
-				<Model BuildPercentUpperBound="1" File="Models\Cubes\Small\WheelSuspension5x5Construction_2.mwm"/>
+				<Model BuildPercentUpperBound="0.5" File="Models\SmallWheelMonster7x7_BS1.mwm"/>
+				<Model BuildPercentUpperBound="1" File="Models\SmallWheelMonster7x7_BS3.mwm"/>
 			</BuildProgressModels>
 			<VoxelPlacement>
 				<!--Possible settings Both,InVoxel,OutsideVoxel,Volumetric. If volumetric set than MaxAllowed and MinAllowed will be used.-->
@@ -227,7 +227,7 @@
 			<BlockTopology>TriangleMesh</BlockTopology>
 			<Size x="7" y="5" z="7"/>
 			<ModelOffset x="0" y="0" z="0"/>
-			<Model>Models\theimmersion\large\ATSuspensionWheel5x5x5mirrored.mwm</Model>
+			<Model>Models\WheelMonster7x7mirrored.mwm</Model>
 			<UseModelIntersection>true</UseModelIntersection>
 			<PhysicalMaterial>Wheel</PhysicalMaterial>
 			<Components>
@@ -238,9 +238,9 @@
 			</Components>
 			<CriticalComponent Subtype="LargeTube" Index="0"/>
 			<BuildProgressModels>
-				<Model BuildPercentUpperBound="0.33" File="Models\Cubes\Large\WheelSuspension5x5Construction_1.mwm"/>
-				<Model BuildPercentUpperBound="0.66" File="Models\Cubes\Large\WheelSuspension5x5Construction_2.mwm"/>
-				<Model BuildPercentUpperBound="1.00" File="Models\Cubes\Large\WheelSuspension5x5Construction_3.mwm"/>
+				<Model BuildPercentUpperBound="0.33" File="Models\WheelMonster7x7_BS1.mwm"/>
+				<Model BuildPercentUpperBound="0.66" File="Models\WheelMonster7x7_BS2.mwm"/>
+				<Model BuildPercentUpperBound="1.00" File="Models\WheelMonster7x7_BS3.mwm"/>
 			</BuildProgressModels>
 			<VoxelPlacement>
 				<!--Possible settings Both,InVoxel,OutsideVoxel,Volumetric. If volumetric set than MaxAllowed and MinAllowed will be used.-->

@@ -20,7 +20,9 @@
 				<string>MotorSuspension/LiftedShortOffroadSuspension3x3mirrored</string>
 				<string>MotorSuspension/LiftedShortOffroadSuspension3x3</string>
 				<string>MotorSuspension/Suspension7x7mirrored</string>
+				<string>MotorSuspension/RegularSuspension7x7mirrored</string>
 				<string>MotorSuspension/Suspension7x7</string>
+				<string>MotorSuspension/RegularSuspension7x7</string>
 			</ItemIds>
 		</Category>
 		<!-- Added to Keen's Large Blocks tab -->
@@ -63,7 +65,7 @@
 				<string>MotorSuspension/SmallLiftedShortOffroadSuspension3x3</string>
 			</ItemIds>
 		</Category>
-		<!-- GV Kharak Items, Propulsion; the 7x7 shows as two single icons (it is a size inside Keen's suspension groups, so it has no + here) -->
+		<!-- GV Kharak Items, Propulsion; the 7x7 shows as four single icons (its short and regular arm are sizes inside Keen's suspension groups, so it has no + here) -->
 		<Category xsi:type="MyObjectBuilder_GuiBlockCategoryDefinition">
 			<Id>
 				<TypeId>GuiBlockCategoryDefinition</TypeId>
@@ -82,7 +84,9 @@
 				<string>MotorSuspension/LiftedShortOffroadSuspension3x3mirrored</string>
 				<string>MotorSuspension/LiftedShortOffroadSuspension3x3</string>
 				<string>MotorSuspension/Suspension7x7mirrored</string>
+				<string>MotorSuspension/RegularSuspension7x7mirrored</string>
 				<string>MotorSuspension/Suspension7x7</string>
+				<string>MotorSuspension/RegularSuspension7x7</string>
 			</ItemIds>
 		</Category>
 	</CategoryClasses>

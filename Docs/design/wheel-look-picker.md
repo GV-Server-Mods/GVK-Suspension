@@ -17,13 +17,13 @@ covers:
 
 # Wheel look picker
 
-A "Wheel look" list in the suspension's terminal picks how its wheel looks: Stock, Baserunner, LAV or Mecanum (hub [#922](https://github.com/GV-Server-Mods/GVK-Settings/issues/922)). Looks only: the wheel keeps its own collision and definition, so no choice changes speed, ride height, grip or strength, and no version of a wheel size has an advantage.
+A "Wheel look" list in the suspension's terminal picks how its wheel looks: Stock, Baserunner, LAV, Mecanum or Monster (hub [#922](https://github.com/GV-Server-Mods/GVK-Settings/issues/922)). Looks only: the wheel keeps its own collision and definition, so no choice changes speed, ride height, grip or strength, and no version of a wheel size has an advantage.
 
 ![Keen's 3x3, the Baserunner, the LAV and the Mecanum, from outside and from the suspension side](wheel-look-picker/wheels-3x3.jpg)
 
 ## What the player sees
 
-- The list is last in the suspension's settings, on every 1x1 to 5x5 suspension of both grid sizes, regular and offroad, Keen's included; not on the 7x7. Several suspensions can be set at once.
+- The list is last in the suspension's settings, on every 1x1 to 5x5 suspension of both grid sizes, regular and offroad, Keen's included; not on the 7x7, whose only wheel is the Monster. Several suspensions can be set at once.
 - **Stock** is the wheel the block builds. The offroad tire (Wasteland DLC) is never a choice, so players without the DLC can't get it on other blocks.
 - **A track always wins:** its wheels hide the pick (an over-the-tire track shows stock tires). A pick made meanwhile is saved and shows when the track comes off.
 - The pick is saved on the suspension, so it stays when a wheel is swapped or destroyed.
@@ -58,12 +58,12 @@ Both mods listen to the same wheel event. Two mods that each put their own model
 `WheelLookTable.cs` lists the looks and wheel subtypes. A model is `Models\[Small]Wheel<look><size>[mirrored].mwm`.
 
 - A look is saved by its place in the list: add new ones at the end, never remove or reorder.
-- A look matches the stock tire's diameter, or it floats or sinks. Width is free: Baserunner and LAV are 12% wider, all of it outward so the suspension side stays clear.
+- A look matches the stock tire's diameter, or it floats or sinks. Width is free: Baserunner and LAV are 12% wider and the Monster up to 50%, all of it outward so the suspension side stays clear.
 - Not looks: the GVK track wheels, which would hover without a track.
 
 ### Models and rebuilding
 
-- `Source/WheelLooks/scripts/build.py` builds every look as SEUT scenes (`tire.py` the treads, `mecanum.py` the roller wheel, `parts.py` shared helpers); se-dev-blender `export_scenes.py` exports them. The finished scenes are `Source/WheelLooks/[Small]<look>-<size>.blend`. Change the scripts, then rebuild with `build.py -- Source/WheelLooks/<file> --only <look> --size <size>` (`--small` for small grid); a rebuild overwrites hand edits. Materials link to `C:\SE_Assets\Materials`.
+- `Source/WheelLooks/scripts/build.py` builds every look as SEUT scenes (`tire.py` the treads, `mecanum.py` the roller wheel, `monster.py` the monster truck tire, `parts.py` shared helpers); se-dev-blender `export_scenes.py` exports them. The finished scenes are `Source/WheelLooks/[Small]<look>-<size>.blend`. Change the scripts, then rebuild with `build.py -- Source/WheelLooks/<file> --only <look> --size <size>` (`--small` for small grid); a rebuild overwrites hand edits. Materials link to `C:\SE_Assets\Materials`.
 - Each size is its own model (not only scaled), with a `mirrored` left-hand copy as Keen has, and LOD1 to LOD3. LODs switch at 10 / 45 / 110 m on the 3x3, scaled with radius so each switch happens at the same screen size. Triangles on the 3x3, main to LOD3: Baserunner 24,300 / 13,700 / 4,100 / 1,300, LAV 26,800 / 12,100 / 3,500 / 800, Mecanum 16,200 / 7,800 / 2,300 / 1,100.
 - The 2x2 is the 3x3 at two thirds. The 1x1 is twice as wide for its height, with a pattern 1.45 times bigger (Baserunner 22 lugs against 32, LAV 14 rows against 20). The 5x5 is 28% wider for its height.
 
@@ -105,6 +105,10 @@ After the owner's Deserts of Kharak concept picture.
 - Seven smooth rubber barrel rollers (the art has six, which leaves gaps), 52° off the axle to fit the stock width (34° on the 1x1, 44° on the 5x5). Each has a seam decal per half, a nose, a hub cap decal on the end, and is held at its middle by a cradle with a pin each side on a short arm; both ends are free. They don't turn.
 - Seven-sided hub block in the paint color with a 45° bevel lit crisp, under a round cap with one bevel, two painted seam lines, two domed bolts and eight slots (all decals).
 
+### Monster
+
+A monster truck tire, also the 7x7 blocks' own wheel: [monster-wheel.md](monster-wheel.md).
+
 ## Ruts on the ground
 
 Every 1x1 to 5x5 tire and the mod's own wheels leave one plain, soft rut in place of Keen's tire prints, so marks suit any look: broad grooves across the tread, fading toward the tire's sides, faint because many wheels stack prints (owner). `Source/WheelTracks/scripts/make_wheel_tracks.py` writes the pictures and `Decals_wheel_ruts.sbc`; its `SLOPE` sets how strong they show. The 7x7 and track wheel entries are hand-made in `Decals_trails.sbc`.
@@ -118,4 +122,4 @@ Every 1x1 to 5x5 tire and the mod's own wheels leave one plain, soft rut in plac
 
 ## Tests
 
-`setk test wheel-look`, `-sizes`, `-small`, `-tracks`, `-players`, `-players-dedicated`, `-projector`, `-linux-paths` (scenarios in `tests/live/scenarios/`).
+`setk test wheel-7x7`, `wheel-7x7-small`, `wheel-look`, `-sizes`, `-small`, `-tracks`, `-players`, `-players-dedicated`, `-projector`, `-linux-paths` (scenarios in `tests/live/scenarios/`).

@@ -1,0 +1,18 @@
+# The small-grid 7x7 blocks (hub #984): the old blocks on Keen's short arm, the new ones on its regular arm, one wheel for both, with its build stages; saves and comes back
+clear
+build c SmallBlockArmorBlock@0,-2,0 SmallBlockArmorBlock@0,-1,0 SmallBlockArmorBlock@0,0,0 SmallBlockArmorBlock@0,0,1 SmallBlockArmorBlock@0,-1,1 SmallBlockBatteryBlock@0,1,0 SmallSuspension7x7@1,-2,0:Forward,Right SmallSuspension7x7mirrored@-3,-2,0:Forward,Left at=space ship noplate
+build d SmallBlockArmorBlock@0,-2,0 SmallBlockArmorBlock@0,-1,0 SmallBlockArmorBlock@0,0,0 SmallBlockArmorBlock@0,0,1 SmallBlockArmorBlock@0,-1,1 SmallBlockBatteryBlock@0,1,0 SmallRegularSuspension7x7@1,-2,0:Forward,Right SmallRegularSuspension7x7mirrored@-3,-2,0:Forward,Left at=c+0,20,0 ship noplate
+until c/Suspension attached=true within=20
+until d/Suspension attached=true within=20
+expect c/Suspension model~MotorSuspensionCompactLarge.mwm
+expect d/Suspension model~MotorSuspensionLarge.mwm
+expect */=SmallRealWheel7x7 model~\SmallWheelMonster7x7.mwm
+expect */=SmallRealWheel7x7mirrored model~\SmallWheelMonster7x7mirrored.mwm
+construct */=SmallRealWheel7x7 grind amount=150
+until */=SmallRealWheel7x7 model~SmallWheelMonster7x7_BS within=3
+construct */=SmallRealWheel7x7 weld amount=100000
+until */=SmallRealWheel7x7 model~\SmallWheelMonster7x7.mwm within=3
+save
+reload
+until c/Suspension attached=true within=20
+until d/Suspension attached=true within=20

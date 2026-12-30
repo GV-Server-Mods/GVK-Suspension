@@ -1,6 +1,6 @@
 """Build one SEUT main scene per GVK_Suspension icon: the suspension with its wheel placed at the suspension's
 electric_motor dummy (wheel's "wheel*" dummy on it), linked SEUT vanilla materials, full colour (renderColorOverlay).
-Left icons are the Right scene mirrored. Run in a background Blender 4.5 with SEUT enabled:
+Left icons are the Right scene mirrored. Run in a background Blender 5.3 with SEUT enabled:
     blender.exe -b --python build_icon_scenes.py -- <json dir> <out.blend>
 JSON files come from GVK_Settings tools/models/mwm_mesh.py (vanilla models: read the _LOD0 file).
 Render each scene with se-dev-blender scripts/icon_render_bg.py <out.png> 128 Icon_<name>.
@@ -26,7 +26,8 @@ ICONS = {
     "2x2_Lifted_Short_Track_Suspension": ("large", "LiftedMotorSuspensionCompact", "TankWheel2x2"),
     "3x3_Lifted_Short_Track_Suspension": ("large", "LiftedMotorSuspensionCompact", "TankWheel3x3"),
     "5x5_Lifted_Short_Track_Suspension": ("large", "LiftedMotorSuspensionCompactLarge", "TankWheel5x5"),
-    "WheelSuspension7x7": ("large", "MotorSuspensionLarge_Large", "ATSuspensionWheel5x5x5"),
+    "WheelSuspension7x7": ("large", "MotorSuspensionLarge_Large", "WheelMonster7x7"),
+    "WheelShortSuspension7x7": ("large", "MotorSuspensionCompactLarge", "WheelMonster7x7"),
     "TankTrackWheelBlock1x1": ("large", "TankWheelBlock1x1", None),
     "TankTrackWheelBlock3x3": ("large", "TankWheelBlock3x3", None),
     # round 2 (2026-11-22): Lifted Short, Offroad Lifted Short, Short Track and Keen's Short on his compact
@@ -55,7 +56,7 @@ ICONS = {
     "RealTrackWheel2x2": ("large", "TankWheel2x2", None),
     "RealTrackWheel3x3": ("large", "TankWheel3x3", None),
     "RealTrackWheel5x5": ("large", "TankWheel5x5", None),
-    "Wheel7x7": ("large", "ATSuspensionWheel5x5x5", None),
+    "Wheel7x7": ("large", "WheelMonster7x7", None),
 }
 if os.environ.get("ICONS_FILE"):   # a JSON {stem: [grid, suspension, wheel or null]} replaces the list above
     ICONS = {k: tuple(v) for k, v in json.load(open(os.environ["ICONS_FILE"])).items()}
@@ -150,8 +151,7 @@ for st, (grid, s, w) in ICONS.items():
     for side, mirror in (("Right", False), ("Left", True)):
         if w is None and mirror:
             continue
-        stem = st if w is None else (st + "Left" if st == "WheelSuspension7x7" and mirror else
-                                     st + "Right" if st == "WheelSuspension7x7" else st + "_" + side)
+        stem = st if w is None else (st + side if st.endswith("Suspension7x7") else st + "_" + side)
         if ONLY and not re.search(ONLY, stem):
             continue
         sc = bpy.data.scenes.new("Icon_" + stem)

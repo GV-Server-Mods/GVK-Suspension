@@ -78,7 +78,7 @@ WHEELS = [Wheel("RealWheel1x1", 2.5, -0.1, 3), Wheel("RealWheel2x2", 2.3, -0.6, 
           Wheel("RealWheel5x5", 7.1, -0.8, 2), Wheel("SmallRealWheel1x1", 0.55, -0.02, 4), Wheel("SmallRealWheel2x2", 0.5, -0.12, 4),
           Wheel("SmallRealWheel", 0.7, -0.2, 4), Wheel("SmallRealWheel5x5", 1.42, -0.15, 4)]
 # Defined by hand in Decals_trails.sbc; only their pictures are made here
-HAND_MADE = [Wheel("RealWheel7x7", 5.4, -1.45, 2), Wheel("SmallRealWheel7x7", 1.1, 0, 5)]
+HAND_MADE = [Wheel("RealWheel7x7", 8.0, -0.99, 2), Wheel("SmallRealWheel7x7", 1.6, -0.34, 5)]
 
 
 # ---- the picture ----------------------------------------------------------

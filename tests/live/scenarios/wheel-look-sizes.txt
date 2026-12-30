@@ -54,14 +54,29 @@ expect */=RealWheel5x5 model~WheelMecanum5x5.mwm collisionmodel~WheelSuspension5
 expect */=RealWheel5x5mirrored model~WheelMecanum5x5mirrored.mwm collisionmodel~WheelSuspension5x5
 expect */=OffroadRealWheel5x5 model~WheelMecanum5x5.mwm collisionmodel~WheelSuspension5x5
 expect */=OffroadRealWheel5x5mirrored model~WheelMecanum5x5mirrored.mwm collisionmodel~WheelSuspension5x5
+set r1x1/Suspension GVK_WheelLook=4
+set r2x2/Suspension GVK_WheelLook=4
+set r5x5/Suspension GVK_WheelLook=4
+expect */=RealWheel1x1 model~WheelMonster1x1.mwm collisionmodel~WheelSuspension1x1
+expect */=RealWheel1x1mirrored model~WheelMonster1x1mirrored.mwm collisionmodel~WheelSuspension1x1
+expect */=OffroadRealWheel1x1 model~WheelMonster1x1.mwm collisionmodel~WheelSuspension1x1
+expect */=OffroadRealWheel1x1mirrored model~WheelMonster1x1mirrored.mwm collisionmodel~WheelSuspension1x1
+expect */=RealWheel2x2 model~WheelMonster2x2.mwm collisionmodel~WheelSuspension2x2
+expect */=RealWheel2x2Mirrored model~WheelMonster2x2mirrored.mwm collisionmodel~WheelSuspension2x2
+expect */=OffroadRealWheel2x2 model~WheelMonster2x2.mwm collisionmodel~WheelSuspension2x2
+expect */=OffroadRealWheel2x2Mirrored model~WheelMonster2x2mirrored.mwm collisionmodel~WheelSuspension2x2
+expect */=RealWheel5x5 model~WheelMonster5x5.mwm collisionmodel~WheelSuspension5x5
+expect */=RealWheel5x5mirrored model~WheelMonster5x5mirrored.mwm collisionmodel~WheelSuspension5x5
+expect */=OffroadRealWheel5x5 model~WheelMonster5x5.mwm collisionmodel~WheelSuspension5x5
+expect */=OffroadRealWheel5x5mirrored model~WheelMonster5x5mirrored.mwm collisionmodel~WheelSuspension5x5
 save
 reload
 until r1x1/Suspension attached=true looklist=true within=20
 until r2x2/Suspension attached=true looklist=true within=20
 until r5x5/Suspension attached=true looklist=true within=20
-until */=RealWheel1x1 model~WheelMecanum1x1.mwm within=5
-until */=RealWheel2x2 model~WheelMecanum2x2.mwm within=5
-until */=RealWheel5x5 model~WheelMecanum5x5.mwm within=5
+until */=RealWheel1x1 model~WheelMonster1x1.mwm within=5
+until */=RealWheel2x2 model~WheelMonster2x2.mwm within=5
+until */=RealWheel5x5 model~WheelMonster5x5.mwm within=5
 # Stock gives the wheels back
 set r1x1/Suspension GVK_WheelLook=0
 set r2x2/Suspension GVK_WheelLook=0

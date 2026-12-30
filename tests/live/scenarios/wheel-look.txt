@@ -20,6 +20,10 @@ expect */=RealWheelmirrored model~WheelLAV3x3mirrored.mwm
 set r/Suspension GVK_WheelLook=3
 expect */=RealWheel model~WheelMecanum3x3.mwm
 expect */=RealWheelmirrored model~WheelMecanum3x3mirrored.mwm
+set r/Suspension GVK_WheelLook=4
+expect */=RealWheel model~WheelMonster3x3.mwm collisionmodel~WheelSuspension3x3.mwm
+expect */=RealWheelmirrored model~WheelMonster3x3mirrored.mwm
+set r/Suspension GVK_WheelLook=3
 # a number that is no look changes nothing
 set "r/=Wheel Suspension 3x3 Right" GVK_WheelLook=1
 expect */=RealWheel model~WheelBaserunner3x3.mwm

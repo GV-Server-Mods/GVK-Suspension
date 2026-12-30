@@ -200,7 +200,9 @@
 				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="SmallShortSuspension1x1"/>
 				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="SmallShortSuspension2x2"/>
 				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="Suspension7x7"/>
+				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="RegularSuspension7x7"/>
 				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="SmallSuspension7x7"/>
+				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="SmallRegularSuspension7x7"/>
 			</Blocks>
 		</BlockVariantGroup>
 		<BlockVariantGroup>
@@ -227,7 +229,9 @@
 				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="SmallShortSuspension1x1mirrored"/>
 				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="SmallShortSuspension2x2Mirrored"/>
 				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="Suspension7x7mirrored"/>
+				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="RegularSuspension7x7mirrored"/>
 				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="SmallSuspension7x7mirrored"/>
+				<Block Type="MyObjectBuilder_MotorSuspension" Subtype="SmallRegularSuspension7x7mirrored"/>
 			</Blocks>
 		</BlockVariantGroup>
 	</BlockVariantGroups>

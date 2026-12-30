@@ -31,7 +31,7 @@ Fix (built 2026-11-22):
 4. The Lifted Short and Offroad Lifted Short variant groups use the 3x3 renders.
 5. `Source/Icons/check_icons.py` checks that every block and group icon exists and none is one of Keen's retired blue icons (a suspension icon in the game dated before 2026-11-16): 240 icons, all pass, in the repo and in the deployed copy. An independent review compared all 172 blocks and 8 groups with their icons, and looked at every render.
 
-Accepted (review, minor): the small-grid Zantulo 3x3 and 5x5, Keen's small Short and the small 7x7 use the large-grid render, as Keen does for its own small blocks. On the 7x7 suspension the big tire hides most of the block.
+Accepted (review, minor): the small-grid Zantulo 3x3 and 5x5, Keen's small Short and the small 7x7s use the large-grid render, as Keen does for its own small blocks. On the 7x7 suspensions the big tire hides most of the block.
 
 ## Icon files
 
@@ -46,7 +46,7 @@ GVK renders, each with `_Right` and `_Left` unless marked:
 | `<size>_Lifted_Short_Track_Suspension` | Lifted Short Track (hidden from the G menu) | The same with a track wheel |
 | `<size>_Short_Track_Suspension` | Short Track (hidden from the G menu) | Keen's `MotorSuspensionCompact` (`...Large` for 5x5) with a track wheel |
 | `2x2_`, `3x3_`, `5x5_Short_Suspension` | Keen's Short and Small Short 2x2 to 5x5 | Keen's compact with Keen's tire |
-| `WheelSuspension7x7` | 7x7 suspensions | `MotorSuspensionLarge` with the 7x7 tire |
+| `WheelSuspension7x7`, `WheelShortSuspension7x7` | 7x7 suspensions, regular and short | Keen's `MotorSuspensionLarge` and `MotorSuspensionCompactLarge` with the 7x7 tire |
 | `TankTrackWheelBlock1x1`, `3x3` (no Left) | Track Wheel 1x1 and 3x3 | `TankWheelBlock1x1`, `TankWheelBlock3x3` |
 | `RealTrackWheel<size>`, `Wheel7x7` (no Left) | The GVK track wheels and the 7x7 tire | The wheel alone |
 
@@ -67,11 +67,11 @@ Built 2026-11-28; large-grid live pass E40 (2026-12-06) passed in the G menu, va
 
 Icon Studio was tried first and does not put the wheel on a suspension (owner, 2026-11-22), so the icons are rendered with SEUT's icon renderer in full color:
 
-1. `Source/Icons/build_icon_scenes.py` (background Blender 4.5 with SEUT) reads each model's `.mwm` through GVK_Settings `tools/models/mwm_mesh.py` (vanilla models: the `_LOD0` file), links SEUT's vanilla materials and builds one SEUT main scene per icon, `Icon_<file stem>`, in `Source/Icons/SuspensionIcons.blend`. Git ignores that file (about 57 MB of full-detail models): rerun the script to rebuild it (owner, 2026-11-28: "It's easy to redo later if icons need to change drastically"). The wheel's `wheel` dummy sits on the suspension's `electric_motor` dummy and the axle lies flat. The wheel's outer face is toward the camera, with the suspension behind it on the right. `renderColorOverlay` is on (no blue filter). The file also has a mirrored Left scene for each pair, but `render_all.py` renders only the Right one and flips the image for Left, so both icons in a pair are lit the same way (a review found mirrored scenes lit unevenly).
-2. `Source/Icons/render_all.py` renders each scene at 512 px with `icon_render.py`, a copy of se-dev-blender `scripts/icon_render_bg.py` that adds the lighting and tone settings. The model is scaled to fit SEUT's distance-1 camera, since SEUT's lights get dimmer as the camera moves back. Both scripts are written for Blender 4.5. On 5.3 `icon_render.py` needs its compositor ported, and the key light's shadow turned off to match the 4.5 renders.
+1. `Source/Icons/build_icon_scenes.py` (background Blender 5.3 with SEUT) reads each model's `.mwm` through GVK_Settings `tools/models/mwm_mesh.py` (vanilla models: the `_LOD0` file), links SEUT's vanilla materials and builds one SEUT main scene per icon, `Icon_<file stem>`, in `Source/Icons/SuspensionIcons.blend`. Git ignores that file (about 57 MB of full-detail models): rerun the script to rebuild it (owner, 2026-11-28: "It's easy to redo later if icons need to change drastically"). The wheel's `wheel` dummy sits on the suspension's `electric_motor` dummy and the axle lies flat. The wheel's outer face is toward the camera, with the suspension behind it on the right. `renderColorOverlay` is on (no blue filter). The file also has a mirrored Left scene for each pair, but `render_all.py` renders only the Right one and flips the image for Left, so both icons in a pair are lit the same way (a review found mirrored scenes lit unevenly).
+2. `Source/Icons/render_all.py` renders each scene with se-dev-blender's `scripts/icon_render_bg.py`, whose lighting and tone settings started here. The model is scaled to fit SEUT's distance-1 camera, since SEUT's lights get dimmer as the camera moves back. On Blender 5.3 the 5x5 Short icon renders the same as the one made on 4.5 (2026-12-29).
 3. Angle and look are matched to Keen's `WheelSuspension3x3Right` icon by rendering Keen's own suspension and 3x3 wheel through the same rig (owner, 2026-11-22: "make the lighting match a little closer to keens", "white balance and tone"):
    - Angle: camera 35° up (Icon Studio's, not SEUT's 20°); block turned 262° about the vertical axis, and rolled about the axle by the rule in Round 2 step 1.
    - Look: view transform Standard instead of Blender's AgX. SEUT's shadow and midtone lift is off (it suits the blue look only). Contrast 0.25, fill light at 15%, key light at 160% with a slight warm tint, exposure +1.4, and a gentle midtone curve.
    - Result on the calibration render: average color 78/76/74 against Keen's 81/77/77, with matching shadow, median and highlight levels.
-4. `frame_icon.py` crops each render to 75% fill at 128 px (Keen's icons measure 75 to 79%), then texconv writes BC7 sRGB DDS, copied into `Content/Textures/Icons` under lowercase `.dds` names.
+4. The renderer frames each icon to 75% fill at 128 px (Keen's icons measure 75 to 79%), then texconv writes BC7 sRGB DDS, copied into `Content/Textures/Icons` under lowercase `.dds` names.
 5. `check_icons.py`, MDK2 build, `check_icons.py` on the deployed copy, look in game.

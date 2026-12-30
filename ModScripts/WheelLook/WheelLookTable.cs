@@ -13,7 +13,7 @@ namespace GVK.WheelLook
         public const byte STOCK = 0;
 
         // A look's place in this list is saved on suspensions: add at the end, never reorder or remove
-        public static readonly string[] NAMES = { "Stock", "Baserunner", "LAV", "Mecanum" };
+        public static readonly string[] NAMES = { "Stock", "Baserunner", "LAV", "Mecanum", "Monster" };
 
         private static readonly string[] SIZES = { "1x1", "2x2", "3x3", "5x5" };
 

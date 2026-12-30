@@ -15,10 +15,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 SHIFT = ROOT / "Source" / "TrackWheels" / "scripts" / "shift_mwm.py"
 # radius of Keen's small tires over its large ones, metres
-SCALE = {"1x1": 0.2535 / 1.286, "2x2": 0.505 / 2.567, "3x3": 0.7575 / 3.85, "5x5": 1.2655 / 6.335}
-# height of the `wheel` dummy, metres: as built (SMALL in build.py) and on Keen's small tires
-BUILT = {"1x1": -1.566, "2x2": -1.175, "3x3": -1.772, "5x5": -4.657}
-SMALL = {"1x1": -0.308, "2x2": -0.231, "3x3": -0.348, "5x5": -0.936}
+SCALE = {"1x1": 0.2535 / 1.286, "2x2": 0.505 / 2.567, "3x3": 0.7575 / 3.85, "5x5": 1.2655 / 6.335, "7x7": 0.2}
+# height of the `wheel` dummy, metres: as built (SMALL in build.py) and on Keen's small tires; the 7x7 is the mod's own size
+BUILT = {"1x1": -1.566, "2x2": -1.175, "3x3": -1.772, "5x5": -4.657, "7x7": -5.0}
+SMALL = {"1x1": -0.308, "2x2": -0.231, "3x3": -0.348, "5x5": -0.936, "7x7": -1.0}
 
 
 def main() -> None:

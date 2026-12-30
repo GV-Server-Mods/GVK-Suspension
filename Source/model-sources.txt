@@ -42,6 +42,11 @@ WheelMecanum1x1* = Source/WheelLooks/Mecanum-1x1.blend
 WheelMecanum2x2* = Source/WheelLooks/Mecanum-2x2.blend
 WheelMecanum3x3* = Source/WheelLooks/Mecanum-3x3.blend
 WheelMecanum5x5* = Source/WheelLooks/Mecanum-5x5.blend
+WheelMonster1x1* = Source/WheelLooks/Monster-1x1.blend
+WheelMonster2x2* = Source/WheelLooks/Monster-2x2.blend
+WheelMonster3x3* = Source/WheelLooks/Monster-3x3.blend
+WheelMonster5x5* = Source/WheelLooks/Monster-5x5.blend
+WheelMonster7x7* = Source/WheelLooks/Monster-7x7.blend
 SmallWheelBaserunner1x1* = Source/WheelLooks/SmallBaserunner-1x1.blend
 SmallWheelBaserunner2x2* = Source/WheelLooks/SmallBaserunner-2x2.blend
 SmallWheelBaserunner3x3* = Source/WheelLooks/SmallBaserunner-3x3.blend
@@ -54,6 +59,11 @@ SmallWheelMecanum1x1* = Source/WheelLooks/SmallMecanum-1x1.blend
 SmallWheelMecanum2x2* = Source/WheelLooks/SmallMecanum-2x2.blend
 SmallWheelMecanum3x3* = Source/WheelLooks/SmallMecanum-3x3.blend
 SmallWheelMecanum5x5* = Source/WheelLooks/SmallMecanum-5x5.blend
+SmallWheelMonster1x1* = Source/WheelLooks/SmallMonster-1x1.blend
+SmallWheelMonster2x2* = Source/WheelLooks/SmallMonster-2x2.blend
+SmallWheelMonster3x3* = Source/WheelLooks/SmallMonster-3x3.blend
+SmallWheelMonster5x5* = Source/WheelLooks/SmallMonster-5x5.blend
+SmallWheelMonster7x7* = Source/WheelLooks/SmallMonster-7x7.blend
 
 # Made from the models above by a script
 SmallTankWheel* = script: Source/TrackWheels/scripts/make_small_wheels.py
@@ -61,7 +71,6 @@ TankWheelBlock*_Wheel1x1 = script: Source/TrackWheels/scripts/shift_mwm.py
 
 # From other mods
 *_ZANTULO* = other mod: Lifted Wheel Suspension by Zantulo, Workshop 2727185097
-theimmersion/* = other mod: 7x7 wheels by theimmersion
 
 [scripts]
 SuspensionIcons.blend = written by build_icon_scenes.py
