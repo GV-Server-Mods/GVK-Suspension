@@ -1,4 +1,4 @@
-"""The monster wheel's locking hub: a heavy axle end with a flange of cap screws and a dial with two finger pockets, marked LOCK and UNLOCK.
+"""The monster wheel's locking hub: a straight barrel with a ring of flat bolts and a dial with two finger pockets, marked LOCK and UNLOCK.
 
 Lengths in hub units, `Wheel.scale * RIM_GROW` metres each; heights stand on the spoke face. The outer face is +Z and the text's top is +Y.
 """
@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 from mathutils import Vector
-from mathutils.geometry import tessellate_polygon
+from mathutils.geometry import delaunay_2d_cdt
 
 from parts import DARK, LIFT, PAINT, STEEL, TAU, UV_PER_M
 
@@ -17,18 +17,19 @@ if TYPE_CHECKING:
 Point = tuple[float, float]
 Box = tuple[float, float, float, float]         # a decal's place on its sheet: left, bottom, right, top
 
-BOSS = [(1.08, -.04), (1.08, .24), (1.00, .32), (.60, .32)]
-BODY = [(.87, .30), (.87, .60), (.98, .70), (.98, 1.04), (.935, 1.09), (.82, 1.09), (.775, 1.045), (.775, .98), (.73, .98)]        # one barrel, as on the real hub
-DIAL, DIAL_TOP = 0.75, 1.045
-FACE = 1.09                 # the flange's top
-SCREWS, SCREW_RING, SCREW, SCREW_TALL = 6, 0.871, 0.046, 0.75        # the last: height for its radius
-POCKET_TOP, POCKET_CURVE = 0.545, 0.705      # a pocket's outer edge is flatter than the dial, so its tips run out past the text
-GRIP, GRIP_CURVE = 0.23, 1.32       # half the grip bar at its middle, and the radius its sides are drawn with
-POCKET_ROUND, POCKET_DEEP, POCKET_DRAFT = 0.048, 0.17, 0.035
+BOSS = [(1.08, -.04), (1.08, .24), (1.00, .32), (.87, .32)]        # the painted flange
+BODY, WELL, WELL_FOOT = .87, .665, (.63, .98)        # one straight barrel from the flange to the face (owner, 2026-12-30), and the hole the dial sits in
+BODY_BEVEL, BEVEL_MOST = 0.045, 0.027       # the bevel's height; the most in metres, or it shades like a bent face
+DIAL, DIAL_TOP = 0.64, 1.045
+FACE = 1.09                 # the barrel's end
+SCREWS, SCREW_RING, SCREW = 6, 0.7675, 0.039
+POCKET_TOP, POCKET_CURVE = 0.465, 0.6016      # a pocket's outer edge is flatter than the dial, so its tips run out past the text
+GRIP, GRIP_CURVE = 0.1963, 1.1264       # half the grip bar at its middle, and the radius its sides are drawn with
+POCKET_ROUND, POCKET_DEEP, POCKET_DRAFT = 0.041, 0.145, 0.030
 DIAL_CLEAN, POCKET_CLEAN = (0.33, 0.21), (0.68, 0.40)      # where the texture has no long scratch
-TEXT_RING, CAP, GAP = 0.645, 0.122, 0.026
-STROKE = 0.018              # the marks' line, as wide as the letters'
-MARK = 0.15                 # length of the dash and the arrow
+TEXT_RING, CAP, GAP = 0.5504, 0.1041, 0.0222
+STROKE = 0.0154             # the marks' line, as wide as the letters'
+MARK = 0.128                # length of the dash and the arrow
 
 GLYPH_TALL = 123            # pixels
 GLYPHS: dict[str, Box] = {  # TextAtlasDark, laid out as TextAtlas
@@ -57,6 +58,20 @@ def pocket(side: int, grow: float, pieces: int) -> list[Point]:
     return [(float(x), float(side * y)) for x, y in [*right, *left]]
 
 
+def triangles(rings: list[list[Point]]) -> list[list[int]]:
+    """Splits the area between closed outlines, numbered straight through. As even as can be, or the game's rounding turns a sliver over."""
+    flat = [Vector(p) for one in rings for p in one]
+    starts = np.cumsum([0, *(len(one) for one in rings)])
+    edges = [(i, i + 1 if i + 1 < end else start) for start, end in zip(starts, starts[1:]) for i in range(start, end)]
+    points, _, faces, sources, *_ = delaunay_2d_cdt(flat, edges, [], 0, 1e-9)
+
+    def inside(x: float, y: float) -> bool:
+        ends = [(flat[a], flat[b]) for a, b in edges]
+        return sum((a.y > y) != (b.y > y) and a.x + (b.x - a.x) * (y - a.y) / (b.y - a.y) > x for a, b in ends) % 2 == 1
+
+    return [[sources[i][0] for i in face] for face in faces if inside(*(sum((points[i] for i in face), Vector((0, 0))) / 3))]
+
+
 def add_hub(w: "Wheel", base: float, scale: float) -> None:
     """base: metres out to the spoke face."""
     from monster import Turned                  # monster imports this module
@@ -64,22 +79,24 @@ def add_hub(w: "Wheel", base: float, scale: float) -> None:
     def metres(outline: list[Point]) -> list[Point]:
         return [(r * scale, base + z * scale) for r, z in outline]
 
-    fine, sides = w.lod.fine, round(1.5 * w.lod.round_parts)
-    Turned(metres(BOSS), PAINT, round(1.25 * w.lod.round_parts)).add(w)
-    Turned(metres(BODY), STEEL, sides).add(w)
+    fine, sides = w.lod.fine, w.lod.round_parts
+    edge = min(BODY_BEVEL, BEVEL_MOST / scale)
+    body = [(BODY, BOSS[-1][1]), (BODY, FACE - edge), (BODY - edge, FACE), (WELL + edge, FACE), (WELL, FACE - edge), WELL_FOOT]
+    Turned(metres(BOSS), PAINT, sides).add(w)
+    Turned(metres(body), STEEL, sides, bevelled=True).add(w)
     add_dial(w, base, scale, sides)
     if w.lod.nuts != "none":
         for i in range(SCREWS):
             angle = TAU * i / SCREWS
             place = SCREW_RING * scale * math.cos(angle), SCREW_RING * scale * math.sin(angle)
-            w.add_nut(place, base + FACE * scale, angle, SCREW * scale, DARK, SCREW_TALL)
+            w.add_nut(place, base + FACE * scale, 2.4 * i, SCREW * scale)        # each turned its own way, as if tightened by hand
     if fine or w.lod.nuts != "none":
         add_marks(w, "LOCK", 1, base, scale)
         add_marks(w, "UNLOCK", -1, base, scale)
 
 
 def add_dial(w: "Wheel", base: float, scale: float, sides: int) -> None:
-    pieces = {4: 10, 1: 6}.get(w.lod.corner, 4)
+    pieces = {4: 8, 1: 6}.get(w.lod.corner, 4)
     chamfer = w.metal_bevel / math.sqrt(2) / scale if w.lod.fine else 0.0
     deep = w.lod.nuts != "none"                 # far away the pockets are only dark
 
@@ -88,7 +105,7 @@ def add_dial(w: "Wheel", base: float, scale: float, sides: int) -> None:
 
     def fill(rings: list[list[Point]], z: float, material: str, shift: Point) -> None:
         corners = put([p for one in rings for p in one], z)
-        for face in tessellate_polygon([[Vector((x, y, 0)) for x, y in one] for one in rings]):
+        for face in triangles(rings):
             points = [corners[i] for i in face]
             w.metal(points, material, (0, 0, 1), [(x * UV_PER_M + shift[0], y * UV_PER_M + shift[1]) for x, y, _ in points])
 
@@ -105,7 +122,7 @@ def add_dial(w: "Wheel", base: float, scale: float, sides: int) -> None:
 
     edge = round_ring(DIAL)
     top = round_ring(DIAL - chamfer)
-    strip(edge, BODY[-1][1] - .02, edge, DIAL_TOP - chamfer, YELLOW, 1, False)
+    strip(edge, WELL_FOOT[1], edge, DIAL_TOP - chamfer, YELLOW, 1, False)
     if chamfer:
         strip(edge, DIAL_TOP - chamfer, top, DIAL_TOP, YELLOW, 1, True)
     mouths = [pocket(side, chamfer, pieces) for side in (1, -1)]
@@ -150,6 +167,6 @@ def add_marks(w: "Wheel", word: str, side: int, base: float, scale: float) -> No
         decal(x + wide / 2, box(wide, CAP), corners(GLYPHS[letter]))
         x += wide + GAP
     x += 1.2 * GAP
-    head = 0.075
+    head = 0.064
     decal(x + MARK / 2, [(-MARK / 2, -STROKE / 2), (MARK / 2 - head, -STROKE / 2), (MARK / 2 - head, STROKE / 2), (-MARK / 2, STROKE / 2)], corners(SOLID))
-    decal(x + MARK / 2, [(MARK / 2 - head, -0.042), (MARK / 2, 0.0), (MARK / 2 - head, 0.042)], corners(SOLID)[:3])
+    decal(x + MARK / 2, [(MARK / 2 - head, -0.0358), (MARK / 2, 0.0), (MARK / 2 - head, 0.0358)], corners(SOLID)[:3])

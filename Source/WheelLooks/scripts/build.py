@@ -551,7 +551,8 @@ def split_at_straight_corners(faces: list[bmesh.types.BMFace]) -> None:
         before, after = corner.link_loop_prev.vert, corner.link_loop_next.vert
         way = (after.co - before.co).normalized()
         others = [v for v in face.verts if v not in (corner.vert, before, after)]
-        far = max(others, key=lambda v: (v.co - before.co).cross(way).length)
+        off = [(v.co - before.co).cross(way).length for v in others]
+        far = max((v for v, long in zip(others, off) if long > 0.8 * max(off)), key=lambda v: (v.co - corner.vert.co).length)       # of two about as far, the longer cut: no sliver
         faces += [face, bmesh.utils.face_split(face, corner.vert, far)[0]]
 
 
@@ -639,7 +640,7 @@ def is_hard(edge: bmesh.types.BMEdge, names: list[str], strip: bmesh.types.BMLay
         if flat[1] > 0.99999 > 0.97 > flat[0]:                          # flat disc and hub faces keep their own light
             return True
     bend = math.degrees(edge.calc_face_angle(0))
-    return bend > 62 or (bend > 27 and materials[0] == materials[1] == STEEL)
+    return bend > 62 or (bend > 27 and materials[0] == materials[1] == STEEL and not (a[strip] or b[strip]))
 
 
 @dataclass
