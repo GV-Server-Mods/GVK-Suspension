@@ -30,6 +30,7 @@ sys.path[:0] = [p for p in (str(Path(__file__).parent), OPT.shapely) if p]
 
 from mathutils import Matrix, Vector  # noqa: E402
 from mathutils.geometry import delaunay_2d_cdt  # noqa: E402
+from mathutils.kdtree import KDTree  # noqa: E402
 from shapely import LineString, Point, Polygon, box  # noqa: E402
 from shapely.affinity import scale, translate  # noqa: E402
 
@@ -501,12 +502,25 @@ def to_beveled_object(m: Mesh, name: str) -> bpy.types.Object:
         f.smooth = True
     for e in bm.edges:
         e.smooth = len(e.link_faces) < 2 or (len(e.link_faces) == 2 and not is_hard(e, names, strip))
-    normals = bevel_normals(bm, names, m.ground)
+    normals = set_lights(bm, bevel_normals(bm, names, m.ground), m.lights)
     bm.faces.layers.int.remove(bm.faces.layers.int["bevel"])
     bm.to_mesh(me)
     bm.free()
     me.normals_split_custom_set(normals)
     return bpy.data.objects.new(name, me)
+
+
+def set_lights(bm: bmesh.types.BMesh, normals: list[Vector], lights: list[tuple[Vector, Vector]]) -> list[Vector]:
+    """Corners at a point whose light was set by hand take that light."""
+    if not lights:
+        return normals
+    tree = KDTree(len(lights))
+    for i, (point, _) in enumerate(lights):
+        tree.insert(point, i)
+    tree.balance()
+    nearest = [tree.find(vert.co) for vert in bm.verts]
+    corners = [loop.vert.index for face in bm.faces for loop in face.loops]
+    return [lights[nearest[corner][1]][1] if nearest[corner][2] < 5e-4 else normal for corner, normal in zip(corners, normals)]
 
 
 def bevel_normals(bm: bmesh.types.BMesh, names: list[str], ground: Callable[[Vector], Vector] | None) -> list[Vector]:
