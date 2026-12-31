@@ -47,6 +47,7 @@ GVK renders, each with `_Right` and `_Left` unless marked:
 | `<size>_Short_Track_Suspension` | Short Track (hidden from the G menu) | Keen's `MotorSuspensionCompact` (`...Large` for 5x5) with a track wheel |
 | `2x2_`, `3x3_`, `5x5_Short_Suspension` | Keen's Short and Small Short 2x2 to 5x5 | Keen's compact with Keen's tire |
 | `WheelSuspension7x7`, `WheelShortSuspension7x7` | 7x7 suspensions, regular and short | Keen's `MotorSuspensionLarge` and `MotorSuspensionCompactLarge` with the 7x7 tire |
+| `7x7_Lifted_Short_Suspension` | 7x7 Lifted Short, large and small (2026-12-30) | `LiftedMotorSuspensionCompactLarge` with the 7x7 tire |
 | `TankTrackWheelBlock1x1`, `3x3` (no Left) | Track Wheel 1x1 and 3x3 | `TankWheelBlock1x1`, `TankWheelBlock3x3` |
 | `RealTrackWheel<size>`, `Wheel7x7` (no Left) | The GVK track wheels and the 7x7 tire | The wheel alone |
 

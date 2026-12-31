@@ -35,6 +35,7 @@ ICONS = {
     "2x2_Lifted_Short_Suspension": ("large", "LiftedMotorSuspensionCompact", "WheelSuspension2x2_Large"),
     "3x3_Lifted_Short_Suspension": ("large", "LiftedMotorSuspensionCompact", "WheelSuspension3x3_Large"),
     "5x5_Lifted_Short_Suspension": ("large", "LiftedMotorSuspensionCompactLarge", "WheelSuspension5x5_Large"),
+    "7x7_Lifted_Short_Suspension": ("large", "LiftedMotorSuspensionCompactLarge", "WheelMonster7x7"),
     "1x1_Lifted_Short_Offroad_Suspension": ("large", "LiftedMotorSuspensionCompact", "WheelSuspension1x1_Racing_Large"),
     "2x2_Lifted_Short_Offroad_Suspension": ("large", "LiftedMotorSuspensionCompact", "WheelSuspension2x2_Racing_Large"),
     "3x3_Lifted_Short_Offroad_Suspension": ("large", "LiftedMotorSuspensionCompact", "WheelSuspension3x3_Racing_Large"),

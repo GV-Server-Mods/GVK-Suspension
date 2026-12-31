@@ -10,26 +10,29 @@ covers:
   - Content/Models/SmallWheelMonster*.mwm
   - Content/Data/CubeBlocks_Suspension_Vanilla_7x7.sbc
   - Content/Data/CubeBlocks_RealWheels_7x7.sbc
+  - Content/Data/CubeBlocks_Suspension_LiftedShort_Regular.sbc
 ---
 
 # Monster truck tire
 
-A round balloon tire with straight worn bars on a plain windowed wheel, in the block's paint (hub [#984](https://github.com/GV-Server-Mods/GVK-Settings/issues/984)). It is the wheel of every 7x7 suspension, and the "Monster" entry of the [wheel look list](wheel-look-picker.md) on 1x1 to 5x5, large and small grid. Every part is our own; the suspension arms are Keen's, named from the SBC.
+A round balloon tire with straight worn bars on a plain windowed wheel, in the block's paint (hub [#984](https://github.com/GV-Server-Mods/GVK-Settings/issues/984)). It is the wheel of every 7x7 suspension, and the "Monster" entry of the [wheel look list](wheel-look-picker.md) on 1x1 to 5x5, large and small grid. Every part is our own; the suspension arms are Keen's or the mod's lifted copy of one, named from the SBC.
 
 ![The five large-grid sizes on Keen's regular arms](monster-wheel/sizes.jpg)
 
 ## The 7x7 blocks
 
-| Block | Subtypes (large; small has `Small` in front) | Keen's arm |
+| Block | Subtypes (large; small has `Small` in front) | Arm |
 | --- | --- | --- |
 | 7x7 Short Suspension | `Suspension7x7`, `Suspension7x7mirrored` | short 5x5, `MotorSuspensionCompactLarge` |
 | 7x7 Suspension | `RegularSuspension7x7`, `RegularSuspension7x7mirrored` | regular 5x5, `MotorSuspensionLarge` |
+| 7x7 Lifted Short Suspension | `LiftedShortSuspension7x7`, `LiftedShortSuspension7x7mirrored` | the 5x5 Lifted Short's arm, `LiftedMotorSuspensionCompactLarge` (small `SmallLiftedMotorSuspensionCompactLarge`) |
 
 - The short blocks are the old 7x7 blocks: they keep their subtypes, stats and wheel subtypes, so existing vehicles and blueprints load (owner: "keep it backwards compatible"). `ModelOffset` y -1.25 (small -0.25) sets the short arm on the hull.
 - Existing vehicles keep their wheel position and ride height: the wheel's origin stays 11.24 m from the hull (small 1.99 m), and the collision is the old 8.25 m ball (small 1.65 m) at the middle of the tire.
-- Both arms share one wheel. The regular arm holds it 2.35 m farther out.
+- All three arms share one wheel. The regular arm holds it 2.35 m farther out.
+- The Lifted Short (owner, 2026-12-30: "lets do a lifted short 7x7 too") is the 7x7 Short on the 5x5 Lifted Short's arm, made as the other Lifted Short blocks are: the same stats, mount points, `ModelOffset` and sizes of travel as the 7x7 Short, the arm's own build stages, and the lifted badge on its icon. The vehicle rides 3.86 m higher than on the Short (small 0.81 m): the wheel point is 3.96 m down the arm against Keen's 0.10 (`electric_motor` dummy, read from both models). It sits in the Lifted Short groups. The small block keeps the small 7x7 Short's travel (-0.50 to 0.35 m), since the small Lifted Short values come from Zantulo's small Lifted blocks and he made no 7x7.
 
-![The short and the regular 7x7 from the hull side](monster-wheel/7x7-arms.jpg)
+![The short, the lifted short and the regular 7x7 from the hull side, a hull block on each arm](monster-wheel/7x7-arms.jpg)
 
 ## Shape
 
@@ -54,7 +57,7 @@ A round balloon tire with straight worn bars on a plain windowed wheel, in the b
 
 Checked over 7 heights and 9 steering angles up to full lock, on every arm that takes each size:
 
-- 3x3, 5x5 and 7x7 touch no arm, on either grid. Least room: the small 7x7 on Keen's regular arm, 15 mm (0.03 cells).
+- 3x3, 5x5 and 7x7 touch no arm, on either grid. Least room: the small 7x7 on Keen's regular arm, 15 mm (0.03 cells). On the lifted arm the 7x7 keeps 0.53 m (small 40 mm), and its inner face stays 1.22 m off the hull (small 0.13 m), the same as on the Short.
 - Large 1x1 touches none. The 2x2 cuts into Keen's regular 3x3 arm in 10 of 63 positions, at full droop and full lock, up to 144 mm deep (small 29 mm); the LAV does in 26.
 - The small 1x1 cuts into four of its six arms in 6 to 14 of 63 positions, up to 12 mm deep; the LAV does in 28 to 42.
 
