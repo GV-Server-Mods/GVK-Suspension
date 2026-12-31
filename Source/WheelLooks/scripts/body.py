@@ -26,7 +26,7 @@ WIDE = 0.93             # tyre radii per radian
 LEVEL = 0.35            # on the flat map, how much a tyre radius along the skin counts against a radian of its turning
 ON_ROW = 0.0025         # a foot point this near a row of the grid belongs to it
 ON_CIRCLE = 5e-4        # a bar's last point this near the tread's end lies on it
-ON_FOLD = 1e-3          # a foot point this near a texture line, in repeats, lies on it
+ON_FOLD = 3e-3          # a foot point this near a texture line, in repeats, lies on it
 HAIRLINE = 1e-3         # metres: the body has no triangle flatter than this
 MARGIN = 0.7            # radians the flat map runs on past a full turn
 
@@ -260,6 +260,14 @@ def without_hairlines(triangles: list[Triangle], points: list[Vector], thin: flo
     return list(found.values())
 
 
+def body_uv(w: "Wheel", spot: Spot) -> tuple[float, float]:
+    """The texture at a body point. A bar's foot a hair off a line where the texture turns back takes the line's own: past it the
+    texture runs back the other way, which smeared a long triangle there or cut a scrap off it."""
+    s, angle = spot
+    u, v = w.texture.uv(0.0 if abs(s) < ON_ROW else s, angle)
+    return (round(u) if w.lod.folds and abs(u - round(u)) < ON_FOLD else u), v
+
+
 def add_fitted_body(w: "Wheel") -> None:
     """The tyre body round the blocks that already stand on it."""
     from monster import fold                    # monster imports this module
@@ -270,7 +278,7 @@ def add_fitted_body(w: "Wheel") -> None:
     for triangle in without_hairlines(FlatMap(body).triangles(), body.points, HAIRLINE / w.radius):
         s, angle = (sum(spot[k] for _, spot in triangle) / 3 for k in (0, 1))
         if 0 <= angle < TAU and not body.marks.covers(angle, s):
-            points, uvs = [body.points[i] for i, _ in triangle], [w.texture.uv(*spot) for _, spot in triangle]
+            points, uvs = [body.points[i] for i, _ in triangle], [body_uv(w, spot) for _, spot in triangle]
             for cut in (p for piece, _ in fold(points, uvs) for p in piece if min((p - q).length for q in points) > 1e-6):
                 w.shine(cut, w.skin.place(*w.ground.spot(cut))[1])
             w.rubber(points, WALL if abs(s) < w.tread.corner else RUBBER, uvs)

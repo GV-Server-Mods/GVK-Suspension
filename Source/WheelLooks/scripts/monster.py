@@ -45,6 +45,7 @@ HARD_BEND = math.radians(50.0)                  # a metal corner that turns less
 SPOKE = 0.40                                    # the metal between two windows, metres on the 7x7
 OPEN_IN = 1.62                                  # a spoke opening's long sides run round the axle: the inner one's radius, metres on the 7x7 before RIM_GROW
 PLAIN_TIP, PLAIN_DIVE = 0.019, 0.026            # how deep a plain bar's tip and end go: the tyre's few flat sides lie up to 0.015 under its round there
+SAME_FOOT = 0.1                                 # two lines' feet nearer than this share of the bevel are one
 ON_MIDDLE = 5e-4                                # a foot this near the tyre's middle line stands on it
 TAIL = 0.014                                    # a plain bar's last stretch, which slips under the skin so no lip shows
 RUBBER_SEAM = 0.047                             # the row where dry and smooth rubber are the same picture
@@ -331,12 +332,12 @@ class Wheel:
         self.mesh.lights.append((Vector((point.x * self.radius, point.y * self.radius * self.turn, point.z * self.radius + self.size.middle)),
                                  Vector((normal.x, normal.y * self.turn, normal.z))))
 
-    def add_nut(self, place: tuple[float, float], base: float, spin: float, size: float) -> None:
-        """A bolt on the outer face, metres: a low flat-topped hex with a bolt head decal over all of its top (owner, 2026-12-30)."""
+    def add_nut(self, place: tuple[float, float], base: float, spin: float, size: float, low: float = 0.0) -> None:
+        """A bolt on the outer face, metres: a low flat-topped hex with a bolt head decal over all of its top (owner, 2026-12-30). low: its least height."""
         u, v, flat = HEX_HEAD
         turns = [TAU * i / 6 for i in range(6)]
         around = [(place[0] + size * math.cos(spin + t), place[1] + size * math.sin(spin + t)) for t in turns]
-        top = base + NUT_TALL * size
+        top = base + max(NUT_TALL * size, low)
         if not self.lod.cut:                    # far away the decal alone, on one square
             side = [TAU * i / 4 for i in range(4)]
             self.metal([(place[0] + size * math.cos(t), place[1] + size * math.sin(t), base + self.size.lift) for t in side], DECALS, (0, 0, 1), [(u + flat * math.cos(t), v + flat * math.sin(t)) for t in side])
@@ -540,6 +541,7 @@ class Column:
     uv_down: UV = (0.0, 0.0)                            # the texture's way down the wall, and out along it
     uv_out: UV = (0.0, 0.0)
     splay: Vector | None = None                         # the way out of the foot bevel for each metre it drops; None: on along the wall's
+    low: Vector | None = None                           # the foot itself, where it is another column's
 
     def point(self, down: float, out: float) -> Vector:
         return self.top + (self.out + self.beside) * out - self.normal * down
@@ -576,7 +578,7 @@ class Column:
         upper = self.spot(wall, WALL_SLOPE * wall, 1.1 * wall)
         s, angle = ground.spot(upper[0] + way * climb)
         uv = self.spot(wall + climb, WALL_SLOPE * wall + FOOT_SLOPE * climb, 1.1 * wall + FOOT_LONG * climb)[1]
-        return [upper, (ground.skin.place(s if abs(s) > ON_MIDDLE else 0.0, angle)[0], uv)]
+        return [upper, (self.low or ground.skin.place(s if abs(s) > ON_MIDDLE else 0.0, angle)[0], uv)]
 
 
 @dataclass
@@ -595,6 +597,15 @@ class Block:
         self.last = len(self.rows[0].points) - 1
         self.bevel, self.chamfer = (self.wheel.bevel, self.wheel.chamfer) if self.wheel.lod.cut and not self.plain else (0.0, 0.0)
         self.sides = [[self._side(i, j) for j in (0, self.last)] for i in range(len(self.rows))]
+        if self.bevel and self.tail < len(self.rows):
+            self._share_foot()
+
+    def _share_foot(self) -> None:
+        """On the 1x1 the dark wall stops right past the shoulder corner. The feet of those two lines all but meet, and the scrap between them lay inside out."""
+        for before, column in zip(self.sides[self.tail - 1], self.sides[self.tail]):
+            one, two = (side.foot(self.wheel.ground, self.bevel)[1][0] for side in (before, column))
+            if (one - two).length < SAME_FOOT * self.bevel:
+                column.low = one
 
     def _ways(self, i: int, j: int) -> list[Vector]:
         """The edge's way before and after a row."""
@@ -1436,9 +1447,11 @@ def add_axle(w: Wheel, at: Heights, axle: Axle) -> None:
         Turned([(tube, at.disc), (tube, attach)], PAINT, w.lod.axle, -1).add(w)
         Turned([(tube, attach), (0, attach)], MOUNT, w.lod.axle, -1).add(w)
         return
+    neck = attach - axle.collar - .02 * e
+    end = neck if axle.neck > tube + .14 * k else attach - axle.collar       # the small 1x1's neck is the wider one and would cover the collar's last bit
     parts = [([(tube, at.hub - .02), (tube, attach - axle.collar - .26 * e)], PAINT),
-             ([(tube - .02, attach - axle.collar - .28 * e), (tube + .14 * k, attach - axle.collar - .28 * e), (tube + .14 * k, attach - axle.collar), (axle.neck, attach - axle.collar)], DARK),
-             ([(axle.neck, attach - axle.collar - .02 * e)] + [(r, attach - out) for r, out in axle.end[::-1]], MOUNT)]
+             ([(tube - .02, attach - axle.collar - .28 * e), (tube + .14 * k, attach - axle.collar - .28 * e), (tube + .14 * k, end), (axle.neck, end)], DARK),
+             ([(axle.neck, neck)] + [(r, attach - out) for r, out in axle.end[::-1]], MOUNT)]
     for outline, material in parts:
         Turned(outline, material, w.lod.axle, -1).add(w)
 

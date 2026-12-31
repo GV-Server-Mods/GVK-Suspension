@@ -23,6 +23,8 @@ BODY_BEVEL, BEVEL_MOST = 0.045, 0.027       # the bevel's height; the most in me
 DIAL, DIAL_TOP = 0.64, 1.045
 FACE = 1.09                 # the barrel's end
 SCREWS, SCREW_RING, SCREW = 6, 0.7675, 0.039
+SCREW_LOW = 1.25            # the least a screw's top lies over the face, in decal gaps: the small 3x3's lay close enough to flicker
+CLEAR = 2e-3                # metres: build.py joins edges nearer than this
 POCKET_TOP, POCKET_CURVE = 0.465, 0.6016      # a pocket's outer edge is flatter than the dial, so its tips run out past the text
 GRIP, GRIP_CURVE = 0.1963, 1.1264       # half the grip bar at its middle, and the radius its sides are drawn with
 POCKET_ROUND, POCKET_DEEP, POCKET_DRAFT = 0.041, 0.145, 0.030
@@ -89,7 +91,8 @@ def add_hub(w: "Wheel", base: float, scale: float) -> None:
         for i in range(SCREWS):
             angle = TAU * i / SCREWS
             place = SCREW_RING * scale * math.cos(angle), SCREW_RING * scale * math.sin(angle)
-            w.add_nut(place, base + FACE * scale, 2.4 * i, SCREW * scale)        # each turned its own way, as if tightened by hand
+            low = SCREW_LOW * w.size.lift if SCREW * scale > 2 * w.size.lift else 0.0       # the two smallest hubs' are too small to show it
+            w.add_nut(place, base + FACE * scale, 2.4 * i, SCREW * scale, low)        # each turned its own way, as if tightened by hand
     if w.lod.cut:
         add_marks(w, "LOCK", 1, base, scale)
         add_marks(w, "UNLOCK", -1, base, scale)
@@ -142,8 +145,9 @@ def add_dial(w: "Wheel", base: float, scale: float, sides: int) -> None:
             w.metal([one[i], one[j], two[j], two[i]], material, (*(away / np.linalg.norm(away)), 1.0 if bevel else 0.05), bevel=bevel)
 
     edge = round_ring(DIAL)
+    foot = round_ring(WELL_FOOT[0]) if (DIAL - WELL_FOOT[0]) * scale < CLEAR else edge       # on the 1x1 the two would be joined by scraps
     top = round_ring(DIAL - chamfer)
-    strip(edge, WELL_FOOT[1], edge, DIAL_TOP - chamfer, YELLOW, 1, False)
+    strip(foot, WELL_FOOT[1], edge, DIAL_TOP - chamfer, YELLOW, 1, False)
     if chamfer:
         strip(edge, DIAL_TOP - chamfer, top, DIAL_TOP, YELLOW, 1, True)
     mouths = [pocket(side, chamfer, pieces) for side in (1, -1)]
