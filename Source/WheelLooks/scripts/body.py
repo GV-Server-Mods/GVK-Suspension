@@ -148,7 +148,7 @@ class BodyPoints:
         feet = [(i, s, w.texture.uv(s, angle)[0]) for i, (angle, s) in enumerate(self.spots)]
         for k in range(w.texture.repeats):
             line = [i for i, _, u in feet if abs(math.remainder(u - k, w.texture.repeats)) < ON_FOLD]
-            line += [i for s in (*(-s for s in w.rows[:0:-1]), *w.rows) if (i := self._add_free(0, s, w.texture.fold_angle(k, s), clear=0.2 * w.lod.clear)) is not None]
+            line += [i for s in (*(-s for s in w.rows[:0:-1]), *w.rows) if (i := self._add_free(0, s, w.texture.fold_angle(k), clear=0.2 * w.lod.clear)) is not None]
             line.sort(key=lambda i: self.spots[i][1])
             for a, b in zip(line, line[1:]):
                 start, end = self.spots[a], self._beside(a, b)
@@ -164,10 +164,10 @@ class BodyPoints:
 
     def _add_row(self, n: int, s: float, shares: Sequence[float]) -> None:
         """The same few points beside every bar, so the triangles are even and shade evenly. shares: of the way from one bar's middle to the next.
-        A line runs along the tyre's edge, and where its two rubbers meet."""
+        A line runs along the tyre's edge, where its two rubbers meet, and where the texture turns back down the sidewall."""
         w = self.wheel
         pitch, middles = TAU / w.spec.bars, w.middles[1 if s > 0 else -1]
-        edge, seam = abs(s) == w.rows[-1], abs(s) == w.tread.corner
+        edge, seam = abs(s) == w.rows[-1], abs(s) == w.tread.corner or abs(s) in w.texture.rings(w.rows[-1])
         at = w.tread.angle(min(abs(s), w.tread.foot))
         found = [self._add_free(n, s, middle + at + share * pitch, edge) for middle in middles for share in shares]
         if edge or seam:

@@ -48,6 +48,8 @@ PLAIN_TIP, PLAIN_DIVE = 0.019, 0.026            # how deep a plain bar's tip and
 ON_MIDDLE = 5e-4                                # a foot this near the tyre's middle line stands on it
 TAIL = 0.014                                    # a plain bar's last stretch, which slips under the skin so no lip shows
 RUBBER_SEAM = 0.047                             # the row where dry and smooth rubber are the same picture
+BLOTCHED_SEAM = 0.339                           # another such row: the 1x1's sidewall is a quarter of the picture, and below the first row that is all fine lines round the tyre
+SIDE_LONG = 1.03                               # the sidewall's texture is this much longer than wide: no size then turns it back within a hair of the rim
 SHEET = 0.030                                   # half the thickness of the rim's metal, metres on the 7x7
 LIP_EDGE = 4.611 - RIM_IN                                # radius of the lip's edge, metres on the 7x7
 BODY = 5.2                                      # half the 7x7's tyre body width, metres, which the lip's heights are for
@@ -70,12 +72,13 @@ class Spec:
     out: float = 0.0        # metres the whole wheel sits farther out, so it clears its arm
     open_out: float = 2.425 * FACE_IN   # the outer long side's radius: the opening reaches as far out as its corners did when it was straight
     bevel: float = 0.039    # metres across each bevel of a tread block, as on Keen's 3x3 and 5x5: it doesn't grow with the wheel, but shrinks on the two small ones
+    seam: float = RUBBER_SEAM           # the texture's row at the shoulder's corner
     close: dict[str, int] = field(default_factory=dict)     # what a small wheel has fewer of close up, by MonsterLod's names
 
 
 SMALL_BAR = 13 / 15 * 1.15                      # the 3x3 and smaller: the owner's "about 15% wider" of 2026-12-30
 SPECS = {
-    "1x1": Spec(1.00, 15, SMALL_BAR, 1.00, 8, 8, 0.025, 32, False, out=0.10, bevel=0.016,
+    "1x1": Spec(1.00, 15, SMALL_BAR, 1.00, 8, 8, 0.025, 32, False, out=0.10, bevel=0.016, seam=BLOTCHED_SEAM,
                 close=dict(side=4, bar=4, corner=2, arc=3, round_parts=24, axle=16, lip=2)),
     "2x2": Spec(1.50, 15, SMALL_BAR, 1.00, 8, 8, 0.050, 40, False, bevel=0.026),
     "3x3": Spec(1.50, 15, SMALL_BAR, 1.00, 8, 8, 0.075, 40, False),
@@ -364,26 +367,35 @@ class Wheel:
 class Texture:
     """Where the rubber's texture lies on the skin.
 
-    The sidewall is one repeat from the shoulder corner to the rim, and the round is a whole even number, so no repeat line falls on
-    the sidewall. The tread has the round's own scale both ways, or the grooves would show it stretched (owner, 2026-12-30)."""
+    The round is a whole even number of repeats, about the same per metre on every size, so it closes where the texture turns back.
+    The tread and the sidewall have the round's own scale both ways, or they would show it stretched (owner, 2026-12-30). The repeats
+    crowd toward the rim, so the scale down the sidewall follows the radius."""
 
     def __init__(self, wheel: Wheel) -> None:
         self.per_radius = 0.43 * wheel.radius
         self.along = 0.38 * wheel.radius                    # along a bar's top
-        self.repeats = 2 * round(0.7 * TAU * self.per_radius / 2)
+        self.repeats = 2 * round(wheel.radius)
         self.corner = wheel.tread.corner
-        self.side = (1 - RUBBER_SEAM) / (wheel.skin.end - self.corner)
+        self.first = 1 - wheel.spec.seam
         self.top = self.repeats / TAU
+        self.places = np.linspace(self.corner, wheel.skin.end, 400)
+        rate = np.array([self.top / SIDE_LONG / wheel.skin.at(s)[0] for s in self.places])
+        self.down = np.concatenate([[0], np.cumsum((rate[1:] + rate[:-1]) / 2 * np.diff(self.places))])
 
-    def fold_angle(self, k: int, s: float) -> float:
+    def fold_angle(self, k: int) -> float:
         """Where whole repeat k lies, and with it a line along which the texture turns back."""
-        return (k + max(0.0, abs(s) - self.corner) * 0.45 * self.per_radius) * TAU / self.repeats
+        return k * TAU / self.repeats
+
+    def rings(self, end: float) -> list[float]:
+        """The places down the sidewall, short of its end, where the texture turns back the other way."""
+        lines = np.arange(self.first,np.interp(end, self.places, self.down) - ON_LINE)
+        return [float(np.interp(line, self.down, self.places)) for line in lines]
 
     def uv(self, s: float, angle: float) -> UV:
         past = abs(s) - self.corner
         if past <= 0:
-            return angle / TAU * self.repeats, 1 - RUBBER_SEAM + past * self.top
-        return angle / TAU * self.repeats - past * 0.45 * self.per_radius, 1 - RUBBER_SEAM - past * self.side
+            return angle / TAU * self.repeats, self.first + past * self.top
+        return angle / TAU * self.repeats, self.first - float(np.interp(abs(s), self.places, self.down))
 
 
 class Ground:
@@ -859,6 +871,16 @@ def ridge_rows(w: Wheel) -> list[RidgeRow]:
             ((-1 / 2, 0.0, 0.0), (-1 / 6, RIDGE_TALL, RIDGE_LEAN), (1 / 6, RIDGE_TALL, -RIDGE_LEAN), (1 / 2, 0.0, 0.0))]
 
 
+def through(rows: np.ndarray, rings: list[float], fixed: int) -> list[float]:
+    """The rows with the nearest one moved onto each ring, where the texture turns back, or a ring more once none is left to move.
+    The first few and the last one stay. A triangle across a ring would be cut into scraps."""
+    free = [float(s) for s in rows[fixed:-1]]
+    for ring in rings:
+        if free:
+            free.remove(min(free, key=lambda s: abs(s - ring)))
+    return [*rows[:fixed], *sorted([*free, *rings]), rows[-1]]
+
+
 def body_rows(w: Wheel) -> list[float]:
     """The rings of the tyre body from its middle to one edge. They lie where the bars' lines do, so the triangles between two bars are even."""
     lines, corner = bar_places(w), w.lod.bar + 1
@@ -868,6 +890,8 @@ def body_rows(w: Wheel) -> list[float]:
     if w.ridge:                                         # its first line stands in the first row's place
         ridge = [row.place for row in w.ridge]
         sidewall = np.concatenate([[w.tread.foot], ridge, w.skin.spaced(ridge[-1], end, w.lod.side - 1, 8.0)[1:]])
+    if w.lod.folds:
+        sidewall = through(sidewall, w.texture.rings(end), 1 + len(w.ridge))
     return [float(s) for s in (0.0, *lines[1:corner - 1], w.tread.corner, *below, *sidewall)]
 
 
