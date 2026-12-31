@@ -1,0 +1,22 @@
+# The 7x7 blocks (hub #984): the old blocks on Keen's short arm, the new ones on its regular arm, the lifted short on the lifted 5x5 arm, one wheel for all three, with its build stages; saves and comes back
+clear
+build a LargeBlockArmorBlock@0,-2,0 LargeBlockArmorBlock@0,-1,0 LargeBlockArmorBlock@0,0,0 LargeBlockArmorBlock@0,0,1 LargeBlockArmorBlock@0,-1,1 LargeBlockBatteryBlock@0,1,0 Suspension7x7@1,-2,0:Forward,Right Suspension7x7mirrored@-3,-2,0:Forward,Left at=space ship noplate
+build b LargeBlockArmorBlock@0,-2,0 LargeBlockArmorBlock@0,-1,0 LargeBlockArmorBlock@0,0,0 LargeBlockArmorBlock@0,0,1 LargeBlockArmorBlock@0,-1,1 LargeBlockBatteryBlock@0,1,0 RegularSuspension7x7@1,-2,0:Forward,Right RegularSuspension7x7mirrored@-3,-2,0:Forward,Left at=a+0,80,0 ship noplate
+build e LargeBlockArmorBlock@0,-2,0 LargeBlockArmorBlock@0,-1,0 LargeBlockArmorBlock@0,0,0 LargeBlockArmorBlock@0,0,1 LargeBlockArmorBlock@0,-1,1 LargeBlockBatteryBlock@0,1,0 LiftedShortSuspension7x7@1,-2,0:Forward,Right LiftedShortSuspension7x7mirrored@-3,-2,0:Forward,Left at=a+0,160,0 ship noplate
+until a/Suspension attached=true within=20
+until b/Suspension attached=true within=20
+until e/Suspension attached=true within=20
+expect a/Suspension model~MotorSuspensionCompactLarge.mwm
+expect b/Suspension model~MotorSuspensionLarge.mwm
+expect e/Suspension model~LiftedMotorSuspensionCompactLarge.mwm
+expect */=RealWheel7x7 model~\WheelMonster7x7.mwm
+expect */=RealWheel7x7mirrored model~\WheelMonster7x7mirrored.mwm
+construct */=RealWheel7x7 grind amount=1500
+until */=RealWheel7x7 model~WheelMonster7x7_BS within=3
+construct */=RealWheel7x7 weld amount=100000
+until */=RealWheel7x7 model~\WheelMonster7x7.mwm within=3
+save
+reload
+until a/Suspension attached=true within=20
+until b/Suspension attached=true within=20
+until e/Suspension attached=true within=20

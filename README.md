@@ -37,6 +37,7 @@ The suspensions, wheels and tank tracks of the **GV: Deserts of Kharak (GVK)** s
 | [gvk-treads.md](Docs/design/gvk-treads.md) | The Kharak Tread, Kharak Double Tread, Kharak Tread Mk II and Rubber Track, their wheels and how the Tank Tracks values are worked out |
 | [track-wheel-swap.md](Docs/design/track-wheel-swap.md) | Track wheels shown by swapping the wheel model, and the suspension blocks that swap |
 | [wheel-look-picker.md](Docs/design/wheel-look-picker.md) | The "Wheel look" list in the suspension's terminal, its script and wheel models, and the soft ground ruts |
+| [monster-wheel.md](Docs/design/monster-wheel.md) | The monster truck tire: the 7x7 suspensions and wheel, and the "Monster" look on the other sizes |
 | [icons.md](Docs/design/icons.md) | The full-color block icons and how they are rendered with SEUT |
 
 ## Quick links
@@ -47,5 +48,5 @@ The suspensions, wheels and tank tracks of the **GV: Deserts of Kharak (GVK)** s
 ## Credits
 - Digi, for Tank Tracks and for shipping the wheel swap crash fix.
 - Zantulo, for the lifted suspension models.
-- theimmersion, for the 7x7 wheels.
+- theimmersion, for the first 7x7 wheels.
 - Keen Software House, for the vanilla suspensions and wheels the GVK blocks are built on.

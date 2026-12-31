@@ -1,6 +1,6 @@
 """Build the wheel look models (Docs/design/wheel-look-picker.md) as SEUT scenes in one .blend.
 
-    blender -b --python build.py -- <out.blend> [--shapely <folder>] [--only Baserunner|LAV|Mecanum] [--size 1x1|2x2|3x3|5x5]
+    blender -b --python build.py -- <out.blend> [--shapely <folder>] [--only Baserunner|LAV|Mecanum|Monster] [--size 1x1|2x2|3x3|5x5|7x7]
 
 Blender keeps the add-ons on (no --factory-startup): SEUT makes the scenes. The wheel's axle is Blender Z, its outer
 face +Z, as in Keen's tires. The plain model is the right-hand wheel (Keen's "Wheel Suspension 3x3 Right"); the
@@ -30,9 +30,11 @@ sys.path[:0] = [p for p in (str(Path(__file__).parent), OPT.shapely) if p]
 
 from mathutils import Matrix, Vector  # noqa: E402
 from mathutils.geometry import delaunay_2d_cdt  # noqa: E402
+from mathutils.kdtree import KDTree  # noqa: E402
 from shapely import LineString, Point, Polygon, box  # noqa: E402
 from shapely.affinity import scale, translate  # noqa: E402
 
+import monster  # noqa: E402
 from mecanum import LODS, RollerLod, mecanum_mesh  # noqa: E402
 from parts import (BEVEL, DARK, EDGE, MOUNT, PAINT, RUBBER, STEEL, TAU, UV_PER_M, V3, WALL, WHITE, Lod, Mesh, Profile, Size, add_bolt, add_modelled_bolt, add_face_seam, add_back_nut, add_lathe,  # noqa: E402
                    planar_uv, simplify)
@@ -45,15 +47,24 @@ SIZES = {s.name: s for s in (
     Size("1x1", 1.286, 1.088, 0.091, -1.901, [(0.0, -2.24), (0.12, -2.24), (0.14, -2.215), (0.14, -2.07), (0.235, -2.07), (0.255, -2.05), (0.255, -1.25)], 1.45),
     Size("2x2", 2.567, 1.059, 0.584, -1.129, [(0.0, -1.49), (0.18, -1.49), (0.207, -1.465), (0.207, -1.18), (0.333, -1.18), (0.367, -1.147), (0.367, -0.72), (0.40, -0.667)]),
     Size("3x3", 3.85, 1.588, 0.8765, -1.711, [(0.0, -2.24), (0.27, -2.24), (0.31, -2.20), (0.31, -1.77), (0.50, -1.77), (0.55, -1.72), (0.55, -1.08), (0.60, -1.00)]),
-    Size("5x5", 6.335, 3.334, 0.768, -4.071, [(0.0, -5.05), (0.52, -5.05), (0.58, -4.97), (0.58, -4.30), (0.87, -4.30), (0.92, -4.23), (0.92, -3.20), (1.0, -3.05)], fine=0.75, curve=0.95, crease=8.0))}
+    Size("5x5", 6.335, 3.334, 0.768, -4.071, [(0.0, -5.05), (0.52, -5.05), (0.58, -4.97), (0.58, -4.30), (0.87, -4.30), (0.92, -4.23), (0.92, -3.20), (1.0, -3.05)], fine=0.75, curve=0.95, crease=8.0),
+    # the mod's own size, on Keen's 5x5 arms; its middle and attach point keep vehicles built with the old 7x7 wheel in place
+    Size("7x7", 9.02, 5.597, 0.987, -5.710, []))}
 # Keen's small tires sit elsewhere on the arm than its large ones, on their own axles: attach point and axle at large size
 SMALL: dict[str, tuple[float, Profile]] = {
     "1x1": (-1.566, [(0.0, -2.55), (0.16, -2.55), (0.255, -2.49), (0.255, -1.25)]),
     "2x2": (-1.175, [(0.0, -1.46), (0.34, -1.46), (0.38, -1.42), (0.38, -0.72), (0.40, -0.667)]),
     "3x3": (-1.772, [(0.0, -2.19), (0.50, -2.19), (0.56, -2.13), (0.56, -1.08), (0.60, -1.00)]),
-    "5x5": (-4.657, [(0.0, -5.00), (0.40, -5.00), (0.46, -4.94), (0.46, -3.32), (0.87, -3.32), (0.92, -3.27), (0.92, -3.20), (1.0, -3.05)])}
+    "5x5": (-4.657, [(0.0, -5.00), (0.40, -5.00), (0.46, -4.94), (0.46, -3.32), (0.87, -3.32), (0.92, -3.27), (0.92, -3.20), (1.0, -3.05)]),
+    "7x7": (-5.0, [(0.0, -5.34), (0.40, -5.34), (0.46, -5.28), (0.46, -3.66)])}
+SMALL_MIDDLE = {"7x7": 1.695}    # the small arm holds the 7x7 tire nearer; the rest sit as on the large grid
 DUMMY_SIZE = 0.659          # Keen's attach point, the same on every wheel
 COLLISION = 0.88312           # the stock collision's radius, share of the tire's
+SMALL_SCALE = 0.2             # make_small_looks.py shrinks the mesh but copies the collision as it is, so that is built at its final size
+JOINT = 2e-3                  # metres off an edge at which another face's point still belongs to it
+STRAIGHT = math.radians(179.5)
+NO_WIDTH = 5e-6               # metres: a face half this wide covers nothing, and the export drops it
+COLLISION_7X7 = 8.25          # metres: the old 7x7 wheel's, so vehicles keep their ride height
 
 
 # ---- tire -----------------------------------------------------------------
@@ -472,21 +483,189 @@ def tire_mesh(style: Style, size: Size, lod: Lod, turn: int) -> Mesh:
     return m
 
 
+def to_beveled_object(m: Mesh, name: str) -> bpy.types.Object:
+    """Keen's shading for bevels: every strip takes the light of the bigger faces beside it, and only corners near 90 degrees stay hard."""
+    names = sorted(set(m.materials))
+    ends = m.starts[1:] + [len(m.corners)]
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(m.corners, [], [list(range(s, e)) for s, e in zip(m.starts, ends)])
+    for n in names:
+        me.materials.append(link_material(n))
+    me.polygons.foreach_set("material_index", [names.index(n) for n in m.materials])
+    me.uv_layers.new(name="UVMap").data.foreach_set("uv", np.array(m.uvs, np.float32).ravel())
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    strip = bm.faces.layers.int.new("bevel")
+    for f, limit in zip(bm.faces, m.limits):
+        f[strip] = limit == BEVEL or names[f.material_index] == EDGE
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=2.5e-4)
+    bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=1e-4)
+    close_joints(bm)
+    bm.normal_update()
+    for f in bm.faces:
+        f.smooth = True
+    for e in bm.edges:
+        e.smooth = len(e.link_faces) < 2 or (len(e.link_faces) == 2 and not is_hard(e, names, strip, m.hard))
+    normals = set_lights(bm, bevel_normals(bm, names, m.ground), m.lights)
+    bm.faces.layers.int.remove(bm.faces.layers.int["bevel"])
+    bm.to_mesh(me)
+    bm.free()
+    me.normals_split_custom_set(normals)
+    return bpy.data.objects.new(name, me)
+
+
+def close_joints(bm: bmesh.types.BMesh) -> None:
+    """Gives an edge every point of its neighbours that lies along it. Without them the game's rounding of positions, 4 to 9 mm this far
+    from the middle, moves the point off the line and the sky shows through the crack."""
+    for _ in range(6):
+        split_at_straight_corners([f for f in bm.faces if len(f.verts) > 3])
+        bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.calc_area() < NO_WIDTH * max(e.calc_length() for e in f.edges)], context="FACES_ONLY")
+        loose = [v for v in bm.verts if any(e.is_boundary for e in v.link_edges)]
+        tree = KDTree(len(loose))
+        for i, vert in enumerate(loose):
+            tree.insert(vert.co, i)
+        tree.balance()
+        splits = [(edge, found) for edge in bm.edges if edge.is_boundary for found in [points_along(edge, loose, tree)] if found]
+        if not splits:
+            break
+        welds = dict[bmesh.types.BMVert, bmesh.types.BMVert]()
+        for edge, found in splits:
+            start, end = edge.verts
+            done = 0.0
+            for share, vert in found:
+                _, new = bmesh.utils.edge_split(edge, start, (share - done) / (1 - done))
+                edge = next(e for e in new.link_edges if end in e.verts)
+                start, done = new, share
+                welds[new] = vert
+        bmesh.ops.weld_verts(bm, targetmap=welds)
+
+
+def split_at_straight_corners(faces: list[bmesh.types.BMFace]) -> None:
+    """Cuts each face from any corner that lies on a straight side to the point farthest from that side. Left to the exporter, such a
+    face can lose a piece with no width, which opens the crack again."""
+    while faces:
+        face = faces.pop()
+        corner = max(face.loops, key=lambda loop: loop.calc_angle())
+        if len(face.verts) < 4 or corner.calc_angle() < STRAIGHT:
+            continue
+        before, after = corner.link_loop_prev.vert, corner.link_loop_next.vert
+        way = (after.co - before.co).normalized()
+        others = [v for v in face.verts if v not in (corner.vert, before, after)]
+        off = [(v.co - before.co).cross(way).length for v in others]
+        far = max((v for v, long in zip(others, off) if long > 0.8 * max(off)), key=lambda v: (v.co - corner.vert.co).length)       # of two about as far, the longer cut: no sliver
+        faces += [face, bmesh.utils.face_split(face, corner.vert, far)[0]]
+
+
+def points_along(edge: bmesh.types.BMEdge, loose: list[bmesh.types.BMVert], tree: KDTree) -> list[tuple[float, bmesh.types.BMVert]]:
+    """Open points on an open edge, with their share of the way along it, nearest its start first."""
+    start, way = edge.verts[0].co, edge.verts[1].co - edge.verts[0].co
+    long = way.length
+    out: list[tuple[float, bmesh.types.BMVert]] = []
+    for point, i, _ in tree.find_range(start + way / 2, long / 2):
+        share = (point - start).dot(way) / long ** 2
+        if loose[i] in edge.verts or not 0 < share < 1 or (point - start - way * share).length > JOINT:
+            continue
+        if any(loose[i] in face.verts for face in edge.link_faces):
+            continue
+        out.append((share, loose[i]))
+    return sorted(out, key=lambda pair: pair[0])
+
+
+def set_lights(bm: bmesh.types.BMesh, normals: list[Vector], lights: list[tuple[Vector, Vector]]) -> list[Vector]:
+    """Corners at a point whose light was set by hand take that light."""
+    if not lights:
+        return normals
+    tree = KDTree(len(lights))
+    for i, (point, _) in enumerate(lights):
+        tree.insert(point, i)
+    tree.balance()
+    nearest = [tree.find(vert.co) for vert in bm.verts]
+    corners = [loop.vert.index for face in bm.faces for loop in face.loops]
+    return [lights[nearest[corner][1]][1] if nearest[corner][2] < 5e-4 else normal for corner, normal in zip(corners, normals)]
+
+
+def bevel_normals(bm: bmesh.types.BMesh, names: list[str], ground: Callable[[Vector], Vector] | None) -> list[Vector]:
+    """Each corner's light: the mean of the faces round it up to the hard edges, each by its share of the point. Bevels count only where nothing else meets,
+    and where a curve runs into a flat face across the axle, the flat face's light holds, so the face stays even. The foot of a tread block takes the tyre's."""
+    out: list[Vector] = []
+    strip, rubber = bm.faces.layers.int["bevel"], {i for i, n in enumerate(names) if n == EDGE}
+    for face in bm.faces:
+        for loop in face.loops:
+            if ground and loop.vert.is_boundary and all(f.material_index in rubber for f in loop.vert.link_faces):
+                out.append(ground(loop.vert.co))
+                continue
+            fan = smooth_fan(loop)
+            plain = [near for near in fan if not near.face[strip]] or fan
+            plain = [near for near in plain if abs(near.face.normal.z) > 0.99999] or plain
+            out.append(sum((near.face.normal * near.calc_angle() for near in plain), Vector()).normalized())
+    even_seams(bm, rubber, out)
+    return out
+
+
+def even_seams(bm: bmesh.types.BMesh, rubber: set[int], normals: list[Vector]) -> None:
+    """Where a texture seam cuts through the middle of a rubber bevel, the new point takes its light from the bevel's edges, or it would glint."""
+    bm.verts.index_update()
+    bm.verts.ensure_lookup_table()
+    corners = [loop.vert.index for face in bm.faces for loop in face.loops]
+    light = dict(zip(corners, normals))
+    inside = {v.index for v in bm.verts if len(v.link_faces) == 4 and not v.is_boundary and all(f.material_index in rubber and f.normal.angle(light[v.index]) < 0.1 for f in v.link_faces)}
+    even: dict[int, Vector] = {}
+    for i in inside:
+        ends = [(edge.other_vert(bm.verts[i]).index, edge.calc_length()) for edge in bm.verts[i].link_edges]
+        even[i] = sum((light[end] / length ** 2 for end, length in ends if end not in inside), Vector()).normalized()
+    for k, corner in enumerate(corners):
+        normals[k] = even.get(corner, normals[k])
+
+
+def smooth_fan(loop: bmesh.types.BMLoop) -> list[bmesh.types.BMLoop]:
+    """The corners round a point that no hard edge parts from this one."""
+    at = {near.face: near for near in loop.vert.link_loops}
+    fan, todo = [loop.face], [loop.face]
+    while todo:
+        face = todo.pop()
+        for edge in loop.vert.link_edges:
+            if not edge.smooth or face not in edge.link_faces:
+                continue
+            new = [f for f in edge.link_faces if f not in fan]
+            fan += new
+            todo += new
+    return [at[f] for f in fan]
+
+
+def is_hard(edge: bmesh.types.BMEdge, names: list[str], strip: bmesh.types.BMLayerItem, limit: float) -> bool:
+    a, b = edge.link_faces
+    materials = [names[f.material_index] for f in (a, b)]
+    if all(n.startswith("Painted") for n in materials) and not (a[strip] or b[strip]):
+        flat = sorted(abs(f.normal.z) for f in (a, b))
+        if flat[1] > 0.99999 > 0.90 > flat[0]:                          # flat disc and hub faces keep their own light, but a bend's first piece runs on smooth
+            return True
+    bend = math.degrees(edge.calc_face_angle(0))
+    return bend > limit or (bend > 27 and materials[0] == materials[1] == STEEL and not (a[strip] or b[strip]))
+
+
 @dataclass
 class Look:
     """One entry of the wheel look list."""
     name: str
-    lods: list[Lod] | list[RollerLod]
+    lods: list[Lod] | list[RollerLod] | list[monster.MonsterLod]
     mesh: Callable[..., Mesh]           # (size, lod, turn)
+    to_object: Callable[[Mesh, str], bpy.types.Object] = to_object
+    stage: str = ""                     # "_BS1" and up: a build stage, the same for both sides
 
 
-LOOKS = [Look(s.name, s.lods, partial(tire_mesh, s)) for s in (BASERUNNER, LAV)] + [Look("Mecanum", LODS, mecanum_mesh)]
+LOOKS = [Look(s.name, s.lods, partial(tire_mesh, s)) for s in (BASERUNNER, LAV)] + [Look("Mecanum", LODS, mecanum_mesh), Look("Monster", monster.LODS, partial(monster.monster_mesh, small=OPT.small), to_beveled_object)]
+STAGES = [Look("Monster", monster.LODS, partial(monster.monster_mesh, stage=s, small=OPT.small), to_beveled_object, "_BS%d" % (i + 1)) for i, s in enumerate(monster.STAGES)]
+
+
+def collision_radius(size: Size) -> float:
+    return COLLISION_7X7 if size.name == "7x7" else COLLISION * size.radius
 
 
 def add_collision(s: bpy.types.Scene, col: bpy.types.Collection, size: Size, name: str) -> None:
-    """A sphere the size of the stock tire's. A swap keeps the wheel's own collision; without one here the game makes a box."""
+    """A sphere as big as the tire it replaces has. A swap keeps the wheel's own collision; without one here the game makes a box."""
+    shrink = SMALL_SCALE if OPT.small else 1.0
     bm = bmesh.new()
-    bmesh.ops.create_icosphere(bm, subdivisions=3, radius=COLLISION * size.radius, matrix=Matrix.Translation((0, 0, size.middle)))
+    bmesh.ops.create_icosphere(bm, subdivisions=3, radius=shrink * collision_radius(size), matrix=Matrix.Translation((0, 0, shrink * size.middle)))
     me = bpy.data.meshes.new(name + "_collision")
     bm.to_mesh(me)
     bm.free()
@@ -501,12 +680,12 @@ def add_collision(s: bpy.types.Scene, col: bpy.types.Collection, size: Size, nam
 
 def dummy_name(look: Look, turn: int) -> str:
     """Blender names are unique in a file, so each model numbers its attach point the way Keen's mirrored tire does (wheel001)."""
-    number = 2 * LOOKS.index(look) + (turn < 0)
+    number = 2 * (LOOKS + STAGES).index(look) + (turn < 0)
     return "wheel%03d" % number if number else "wheel"
 
 
 def make_scene(look: Look, size: Size, turn: int) -> None:
-    name = ("Small" if OPT.small else "") + "Wheel%s%s%s" % (look.name, size.name, "" if turn == 1 else "mirrored")
+    name = ("Small" if OPT.small else "") + "Wheel%s%s%s" % (look.name, size.name, look.stage or ("" if turn == 1 else "mirrored"))
     s = bpy.data.scenes.new(name)
     s.seut.sceneType, s.seut.subtypeId, s.seut.gridScale = "mainScene", name, "large"
     s = bpy.data.scenes[name]
@@ -515,12 +694,12 @@ def make_scene(look: Look, size: Size, turn: int) -> None:
     cols = {c.name.split(" (")[0]: c for c in s.collection.children_recursive}
     cell = 2.5
     s.seut.bBox_X = s.seut.bBox_Y = math.ceil(2 * size.radius / cell)
-    s.seut.bBox_Z = 2 * math.ceil((size.middle + COLLISION * size.radius) / cell)
+    s.seut.bBox_Z = 2 * math.ceil((size.middle + collision_radius(size)) / cell)
     add_collision(s, cols["Collision - Main"], size, name)
     for i, lod in enumerate(look.lods):
         kind = "Main" if i == 0 else "LOD%d" % i
         m = look.mesh(size, lod, turn)
-        ob = to_object(m, name if i == 0 else "%s_%s" % (name, kind))
+        ob = look.to_object(m, name if i == 0 else "%s_%s" % (name, kind))
         cols[kind].objects.link(ob)
         if i:
             cols[kind].seut.lod_distance = round(lod.distance * size.radius / SIZES["3x3"].radius)      # the same size on screen
@@ -540,11 +719,13 @@ def main() -> None:
     size = SIZES[OPT.size]
     if OPT.small:
         dummy, axle = SMALL[size.name]
-        size = replace(size, dummy=dummy, axle=axle, lift=5 * size.lift)        # the usual decal gap once shrunk
+        size = replace(size, middle=SMALL_MIDDLE.get(size.name, size.middle), dummy=dummy, axle=axle, lift=5 * size.lift)        # the usual decal gap once shrunk
         (CONTENT / "Models").mkdir(parents=True, exist_ok=True)         # SEUT's missing-folder popup crashes background Blender
-    for look in LOOKS:
+    # the 7x7 is a wheel of its own, not a look on Keen's, so it brings its build stages; the small one has two, as Keen's small 5x5 does
+    stages = [STAGES[0], STAGES[2]] if OPT.small else STAGES
+    for look in LOOKS[-1:] + stages if size.name == "7x7" else LOOKS:
         if OPT.only in ("", look.name):
-            for turn in (1, -1):
+            for turn in (1,) if look.stage else (1, -1):
                 make_scene(look, size, turn)
     bpy.ops.wm.save_as_mainfile(filepath=OPT.out)
 
