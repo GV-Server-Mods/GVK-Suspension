@@ -750,7 +750,7 @@ class Block:
 
     def _cut_end(self) -> None:
         """The end along the tyre's middle line (owner, 2026-12-30). One corner is sharp and one blunt, and both have a bevel as wide as the others'."""
-        row, following, scale, chamfer = self.rows[0], self.rows[1], self.wheel.texture.per_radius, self.chamfer
+        row, scale, chamfer = self.rows[0], self.wheel.texture.per_radius, self.chamfer
         inner = range(1, self.last) if self.bevel else range(self.last + 1)
         middle, run = row.middle, self.uv(0, self.last // 2, 0)
         tops, walls = dict[int, tuple[Vector, UV]](), dict[int, Column]()
@@ -767,14 +767,7 @@ class Block:
                             uv=(run[0] - self.bevel * scale, v + shift * scale), uv_down=(-scale, 0.0), splay=out * FOOT_SLOPE)
             walls[j] = column
             if sign:
-                corner, edge = self.sides[0][sign > 0], sign > 0 and self.last
-                along = following.top(edge) - row.top(edge)
-                if not self.bevel:                                          # both walls meet in one line down the corner
-                    column.normal = corner.normal
-                planes = [(along.cross(corner.out * a - corner.normal), around.cross(out * b - normal)) for a, b in ((WALL_SLOPE, self.cut), (FOOT_SLOPE, FOOT_SLOPE))]
-                for one in (corner, column):
-                    wall, foot = (meeting(*pair, one.normal) for pair in planes)
-                    one.beside, one.splay = wall / WALL_SLOPE - one.out, foot
+                self._join_cut_corner(column, around, out, sign > 0)
         for j in inner[:-1]:
             if self.bevel:
                 self._face([tops[j], tops[j + 1], (walls[j + 1].top, walls[j + 1].uv), (walls[j].top, walls[j].uv)], EDGE)
@@ -787,6 +780,18 @@ class Block:
             self._face([(corner.top, corner.uv), tops[near], (walls[near].top, walls[near].uv)], EDGE)
             self._wall(corner, walls[near], EDGE)
 
+    def _join_cut_corner(self, end: Column, around: Vector, out: Vector, right: bool) -> None:
+        """Runs the side wall's last line and the end wall's down the same slant, so the bevel between them keeps its width."""
+        corner, edge = self.sides[0][right], self.last if right else 0
+        along, normal = self.rows[1].top(edge) - self.rows[0].top(edge), end.normal
+        walls = along.cross(corner.out * WALL_SLOPE - corner.normal), around.cross(out * self.cut - normal)
+        feet = along.cross(corner.out * FOOT_SLOPE - corner.normal), around.cross(out * FOOT_SLOPE - normal)
+        if not self.bevel:                                                  # both walls meet in one line down the corner
+            end.normal = corner.normal
+        for one in (corner, end):
+            one.beside = meeting(*walls, one.normal) / WALL_SLOPE - one.out
+            one.splay = meeting(*feet, one.normal)
+
 
 def end_place(w: Wheel) -> float:
     """Where a bar's top ends at the tyre's middle, so that the foot of the wall below it stands on the middle line."""
@@ -794,7 +799,7 @@ def end_place(w: Wheel) -> float:
         point, normal = w.skin.place(s, 0.0)
         out = Vector((normal.z, 0, -normal.x))
         column = Column(point + normal * (w.tread.height - w.chamfer) + out * w.chamfer, normal, out * (w.tread.face_lean / WALL_SLOPE), w.tread.height - w.chamfer, splay=out * FOOT_SLOPE)
-        upper, (low, _) = column.foot(w.ground, w.bevel)
+        low = column.foot(w.ground, w.bevel)[1][0]
         return w.ground.spot(low)[0]
     return root(foot, 1e-3, 0.08) if w.lod.cut else w.tread.height * w.tread.face_lean
 
