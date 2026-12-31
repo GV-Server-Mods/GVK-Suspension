@@ -505,7 +505,7 @@ def to_beveled_object(m: Mesh, name: str) -> bpy.types.Object:
     for f in bm.faces:
         f.smooth = True
     for e in bm.edges:
-        e.smooth = len(e.link_faces) < 2 or (len(e.link_faces) == 2 and not is_hard(e, names, strip))
+        e.smooth = len(e.link_faces) < 2 or (len(e.link_faces) == 2 and not is_hard(e, names, strip, m.hard))
     normals = set_lights(bm, bevel_normals(bm, names, m.ground), m.lights)
     bm.faces.layers.int.remove(bm.faces.layers.int["bevel"])
     bm.to_mesh(me)
@@ -632,15 +632,15 @@ def smooth_fan(loop: bmesh.types.BMLoop) -> list[bmesh.types.BMLoop]:
     return [at[f] for f in fan]
 
 
-def is_hard(edge: bmesh.types.BMEdge, names: list[str], strip: bmesh.types.BMLayerItem) -> bool:
+def is_hard(edge: bmesh.types.BMEdge, names: list[str], strip: bmesh.types.BMLayerItem, limit: float) -> bool:
     a, b = edge.link_faces
     materials = [names[f.material_index] for f in (a, b)]
     if all(n.startswith("Painted") for n in materials) and not (a[strip] or b[strip]):
         flat = sorted(abs(f.normal.z) for f in (a, b))
-        if flat[1] > 0.99999 > 0.97 > flat[0]:                          # flat disc and hub faces keep their own light
+        if flat[1] > 0.99999 > 0.90 > flat[0]:                          # flat disc and hub faces keep their own light, but a bend's first piece runs on smooth
             return True
     bend = math.degrees(edge.calc_face_angle(0))
-    return bend > 62 or (bend > 27 and materials[0] == materials[1] == STEEL and not (a[strip] or b[strip]))
+    return bend > limit or (bend > 27 and materials[0] == materials[1] == STEEL and not (a[strip] or b[strip]))
 
 
 @dataclass

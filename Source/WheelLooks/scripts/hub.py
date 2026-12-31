@@ -9,7 +9,7 @@ import numpy as np
 from mathutils import Vector
 from mathutils.geometry import delaunay_2d_cdt
 
-from parts import DARK, LIFT, PAINT, STEEL, TAU, UV_PER_M
+from parts import DARK, PAINT, STEEL, TAU, UV_PER_M
 
 if TYPE_CHECKING:
     from monster import Wheel
@@ -85,20 +85,41 @@ def add_hub(w: "Wheel", base: float, scale: float) -> None:
     Turned(metres(BOSS), PAINT, sides).add(w)
     Turned(metres(body), STEEL, sides, bevelled=True).add(w)
     add_dial(w, base, scale, sides)
-    if w.lod.nuts != "none":
+    if w.lod.cut:
         for i in range(SCREWS):
             angle = TAU * i / SCREWS
             place = SCREW_RING * scale * math.cos(angle), SCREW_RING * scale * math.sin(angle)
             w.add_nut(place, base + FACE * scale, 2.4 * i, SCREW * scale)        # each turned its own way, as if tightened by hand
-    if fine or w.lod.nuts != "none":
+    if w.lod.cut:
         add_marks(w, "LOCK", 1, base, scale)
         add_marks(w, "UNLOCK", -1, base, scale)
+    else:
+        add_far_marks(w, base + DIAL_TOP * scale, scale)
+
+
+def add_far_hub(w: "Wheel", base: float, scale: float) -> None:
+    """The lock as one short drum with a yellow end."""
+    from monster import Turned                  # monster imports this module
+
+    sides = w.lod.round_parts
+    Turned([(BODY * scale, base), (BODY * scale, base + FACE * scale), (DIAL * scale, base + FACE * scale)], STEEL, sides).add(w)
+    Turned([(DIAL * scale, base + FACE * scale), (0, base + FACE * scale)], YELLOW, sides).add(w)
+    add_far_marks(w, base + FACE * scale, scale)
+
+
+def add_far_marks(w: "Wheel", top: float, scale: float) -> None:
+    """Each word on the dial is one plain stroke."""
+    u0, v0, u1, v1 = SOLID
+    for side in (1, -1):
+        low, high = sorted((side * (TEXT_RING - CAP / 2), side * (TEXT_RING - CAP / 6)))
+        points = [(x * scale, y * scale, top + w.size.lift) for x, y in ((-MARK, low), (MARK, low), (MARK, high), (-MARK, high))]
+        w.metal(points, MARKS, (0, 0, 1), [(u0, v0), (u1, v0), (u1, v1), (u0, v1)])
 
 
 def add_dial(w: "Wheel", base: float, scale: float, sides: int) -> None:
-    pieces = {4: 8, 1: 6}.get(w.lod.corner, 4)
+    pieces = 8 if w.lod.fine else 6 if w.lod.cut else 4
     chamfer = w.metal_bevel / math.sqrt(2) / scale if w.lod.fine else 0.0
-    deep = w.lod.nuts != "none"                 # far away the pockets are only dark
+    deep = w.lod.cut                            # far away the pockets are only dark
 
     def put(points: list[Point], z: float) -> list[tuple[float, float, float]]:
         return [(x * scale, y * scale, base + z * scale) for x, y in points]
@@ -143,7 +164,7 @@ def add_marks(w: "Wheel", word: str, side: int, base: float, scale: float) -> No
     px = CAP / GLYPH_TALL
     widths = [(GLYPHS[c][2] - GLYPHS[c][0]) * 1024 * px for c in word]
     total = 2 * MARK + 2 * 2.2 * GAP + sum(widths) + GAP * (len(word) - 1)
-    lift = base + DIAL_TOP * scale + LIFT
+    lift = base + DIAL_TOP * scale + w.size.lift
 
     def decal(x: float, points: list[Point], uvs: list[Point]) -> None:
         """points: flat round the middle of a piece that stands at x along the rim."""
