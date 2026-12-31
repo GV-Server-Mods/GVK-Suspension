@@ -47,7 +47,7 @@ Every swapped wheel on one suspension family puts its center groove on one line 
 
 ## Part B: which suspensions swap
 
-Every tire suspension that takes a GVK tread swaps: Lifted Short, Offroad Lifted Short, Zantulo Lifted and Offroad Lifted, and Keen's (plain, short, offroad). Short Track and Lifted Short Track carry track wheels already. The 7x7s take no tracks and stay as single icons in the GV Kharak Items and Propulsion tabs (D6). Styles per block: [gvk-treads.md, [Blocks]](gvk-treads.md#blocks). On large grid offroad tires are a little bigger, so they get `_Swap_Offroad` styles with a lower Y (D5).
+Every tire suspension that takes a GVK tread swaps: Lifted Short, Offroad Lifted Short, Zantulo Lifted and Offroad Lifted, and Keen's (plain, short, offroad). Short Track and Lifted Short Track carry track wheels already. No 7x7 takes tracks. The 7x7 Short and 7x7 stay as single icons in the GV Kharak Items and Propulsion tabs (D6) and also sit in Keen's suspension groups. The 7x7 Lifted Short has no single icon: it sits in the Lifted Short groups. Styles per block: [gvk-treads.md, [Blocks]](gvk-treads.md#blocks). On large grid offroad tires are a little bigger, so they get `_Swap_Offroad` styles with a lower Y (D5).
 
 ### Zantulo on Keen's line
 
