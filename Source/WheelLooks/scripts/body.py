@@ -163,10 +163,15 @@ class FlatMap:
 
 def add_fitted_body(w: "Wheel") -> None:
     """The tyre body round the blocks that already stand on it."""
+    from monster import fold                    # monster imports this module
+
     body = BodyPoints(w)
     for point, (angle, s) in zip(body.points, body.spots):          # the round tyre's own light: a mean over these uneven triangles would show
         w.shine(point, w.skin.place(s, angle)[1])
     for triangle in FlatMap(body).triangles():
         s, angle = (sum(spot[k] for _, spot in triangle) / 3 for k in (0, 1))
         if 0 <= angle < TAU and not body.marks.covers(angle, s):
-            w.rubber([body.points[i] for i, _ in triangle], WALL if abs(s) < w.tread.corner else RUBBER, [w.texture.uv(*spot) for _, spot in triangle])
+            points, uvs = [body.points[i] for i, _ in triangle], [w.texture.uv(*spot) for _, spot in triangle]
+            for cut in (p for piece, _ in fold(points, uvs) for p in piece if min((p - q).length for q in points) > 1e-6):
+                w.shine(cut, w.skin.place(*w.ground.spot(cut))[1])
+            w.rubber(points, WALL if abs(s) < w.tread.corner else RUBBER, uvs)

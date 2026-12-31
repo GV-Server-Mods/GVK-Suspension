@@ -13,6 +13,7 @@ from mathutils import Vector
 from mathutils.geometry import tessellate_polygon
 
 from body import FootLine, Spot, add_fitted_body
+from hub import add_hub
 from parts import BEVEL, DARK, EDGE, MOUNT, PAINT, RUBBER, STEEL, TAU, UV_PER_M, WALL, Mesh, Size, planar_uv
 
 UV = tuple[float, float]
@@ -33,6 +34,8 @@ SINK = 0.030                                    # how far a plain wall ends unde
 WALL_END = 0.45                                 # share of its full height a bar's dark wall is down to where it stops on the shoulder, before it narrows to a point
 METAL_BEVEL = 0.017                             # metres across the bevel on metal edges
 SPOKE = 0.40                                    # the metal between two windows, metres on the 7x7
+OPEN_IN = 1.74                                  # a spoke opening's long sides run round the axle: the inner one's radius, metres on the 7x7 before RIM_GROW
+PLAIN_TIP, PLAIN_DIVE = 0.019, 0.026            # how deep a plain bar's tip and end go: the tyre's few flat sides lie up to 0.015 under its round there
 TAIL = 0.014                                    # a plain bar's last stretch, which slips under the skin so no lip shows
 FINE_AROUND = 108                               # strips round the close-up tyre body where it is fitted round the bars, about
 FULL_TURN = math.radians(4.0)                   # the most the tyre body turns from row to row, so the triangles round the bars shade evenly
@@ -57,6 +60,7 @@ class Spec:
     sides: int              # corners round the rim close up
     big: bool               # rock ejectors in the grooves
     out: float = 0.0        # metres the whole wheel sits farther out, so it clears its arm
+    open_out: float = 2.425     # the outer long side's radius: the opening reaches as far out as its corners did when it was straight
     bevel: float = 0.039    # metres across each bevel of a tread block, as on Keen's 3x3 and 5x5: it doesn't grow with the wheel
 
 
@@ -66,7 +70,7 @@ SPECS = {
     "2x2": Spec(1.50, 15, SMALL_BAR, 1.00, 8, 8, 0.050, 48, False),
     "3x3": Spec(1.50, 15, SMALL_BAR, 1.00, 8, 8, 0.075, 48, False),
     "5x5": Spec(1.25, 17, 1.00, 1.00, 8, 16, 0.100, 64, True),
-    "7x7": Spec(1.00, 17, 1.00, 0.85, 10, 20, 0.110, 60, True),
+    "7x7": Spec(1.00, 17, 1.00, 0.85, 10, 20, 0.110, 60, True, open_out=2.388),
 }
 
 
@@ -297,6 +301,20 @@ class Wheel:
         self.mesh.lights.append((Vector((point.x * self.radius, point.y * self.radius * self.turn, point.z * self.radius + self.size.middle)),
                                  Vector((normal.x, normal.y * self.turn, normal.z))))
 
+    def add_nut(self, place: tuple[float, float], base: float, spin: float, size: float, material: str, tall: float = 1.2) -> None:
+        """A hex nut or screw head on the outer face, metres."""
+        height = tall * size
+        bevel = 0.18 * height if self.lod.nuts == "full" else 0.0
+
+        def ring(r: float, z: float) -> list[tuple[float, float, float]]:
+            return [(place[0] + r * math.cos(spin + TAU * i / 6), place[1] + r * math.sin(spin + TAU * i / 6), z) for i in range(6)]
+        levels = [ring(size, base), ring(size, base + height - bevel)] + ([ring(size - bevel, base + height)] if bevel else [])
+        for low, high in zip(levels, levels[1:]):
+            for i in range(6):
+                j = (i + 1) % 6
+                self.metal([low[i], low[j], high[j], high[i]], material, (low[i][0] + low[j][0] - 2 * place[0], low[i][1] + low[j][1] - 2 * place[1], 1e-3))
+        self.metal(levels[-1], material, (0, 0, 1))
+
     def _outward(self, points: list[Vector]) -> Vector:
         middle = sum(points, Vector()) / len(points)
         out = middle - Vector((middle.x, middle.y, 0)).normalized() * CROWN
@@ -316,8 +334,8 @@ class Wheel:
 class Texture:
     """Where the rubber's texture lies on the skin.
 
-    The sidewall is one repeat from the shoulder corner to the rim, the tread two from the corner to the middle, and the
-    round is a whole even number, so no repeat line falls on the sidewall."""
+    The sidewall is one repeat from the shoulder corner to the rim, and the round is a whole even number, so no repeat line falls on
+    the sidewall. The tread has the round's own scale both ways, or the grooves would show it stretched (owner, 2026-12-30)."""
 
     def __init__(self, wheel: Wheel) -> None:
         self.per_radius = 0.43 * wheel.radius
@@ -325,11 +343,13 @@ class Texture:
         self.repeats = 2 * round(0.7 * TAU * self.per_radius / 2)
         self.corner = wheel.tread.corner
         self.side = (1 - RUBBER_SEAM) / (wheel.skin.end - self.corner)
-        self.top = (2 - RUBBER_SEAM) / self.corner
+        self.top = self.repeats / TAU
 
     def uv(self, s: float, angle: float) -> UV:
         past = abs(s) - self.corner
-        return angle / TAU * self.repeats - past * 0.45 * self.per_radius, 1 - RUBBER_SEAM - past * (self.side if past > 0 else -self.top)
+        if past <= 0:
+            return angle / TAU * self.repeats, 1 - RUBBER_SEAM + past * self.top
+        return angle / TAU * self.repeats - past * 0.45 * self.per_radius, 1 - RUBBER_SEAM - past * self.side
 
 
 class Ground:
@@ -347,7 +367,7 @@ class Ground:
             if fine:
                 self.half = self._even_turns(self.half)
         else:
-            self.half = np.array([0, tread.corner, skin.widest, skin.end])
+            self.half = np.array([0, tread.corner, tread.foot, skin.widest, skin.end])
         repeats = wheel.texture.repeats
         around = FINE_AROUND if fine else lod.around
         self.around = repeats * round(around / repeats) if lod.folds else around
@@ -698,6 +718,8 @@ class Block:
             if sign:
                 corner = self.sides[i][sign > 0]
                 walls[j].beside, corner.beside, corner.uv_out = corner.out, out, (way * scale, 0.0)
+                if not self.bevel:                                          # both walls meet in one line down the corner
+                    walls[j].normal = corner.normal
         for j in inner[:-1]:
             if self.bevel:
                 self._face([(row.top(j), self.uv(i, j, 0)), (row.top(j + 1), self.uv(i, j + 1, 0)), (walls[j + 1].top, walls[j + 1].uv), (walls[j].top, walls[j].uv)], EDGE)
@@ -783,7 +805,7 @@ class ShoulderLine:
 
 def shoulder_line(w: Wheel, s: float, side: int) -> ShoulderLine:
     under = s > w.tread.foot + 1e-6
-    tall = -2.5e-3 if under else 0.0 if w.lod.cut and s > w.tread.foot - 1e-6 else max(6e-4, w.tread.tall(s))
+    tall = (-2.5e-3 if w.lod.cut else -PLAIN_DIVE) if under else 0.0 if w.lod.cut and s > w.tread.foot - 1e-6 else max(6e-4, w.tread.tall(s))
     chamfer = min(w.chamfer, 0.45 * tall) if w.lod.cut and not under else 0.0
     (r, z), (nr, nz) = w.skin.at(s), w.skin.normal(s)
     return ShoulderLine(tall, chamfer, r + nr * (tall - chamfer), (z + nz * (tall - chamfer)) * side)
@@ -828,6 +850,8 @@ def add_shoulder(w: Wheel, rows: list[Row], places: list[float], side: int) -> N
     for k, s in enumerate(places):
         line = shoulder_line(w, s, side)
         tall, chamfer = line.tall, line.chamfer
+        if not w.lod.cut and s > w.tread.foot - 1e-6:
+            tall = min(tall, -PLAIN_TIP)
         first, end = (walls[j].angle(line.radius, line.z) for j in (0, last))
         end = first + math.remainder(end - first, TAU)
         step = math.copysign((chamfer or step_in) / line.radius, end - first)
@@ -875,7 +899,7 @@ def wall_end(w: Wheel, share: float) -> float:
 def shoulder_places(w: Wheel, places: list[float]) -> tuple[list[float], int]:
     """The lines across a bar past its corner, and which of them the dark wall stops at."""
     if not w.lod.cut:
-        return [*places, *([w.tread.foot + TAIL] if w.lod.windows else [])], 99
+        return [*places, w.tread.foot + TAIL], 99
     stops = [wall_end(w, WALL_END), wall_end(w, WALL_END / 2)]
     below = sorted([*stops, *(s for s in places if min(abs(s - stop) for stop in stops) > 0.004)])
     return below, below.index(stops[0])
@@ -1039,28 +1063,27 @@ def heights(w: Wheel) -> Heights:
 
 
 def window(w: Wheel, wider: float) -> list[tuple[float, float]]:
-    """A window's rounded outline about angle 0; wider: metres it grows all round."""
+    """A window's rounded outline about angle 0; wider: metres it grows all round. Its long sides run round the axle (owner, 2026-12-30),
+    its short ones along the spokes, which keep one width."""
     k = w.scale * RIM_GROW
-    halves = [(r * math.tan(math.pi / w.spec.windows) - SPOKE / 2 / math.cos(math.pi / w.spec.windows)) * k for r in (1.72, 2.36)]
-    corners = [np.array(p) for p in ((1.72 * k, -halves[0]), (2.36 * k, -halves[1]), (2.36 * k, halves[1]), (1.72 * k, halves[0]))]
-    rounding = 0.12 * k
-    out: list[tuple[float, float]] = []
-    for i, corner in enumerate(corners):
-        u, v = corners[i - 1] - corner, corners[(i + 1) % 4] - corner
-        u, v = u / np.linalg.norm(u), v / np.linalg.norm(v)
-        inward = (u + v) / np.linalg.norm(u + v)
-        half = math.acos(float(u @ v)) / 2
-        if not w.lod.corner:
-            out.append(tuple(corner - inward * wider))
-            continue
-        centre = corner + inward * rounding / math.sin(half)
-        first = corner + u * rounding / math.tan(half)
-        last = corner + v * rounding / math.tan(half)
-        t0 = math.atan2(*(first - centre)[::-1])
-        t1 = t0 + (math.atan2(*(last - centre)[::-1]) - t0 + math.pi) % TAU - math.pi
-        for x in np.linspace(t0, t1, w.lod.corner + 1):
-            out.append(tuple(centre + (rounding + wider) * np.array([math.cos(x), math.sin(x)])))
-    return out
+    spoke, rounding = math.pi / w.spec.windows, 0.12 * k if w.lod.corner else 0.0
+    low, high = OPEN_IN * k, w.spec.open_out * k
+
+    def at(radius: float, angle: float) -> np.ndarray:
+        return radius * np.array([math.cos(angle), math.sin(angle)])
+
+    upper: list[np.ndarray] = []
+    turns: list[float] = []                                 # where each long side ends
+    for radius, way in ((high - rounding, 0.0), (low + rounding, math.pi)):
+        turn = spoke - math.asin((SPOKE / 2 * k + rounding) / radius)
+        turns.append(turn)
+        ends = sorted((turn + way, spoke + math.pi / 2))
+        upper += [at(radius, turn) + at(rounding + wider, x) for x in np.linspace(*ends, w.lod.corner + 1)]
+    pieces = 2 * (w.lod.corner + 1)
+    outer, inner = ([at(radius, x) for x in np.linspace(a, b, pieces + 1)[1:-1]] for radius, a, b in ((high + wider, -turns[0], turns[0]), (low - wider, turns[1], -turns[1])))
+    lower = [p * (1, -1) for p in upper[::-1]]
+    half = len(lower) // 2
+    return [tuple(p) for p in (*lower[half:], *outer, *upper, *inner, *lower[:half])]
 
 
 def disc_edge(w: Wheel) -> float:
@@ -1112,21 +1135,6 @@ def add_far_disc(w: Wheel, at: Heights, side: int) -> None:
             w.metal(points, DARK if ring == 0 and i % 2 else PAINT, (0, 0, side))
 
 
-def add_nut(w: Wheel, place: tuple[float, float], base: float, spin: float) -> None:
-    """A hex wheel nut on the outer face."""
-    size, height = w.spec.nut, 1.2 * w.spec.nut
-    bevel = 0.18 * height if w.lod.nuts == "full" else 0.0
-
-    def ring(r: float, z: float) -> list[tuple[float, float, float]]:
-        return [(place[0] + r * math.cos(spin + TAU * i / 6), place[1] + r * math.sin(spin + TAU * i / 6), z) for i in range(6)]
-    levels = [ring(size, base), ring(size, base + height - bevel)] + ([ring(size - bevel, base + height)] if bevel else [])
-    for low, high in zip(levels, levels[1:]):
-        for i in range(6):
-            j = (i + 1) % 6
-            w.metal([low[i], low[j], high[j], high[i]], STEEL, (low[i][0] + low[j][0] - 2 * place[0], low[i][1] + low[j][1] - 2 * place[1], 1e-3))
-    w.metal(levels[-1], STEEL, (0, 0, 1))
-
-
 @dataclass
 class Bend:
     """A rounded corner of the rim: the corner itself and where its curve begins and ends."""
@@ -1173,11 +1181,12 @@ def rim_outline(w: Wheel, at: Heights) -> Rim:
     def p(r: float, height: float) -> tuple[float, float]:
         return r * k, at.bead + height * (up if height > 0 else deep)
 
+    over = 1 / math.cos(math.pi / w.sides)                  # the lip's flat sides then stay outside the tyre's edge, or the sky shows between them
     if not w.lod.windows:
-        lip = [p(edge, 0.45), p(edge, 0.957), p(wall, 0.681)]
+        lip = [p(edge * over, 0.0), p(edge * over, 0.957), p(wall, 0.681)]
         return Rim(lip, [lip[-1], (2.36 * RIM_GROW * k, at.disc)], [(wall * k, 0), p(wall, 0.40), lip[0]])
     out, inner = edge + SHEET, edge - SHEET
-    rolled = [p(out, 0.60), p(out, 0.957), p(inner, 0.957)] if w.lod.lip > 1 else [p(out, 0.60), p(edge, 0.957)]
+    rolled = [p(out, 0.60), p(out, 0.957), p(inner, 0.957)] if w.lod.lip > 1 else [p(out * over, 0.20), p(out * over, 0.957)]
     foot = Bend(p(inner, step + 0.115), p(inner, step), p(inner - 0.115, step))
     top = Bend(p(wall + 0.170, step), p(wall + 0.010, step), p(wall + 0.004, step - 0.289))
     lip = rolled + foot.points(max(1, w.lod.lip - 2)) + top.points(w.lod.lip)
@@ -1208,22 +1217,21 @@ def add_face(w: Wheel, at: Heights, side: int, stage: Stage) -> None:
         add_far_disc(w, at, side)
         return
     add_disc(w, at, side, edge)
+    if side > 0:
+        add_hub(w, at.disc, r)
+        return
     hub = [(1.08 * r, at.disc - .02 * min(1.0, k * 2)), (1.08 * r, at.hub - .12 * k), (.96 * r, at.hub), (.50 * r, at.hub)]
     Turned(hub, PAINT, round(1.25 * w.lod.round_parts), side).add(w)
 
 
 def add_outer_parts(w: Wheel, at: Heights) -> None:
-    """The cap and wheel nuts, which only the outer face has."""
-    if not w.lod.windows:
-        return
-    k, r = w.scale, w.scale * RIM_GROW
-    top, under = at.hub + .26 * k, at.hub - .02 * min(1.0, k * 2)
-    Turned([(.62 * r, under), (.62 * r, top - .08 * k), (.54 * r, top), (0, top)], DARK, w.lod.round_parts).add(w)
+    """The wheel nuts, which only the outer face has."""
     if w.lod.nuts == "none":
         return
+    r = w.scale * RIM_GROW
     for i in range(w.spec.nuts):
         angle = TAU * (i + .5) / w.spec.nuts
-        add_nut(w, turned_by((1.38 * r, 0), angle), at.disc, TAU * i / w.spec.nuts)
+        w.add_nut(turned_by((1.38 * r, 0), angle), at.disc, TAU * i / w.spec.nuts, w.spec.nut, STEEL)
 
 
 @dataclass(frozen=True)
@@ -1260,7 +1268,7 @@ def add_axle(w: Wheel, at: Heights, axle: Axle) -> None:
     e = axle.wide / .26
     attach = w.size.middle - w.size.dummy
     if not w.lod.windows:
-        Turned([(tube, at.disc), (tube, attach)], PAINT, w.lod.round_parts, -1).add(w)
+        Turned([(tube, at.disc), (tube, attach), (0, attach)], PAINT, w.lod.round_parts, -1).add(w)
         return
     parts = [([(tube, at.hub - .02), (tube, attach - axle.collar - .26 * e)], PAINT),
              ([(tube - .02, attach - axle.collar - .28 * e), (tube + .14 * k, attach - axle.collar - .28 * e), (tube + .14 * k, attach - axle.collar), (axle.neck, attach - axle.collar)], DARK),

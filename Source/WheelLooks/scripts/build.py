@@ -61,6 +61,9 @@ SMALL_MIDDLE = {"7x7": 1.695}    # the small arm holds the 7x7 tire nearer; the 
 DUMMY_SIZE = 0.659          # Keen's attach point, the same on every wheel
 COLLISION = 0.88312           # the stock collision's radius, share of the tire's
 SMALL_SCALE = 0.2             # make_small_looks.py shrinks the mesh but copies the collision as it is, so that is built at its final size
+JOINT = 2e-3                  # metres off an edge at which another face's point still belongs to it
+STRAIGHT = math.radians(179.5)
+NO_WIDTH = 5e-6               # metres: a face half this wide covers nothing, and the export drops it
 COLLISION_7X7 = 8.25          # metres: the old 7x7 wheel's, so vehicles keep their ride height
 
 
@@ -497,6 +500,7 @@ def to_beveled_object(m: Mesh, name: str) -> bpy.types.Object:
         f[strip] = limit == BEVEL or names[f.material_index] == EDGE
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=2.5e-4)
     bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=1e-4)
+    close_joints(bm)
     bm.normal_update()
     for f in bm.faces:
         f.smooth = True
@@ -508,6 +512,62 @@ def to_beveled_object(m: Mesh, name: str) -> bpy.types.Object:
     bm.free()
     me.normals_split_custom_set(normals)
     return bpy.data.objects.new(name, me)
+
+
+def close_joints(bm: bmesh.types.BMesh) -> None:
+    """Gives an edge every point of its neighbours that lies along it. Without them the game's rounding of positions, 4 to 9 mm this far
+    from the middle, moves the point off the line and the sky shows through the crack."""
+    for _ in range(6):
+        split_at_straight_corners([f for f in bm.faces if len(f.verts) > 3])
+        bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.calc_area() < NO_WIDTH * max(e.calc_length() for e in f.edges)], context="FACES_ONLY")
+        loose = [v for v in bm.verts if any(e.is_boundary for e in v.link_edges)]
+        tree = KDTree(len(loose))
+        for i, vert in enumerate(loose):
+            tree.insert(vert.co, i)
+        tree.balance()
+        splits = [(edge, found) for edge in bm.edges if edge.is_boundary for found in [points_along(edge, loose, tree)] if found]
+        if not splits:
+            break
+        welds = dict[bmesh.types.BMVert, bmesh.types.BMVert]()
+        for edge, found in splits:
+            start, end = edge.verts
+            done = 0.0
+            for share, vert in found:
+                _, new = bmesh.utils.edge_split(edge, start, (share - done) / (1 - done))
+                edge = next(e for e in new.link_edges if end in e.verts)
+                start, done = new, share
+                welds[new] = vert
+        bmesh.ops.weld_verts(bm, targetmap=welds)
+
+
+def split_at_straight_corners(faces: list[bmesh.types.BMFace]) -> None:
+    """Cuts each face from any corner that lies on a straight side to the point farthest from that side. Left to the exporter, such a
+    face can lose a piece with no width, which opens the crack again."""
+    while faces:
+        face = faces.pop()
+        corner = max(face.loops, key=lambda loop: loop.calc_angle())
+        if len(face.verts) < 4 or corner.calc_angle() < STRAIGHT:
+            continue
+        before, after = corner.link_loop_prev.vert, corner.link_loop_next.vert
+        way = (after.co - before.co).normalized()
+        others = [v for v in face.verts if v not in (corner.vert, before, after)]
+        far = max(others, key=lambda v: (v.co - before.co).cross(way).length)
+        faces += [face, bmesh.utils.face_split(face, corner.vert, far)[0]]
+
+
+def points_along(edge: bmesh.types.BMEdge, loose: list[bmesh.types.BMVert], tree: KDTree) -> list[tuple[float, bmesh.types.BMVert]]:
+    """Open points on an open edge, with their share of the way along it, nearest its start first."""
+    start, way = edge.verts[0].co, edge.verts[1].co - edge.verts[0].co
+    long = way.length
+    out: list[tuple[float, bmesh.types.BMVert]] = []
+    for point, i, _ in tree.find_range(start + way / 2, long / 2):
+        share = (point - start).dot(way) / long ** 2
+        if loose[i] in edge.verts or not 0 < share < 1 or (point - start - way * share).length > JOINT:
+            continue
+        if any(loose[i] in face.verts for face in edge.link_faces):
+            continue
+        out.append((share, loose[i]))
+    return sorted(out, key=lambda pair: pair[0])
 
 
 def set_lights(bm: bmesh.types.BMesh, normals: list[Vector], lights: list[tuple[Vector, Vector]]) -> list[Vector]:
