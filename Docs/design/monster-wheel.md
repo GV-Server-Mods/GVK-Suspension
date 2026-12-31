@@ -35,7 +35,7 @@ A round balloon tire with straight worn bars on a plain windowed wheel, in the b
 One wheel serves all three blocks: the 7x7 Short, the 7x7 Lifted Short and the 7x7, each on the matching 5x5 arm.
 
 - The Short blocks are the old 7x7 blocks and keep their subtypes and stats. Vehicles built with them keep their wheel position and ride height only while the wheel's origin (11.24 m from the hull, small 1.99 m), the collision ball and the short arm's `ModelOffset` stay as they are.
-- The Lifted Short has the Short's stats and rides 3.86 m higher (small 0.81 m). The small one also keeps the small Short's travel: the other small Lifted Short blocks take theirs from Zantulo's blocks, and he made no 7x7.
+- The Lifted Short has the Short's stats and rides 3.86 m higher (small 0.81 m). The small one also keeps the small Short's travel: the other small Lifted Short blocks take theirs from Zantulo's blocks, which have no 7x7.
 
 ## Changing it
 
